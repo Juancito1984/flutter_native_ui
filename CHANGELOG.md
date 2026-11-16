@@ -1,3 +1,30 @@
+## 1.2.0
+
+* **Nueva Suite de Iconos para Negocios, Clientes y Servicios (`business`)**:
+  - **`ClientDirectoryIcon`** (`NativeIcons.clientDirectory`): Ficha y directorio de clientes con datos de contacto.
+  - **`PhoneCallContactIcon`** (`NativeIcons.phoneCallContact`): Llamada de contacto directo o cobranza con ondas sonoras.
+  - **`WorkOrderToolIcon`** (`NativeIcons.workOrderTool`): Portapapeles de orden de trabajo y servicios técnicos realizados con llave inglesa.
+  - **`ReceiptBillIcon`** (`NativeIcons.receiptBill`): Recibo, factura o comprobante de cobro/pago con borde dentado.
+  - **`DebtAlertBadgeIcon`** (`NativeIcons.debtAlertBadge`): Billete con insignia triangular de advertencia de mora o saldo vencido.
+* **Nueva Suite de Iconos para Control de Préstamos y Microfinanzas (`loans`)**:
+  - **`LoanHandMoneyIcon`** (`NativeIcons.loanHandMoney`): Mano entregando o recibiendo capital de préstamo en efectivo.
+  - **`CalendarSchedulePayIcon`** (`NativeIcons.calendarSchedulePay`): Calendario de cuotas y cronograma de cobros con verificación.
+  - **`PromissoryNoteIcon`** (`NativeIcons.promissoryNote`): Pagaré o contrato de préstamo con firma caligráfica del deudor.
+  - **`LoanCalculatorIcon`** (`NativeIcons.loanCalculator`): Calculadora de intereses, cuotas y simulador de amortización.
+  - **`CollateralAssetIcon`** (`NativeIcons.collateralAsset`): Bien patrimonial o garantía prendaria respaldada con candado.
+* **Nuevas Animaciones Nativas de Alto Rendimiento (60–120 FPS)**:
+  - **`NativeCashPaymentFlow`** (`NativeAnimations.cashPaymentFlow`): Flujo de billetes entrando a caja registradora o billetera con destellos de confirmación de cobro.
+  - **`NativeLoanProgressArc`** (`NativeAnimations.loanProgressArc`): Arco circular animado de progreso de amortización y saldo cancelado.
+  - **`NativePaidStampAnimation`** (`NativeAnimations.paidStamp`): Efecto de impacto visual de sello inclinado estampando "PAID" para créditos liquidados al 100%.
+* **Alineación Oficial y Certificación con Flutter 3.50.0 & Dart 3.14.0**:
+  - Certificación de compatibilidad con Flutter 3.50.0 manteniendo un rango amplio de SDK en pub.dev (`sdk: ">=3.0.0 <4.0.0"` y `flutter: ">=3.10.0"`).
+  - Modernización del entorno nativo Android en la app de demostración (`example/`): Gradle Wrapper actualizado a **9.5.0**, Android Gradle Plugin (AGP) a **9.3.1** y Kotlin Android a **2.4.20**.
+  - Cumplimiento de directivas de análisis estático con `flutter_lints: ^6.0.0` y configuración de reglas modernas de linter.
+  - Normalización de la directiva de exportación en la librería principal (`library;`).
+* **Actualización del Catálogo Centralizado y App de Ejemplo**:
+  - Total elevado a **93 iconos vectoriales nativos** (21 categorías de industria) y **35 animaciones fluidas**.
+  - Pantallas de demostración en `example/lib/main.dart` actualizadas con las nuevas categorías interactivas de Negocios y Préstamos.
+
 ## 1.1.2
 
 * **Cumplimiento y Calidad en pub.dev (Puntaje Máximo)**:

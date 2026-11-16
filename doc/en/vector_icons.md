@@ -1,6 +1,6 @@
 # 🎯 Native Vector Icons Guide
 
-The **`flutter_native_ui_nyk`** package features **83 native vector icons** drawn programmatically via `CustomPainter`. By eliminating external SVG files and custom icon fonts, they deliver **zero runtime parsing overhead**, minimal app footprint, and perfect clarity at any display scale.
+The **`flutter_native_ui_nyk`** package features **93 native vector icons** drawn programmatically via `CustomPainter`. By eliminating external SVG files and custom icon fonts, they deliver **zero runtime parsing overhead**, minimal app footprint, and perfect clarity at any display scale.
 
 ---
 
@@ -12,12 +12,31 @@ All vector icons accept the following standard parameters:
 | :--- | :--- | :--- | :--- |
 | **`size`** | `double` | `24.0` | Square width and height of the icon container in logical pixels. |
 | **`color`** | `Color?` | `null` | Primary stroke or fill color (for monochromatic icons). Defaults to active theme context if null. |
+| **`secondaryColor`** | `Color?` | `null` | Accent secondary color for bi-tonal finishes. |
 
 ---
 
-## 📂 Complete Category Catalog (83 Icons / 19 Categories)
+## 📂 Complete Category Catalog (93 Icons / 21 Categories)
 
-### 1. 🤖 AI & GenAI (`ai`)
+### 1. 👥 Business, Clients & Work Orders (`business`)
+| Icon | Dart Class | NativeIcons Method | Description |
+| :--- | :--- | :--- | :--- |
+| 📇 | `ClientDirectoryIcon` | `NativeIcons.clientDirectory(...)` | Client card directory with avatar and info lines. |
+| 📞 | `PhoneCallContactIcon` | `NativeIcons.phoneCallContact(...)` | Phone handset with active outgoing call sound waves. |
+| 🛠️ | `WorkOrderToolIcon` | `NativeIcons.workOrderTool(...)` | Work order clipboard with technician wrench. |
+| 🧾 | `ReceiptBillIcon` | `NativeIcons.receiptBill(...)` | Receipt or billing slip with jagged bottom edge. |
+| ⚠️ | `DebtAlertBadgeIcon` | `NativeIcons.debtAlertBadge(...)` | Banknote with overdue debt warning badge. |
+
+### 2. 💰 Loans Control & Microfinance (`loans`)
+| Icon | Dart Class | NativeIcons Method | Description |
+| :--- | :--- | :--- | :--- |
+| 💵 | `LoanHandMoneyIcon` | `NativeIcons.loanHandMoney(...)` | Hand giving/receiving loan cash capital. |
+| 📅 | `CalendarSchedulePayIcon` | `NativeIcons.calendarSchedulePay(...)` | Payment installment calendar schedule with checkmark. |
+| 📝 | `PromissoryNoteIcon` | `NativeIcons.promissoryNote(...)` | Promissory note contract paper with borrower signature. |
+| 🧮 | `LoanCalculatorIcon` | `NativeIcons.loanCalculator(...)` | Interest, installment, and amortization calculator. |
+| 🏠 | `CollateralAssetIcon` | `NativeIcons.collateralAsset(...)` | Property asset / pledge collateral with lock badge. |
+
+### 3. 🤖 AI & GenAI (`ai`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🧠 | `BrainAiIcon` | Brain with neural network node connections. |

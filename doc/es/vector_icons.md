@@ -1,6 +1,6 @@
 # 🎯 Guía de Iconos Vectoriales Nativos
 
-La librería **`flutter_native_ui_nyk`** incluye **83 iconos vectoriales nativos** dibujados con `CustomPainter`. Al no requerir archivos SVG ni fuentes tipográficas de terceros, garantizan **0 sobrecarga en tiempo de ejecución**, peso mínimo y total nitidez a cualquier tamaño de pantalla.
+La librería **`flutter_native_ui_nyk`** incluye **93 iconos vectoriales nativos** dibujados con `CustomPainter`. Al no requerir archivos SVG ni fuentes tipográficas de terceros, garantizan **0 sobrecarga en tiempo de ejecución**, peso mínimo y total nitidez a cualquier tamaño de pantalla.
 
 ---
 
@@ -12,12 +12,31 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | :--- | :--- | :--- | :--- |
 | **`size`** | `double` | `24.0` | Ancho y alto del contenedor del icono en píxeles lógicos. |
 | **`color`** | `Color?` | `null` | Color principal de trazo o relleno (si el icono es monocromático). Si es nulo, toma el tema actual. |
+| **`secondaryColor`** | `Color?` | `null` | Color secundario de acento para acabados bi-tonales. |
 
 ---
 
-## 📂 Catálogo Completo por Categorías (83 Iconos / 19 Categorías)
+## 📂 Catálogo Completo por Categorías (93 Iconos / 21 Categorías)
 
-### 1. 🤖 Inteligencia Artificial & GenAI (`ai`)
+### 1. 👥 Gestión de Negocios, Clientes & Servicios (`business`)
+| Icono | Clase Dart | Acceso NativeIcons | Descripción |
+| :--- | :--- | :--- | :--- |
+| 📇 | `ClientDirectoryIcon` | `NativeIcons.clientDirectory(...)` | Ficha o directorio de clientes con avatar y datos. |
+| 📞 | `PhoneCallContactIcon` | `NativeIcons.phoneCallContact(...)` | Llamada telefónica y ondas de contacto activo. |
+| 🛠️ | `WorkOrderToolIcon` | `NativeIcons.workOrderTool(...)` | Carpeta de orden de trabajo con herramienta técnica. |
+| 🧾 | `ReceiptBillIcon` | `NativeIcons.receiptBill(...)` | Recibo o comprobante de pago con borde dentado. |
+| ⚠️ | `DebtAlertBadgeIcon` | `NativeIcons.debtAlertBadge(...)` | Billete con insignia de advertencia de mora/deuda. |
+
+### 2. 💰 Control de Préstamos & Microfinanzas (`loans`)
+| Icono | Clase Dart | Acceso NativeIcons | Descripción |
+| :--- | :--- | :--- | :--- |
+| 💵 | `LoanHandMoneyIcon` | `NativeIcons.loanHandMoney(...)` | Mano entregando/recibiendo capital en préstamo. |
+| 📅 | `CalendarSchedulePayIcon` | `NativeIcons.calendarSchedulePay(...)` | Calendario con cuotas y verificación de cobro. |
+| 📝 | `PromissoryNoteIcon` | `NativeIcons.promissoryNote(...)` | Documento de pagaré/contrato con firma del deudor. |
+| 🧮 | `LoanCalculatorIcon` | `NativeIcons.loanCalculator(...)` | Calculadora de intereses, cuotas y amortización. |
+| 🏠 | `CollateralAssetIcon` | `NativeIcons.collateralAsset(...)` | Bien patrimonial / garantía prendaria con candado. |
+
+### 3. 🤖 Inteligencia Artificial & GenAI (`ai`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🧠 | `BrainAiIcon` | Cerebro con conexiones de red neuronal. |

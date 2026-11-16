@@ -241,4 +241,75 @@ void main() {
       expect(find.byType(NativeRingProgress), findsOneWidget);
     });
   });
+
+  group('Nuevos Componentes - Negocios, Servicios y Préstamos', () {
+    testWidgets('Iconos de Negocios y Clientes render correctly', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                NativeIcons.clientDirectory(size: 32),
+                NativeIcons.phoneCallContact(size: 32),
+                NativeIcons.workOrderTool(size: 32),
+                NativeIcons.receiptBill(size: 32),
+                NativeIcons.debtAlertBadge(size: 32),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      expect(find.byType(ClientDirectoryIcon), findsOneWidget);
+      expect(find.byType(PhoneCallContactIcon), findsOneWidget);
+      expect(find.byType(WorkOrderToolIcon), findsOneWidget);
+      expect(find.byType(ReceiptBillIcon), findsOneWidget);
+      expect(find.byType(DebtAlertBadgeIcon), findsOneWidget);
+    });
+
+    testWidgets('Iconos de Control de Préstamos render correctly', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                NativeIcons.loanHandMoney(size: 32),
+                NativeIcons.calendarSchedulePay(size: 32),
+                NativeIcons.promissoryNote(size: 32),
+                NativeIcons.loanCalculator(size: 32),
+                NativeIcons.collateralAsset(size: 32),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      expect(find.byType(LoanHandMoneyIcon), findsOneWidget);
+      expect(find.byType(CalendarSchedulePayIcon), findsOneWidget);
+      expect(find.byType(PromissoryNoteIcon), findsOneWidget);
+      expect(find.byType(LoanCalculatorIcon), findsOneWidget);
+      expect(find.byType(CollateralAssetIcon), findsOneWidget);
+    });
+
+    testWidgets('Animaciones de Negocios y Préstamos animate correctly', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                NativeAnimations.cashPaymentFlow(size: 48),
+                NativeAnimations.loanProgressArc(size: 48),
+                NativeAnimations.paidStamp(size: 48),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      expect(find.byType(NativeCashPaymentFlow), findsOneWidget);
+      expect(find.byType(NativeLoanProgressArc), findsOneWidget);
+      expect(find.byType(NativePaidStampAnimation), findsOneWidget);
+    });
+  });
 }
+

@@ -1,6 +1,6 @@
 # flutter_native_ui_nyk
 
-A complete package of **83 native vector icons** and **32 high-performance Flutter animations (60–120 FPS)**. Built 100% in pure Dart using `CustomPainter` and `AnimationController` with **zero external dependencies**, central IDE autocompletion via **`NativeIcons`** & **`NativeAnimations`**, and full Material 3 light & dark theme adaptability.
+A complete package of **93 native vector icons** and **35 high-performance Flutter animations (60–120 FPS)**. Built 100% in pure Dart using `CustomPainter` and `AnimationController` with **zero external dependencies**, central IDE autocompletion via **`NativeIcons`** & **`NativeAnimations`**, and full Material 3 light & dark theme adaptability.
 
 [![pub package](https://img.shields.io/pub/v/flutter_native_ui_nyk.svg)](https://pub.dev/packages/flutter_native_ui_nyk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -34,10 +34,10 @@ Your support is greatly appreciated to keep this project 100% free, open-source,
 
 - 🚀 **Zero External Dependencies**: Pure native canvas rendering with `CustomPainter` and `AnimationController`.
 - 💡 **Central IDE Autocompletion (`NativeIcons` & `NativeAnimations`)**: Instant IntelliSense code completion in Android Studio & VS Code.
-- 🎯 **83 Native Vector Icons**: Geometrically drawn and crisp at any resolution across 19 industry categories with optional `color` & `secondaryColor` bi-tone support.
-- ⚡ **32 Ultra-Smooth Native Animations (60–120 FPS)**: Render layers isolated with `RepaintBoundary` for zero GPU repaint lag.
+- 🎯 **93 Native Vector Icons**: Geometrically drawn and crisp at any resolution across 21 industry categories with optional `color` & `secondaryColor` bi-tone support.
+- ⚡ **35 Ultra-Smooth Native Animations (60–120 FPS)**: Render layers isolated with `RepaintBoundary` for zero GPU repaint lag.
 - 🌓 **Theme Adaptive**: Automatic bi-tone vivid light mode & sleek high-contrast flat dark mode integration (`ThemeData`).
-- 📦 **19 Industry Categories**: AI & GenAI, Biometrics & Security, Smart Home, Fitness & Sports, Logistics & GPS, Cloud, Social/Auth, Payments, Engineering, Music, Football, Pharmacy, E-Commerce, Food/Gastronomy, Finance, Travel, Education, Automotive, and System.
+- 📦 **21 Industry Categories**: Business & Clients, Loans & Microfinance, AI & GenAI, Biometrics & Security, Smart Home, Fitness & Sports, Logistics & GPS, Cloud, Social/Auth, Payments, Engineering, Music, Football, Pharmacy, E-Commerce, Food/Gastronomy, Finance, Travel, Education, Automotive, and System.
 
 ---
 
@@ -45,8 +45,8 @@ Your support is greatly appreciated to keep this project 100% free, open-source,
 
 | Component / Module | Summary | 🇺🇸 English Docs | 🇪🇸 Documentación ES |
 | :--- | :--- | :--- | :--- |
-| **`NativeIcons` Catalog** | Access all 83 native vector icons via `NativeIcons.name(...)` with IDE autocompletion | [📖 View Docs](doc/en/vector_icons.md) | [📖 Ver Guía](doc/es/vector_icons.md) |
-| **`NativeAnimations` Catalog** | Access all 32 60–120 FPS native animations via `NativeAnimations.name(...)` with IDE autocompletion | [📖 View Docs](doc/en/native_animations.md) | [📖 Ver Guía](doc/es/native_animations.md) |
+| **`NativeIcons` Catalog** | Access all 93 native vector icons via `NativeIcons.name(...)` with IDE autocompletion | [📖 View Docs](doc/en/vector_icons.md) | [📖 Ver Guía](doc/es/vector_icons.md) |
+| **`NativeAnimations` Catalog** | Access all 35 60–120 FPS native animations via `NativeAnimations.name(...)` with IDE autocompletion | [📖 View Docs](doc/en/native_animations.md) | [📖 Ver Guía](doc/es/native_animations.md) |
 | **`Performance & Architecture`** | Hardware rendering, zero external dependencies, matrix scaling & ThemeData adaptability | [📖 View Docs](doc/en/performance_and_architecture.md) | [📖 Ver Guía](doc/es/performance_and_architecture.md) |
 
 ---
@@ -57,7 +57,7 @@ Add the dependency to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_native_ui_nyk: ^1.1.2
+  flutter_native_ui_nyk: ^1.2.0
 ```
 
 Run:

@@ -1,6 +1,6 @@
 # ⚡ Guía de Animaciones Nativas (60–120 FPS)
 
-Las **32 animaciones nativas** de **`flutter_native_ui_nyk`** están construidas sobre `AnimationController` y `CustomPainter`. Cada animación se encuentra envuelta en un widget `RepaintBoundary` para garantizar el máximo rendimiento en pantalla, reduciendo la carga de CPU/GPU a cero recomposiciones innecesarias.
+Las **35 animaciones nativas** de **`flutter_native_ui_nyk`** están construidas sobre `AnimationController` y `CustomPainter`. Cada animación se encuentra envuelta en un widget `RepaintBoundary` para garantizar el máximo rendimiento en pantalla, reduciendo la carga de CPU/GPU a cero recomposiciones innecesarias.
 
 ---
 
@@ -16,9 +16,15 @@ La mayoría de los widgets de animación aceptan los siguientes parámetros conf
 
 ---
 
-## 🎭 Catálogo Completo de las 32 Animaciones Nativas
+## 🎭 Catálogo Completo de las 35 Animaciones Nativas
 
-### 1. 🤖 Inteligencia Artificial & Chatbots (`ai`)
+### 1. 💼 Negocios, Cobranzas & Préstamos (`business` / `loans`)
+
+- **`NativeCashPaymentFlow`** (`NativeAnimations.cashPaymentFlow`): Flujo dinámico de billetes en efectivo ingresando a caja/billetera al registrar un pago o cobro de cuota.
+- **`NativeLoanProgressArc`** (`NativeAnimations.loanProgressArc`): Arco circular animado de progreso de amortización de préstamos y saldos liquidados.
+- **`NativePaidStampAnimation`** (`NativeAnimations.paidStamp`): Efecto de impacto visual de sello inclinado con la inscripción "PAID" para créditos cancelados.
+
+### 2. 🤖 Inteligencia Artificial & Chatbots (`ai`)
 
 - **`NativeAiThinkingOrbit`**: Esfera central con partículas en órbitas elípticas rotando mientras la IA genera una respuesta.
 - **`NativeTypingIndicator`**: Tres puntos de escritura oscilando ("Escribiendo...").

@@ -1,6 +1,6 @@
 # ⚡ Native Animations Guide (60–120 FPS)
 
-The **32 native animations** in **`flutter_native_ui_nyk`** are powered by `AnimationController` and `CustomPainter`. Every animation is wrapped in a `RepaintBoundary` widget to ensure maximum rendering performance, reducing CPU/GPU overhead with zero unnecessary widget tree recompositions.
+The **35 native animations** in **`flutter_native_ui_nyk`** are powered by `AnimationController` and `CustomPainter`. Every animation is wrapped in a `RepaintBoundary` widget to ensure maximum rendering performance, reducing CPU/GPU overhead with zero unnecessary widget tree recompositions.
 
 ---
 
@@ -16,9 +16,15 @@ Most animation widgets accept the following configurable parameters:
 
 ---
 
-## 🎭 Catalog of All 32 Native Animations
+## 🎭 Catalog of All 35 Native Animations
 
-### 1. 🤖 AI & Chatbots (`ai`)
+### 1. 💼 Business, Collections & Loans (`business` / `loans`)
+
+- **`NativeCashPaymentFlow`** (`NativeAnimations.cashPaymentFlow`): Smooth bill payment cash flow entering a wallet/register upon completing an installment or transaction.
+- **`NativeLoanProgressArc`** (`NativeAnimations.loanProgressArc`): Circular animated progress arc showing loan amortization and settled balances.
+- **`NativePaidStampAnimation`** (`NativeAnimations.paidStamp`): High-impact visual rubber stamp dropping and stamping "PAID" for completed loans or paid invoices.
+
+### 2. 🤖 AI & Chatbots (`ai`)
 
 - **`NativeAiThinkingOrbit`**: Central sphere with electron particles orbiting while AI generates a response.
 - **`NativeTypingIndicator`**: Three dots bouncing vertically ("Typing...").

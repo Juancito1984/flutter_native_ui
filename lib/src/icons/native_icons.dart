@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'ai/ai.dart';
 import 'automotive/automotive.dart';
+import 'business/business.dart';
 import 'cloud/cloud.dart';
 import 'ecommerce/ecommerce.dart';
 import 'education/education.dart';
@@ -10,6 +11,7 @@ import 'finance/finance.dart';
 import 'fitness/fitness.dart';
 import 'food/food.dart';
 import 'football/football.dart';
+import 'loans/loans.dart';
 import 'logistics/logistics.dart';
 import 'music/music.dart';
 import 'payments/payments.dart';
@@ -20,7 +22,7 @@ import 'social/social.dart';
 import 'system/system.dart';
 import 'travel/travel.dart';
 
-/// Catálogo centralizado de acceso a los 83 iconos vectoriales nativos.
+/// Catálogo centralizado de acceso a los 93 iconos vectoriales nativos.
 ///
 /// Permite autocompletado nativo en el IDE mediante `NativeIcons.nombre(...)`,
 /// personalización de tamaño, color principal (`color`) y secundario (`secondaryColor`),
@@ -327,4 +329,36 @@ abstract class NativeIcons {
 
   static Widget carKey({double size = 24.0, Color? color, Color? secondaryColor, Key? key}) =>
       CarKeyIcon(key: key, size: size, color: color, secondaryColor: secondaryColor);
+
+  // 👥 Gestión de Negocios, Clientes & Servicios
+  static Widget clientDirectory({double size = 24.0, Color? color, Color? secondaryColor, Key? key}) =>
+      ClientDirectoryIcon(key: key, size: size, color: color, secondaryColor: secondaryColor);
+
+  static Widget phoneCallContact({double size = 24.0, Color? color, Color? secondaryColor, Key? key}) =>
+      PhoneCallContactIcon(key: key, size: size, color: color, secondaryColor: secondaryColor);
+
+  static Widget workOrderTool({double size = 24.0, Color? color, Color? secondaryColor, Key? key}) =>
+      WorkOrderToolIcon(key: key, size: size, color: color, secondaryColor: secondaryColor);
+
+  static Widget receiptBill({double size = 24.0, Color? color, Color? secondaryColor, Key? key}) =>
+      ReceiptBillIcon(key: key, size: size, color: color, secondaryColor: secondaryColor);
+
+  static Widget debtAlertBadge({double size = 24.0, Color? color, Color? secondaryColor, Key? key}) =>
+      DebtAlertBadgeIcon(key: key, size: size, color: color, secondaryColor: secondaryColor);
+
+  // 💰 Control de Préstamos & Microfinanzas
+  static Widget loanHandMoney({double size = 24.0, Color? color, Color? secondaryColor, Key? key}) =>
+      LoanHandMoneyIcon(key: key, size: size, color: color, secondaryColor: secondaryColor);
+
+  static Widget calendarSchedulePay({double size = 24.0, Color? color, Color? secondaryColor, Key? key}) =>
+      CalendarSchedulePayIcon(key: key, size: size, color: color, secondaryColor: secondaryColor);
+
+  static Widget promissoryNote({double size = 24.0, Color? color, Color? secondaryColor, Key? key}) =>
+      PromissoryNoteIcon(key: key, size: size, color: color, secondaryColor: secondaryColor);
+
+  static Widget loanCalculator({double size = 24.0, Color? color, Color? secondaryColor, Key? key}) =>
+      LoanCalculatorIcon(key: key, size: size, color: color, secondaryColor: secondaryColor);
+
+  static Widget collateralAsset({double size = 24.0, Color? color, Color? secondaryColor, Key? key}) =>
+      CollateralAssetIcon(key: key, size: size, color: color, secondaryColor: secondaryColor);
 }

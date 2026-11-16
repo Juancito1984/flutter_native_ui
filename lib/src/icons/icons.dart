@@ -1,5 +1,6 @@
 export 'ai/ai.dart';
 export 'automotive/automotive.dart';
+export 'business/business.dart';
 export 'cloud/cloud.dart';
 export 'ecommerce/ecommerce.dart';
 export 'education/education.dart';
@@ -8,6 +9,7 @@ export 'finance/finance.dart';
 export 'fitness/fitness.dart';
 export 'food/food.dart';
 export 'football/football.dart';
+export 'loans/loans.dart';
 export 'logistics/logistics.dart';
 export 'music/music.dart';
 export 'native_icons.dart';

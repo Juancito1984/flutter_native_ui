@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'ai/ai.dart';
+import 'business/business.dart';
 import 'cloud/cloud.dart';
 import 'ecommerce/ecommerce.dart';
 import 'education/education.dart';
@@ -11,6 +12,7 @@ import 'fitness/fitness.dart';
 import 'food/food.dart';
 import 'football/football.dart';
 import 'loaders/loaders.dart';
+import 'loans/loans.dart';
 import 'logistics/logistics.dart';
 import 'music/music.dart';
 import 'pharmacy/pharmacy.dart';
@@ -18,7 +20,7 @@ import 'security/security.dart';
 import 'travel/travel.dart';
 import 'ui/ui.dart';
 
-/// Catálogo centralizado de acceso a las 32 animaciones nativas a 60–120 FPS.
+/// Catálogo centralizado de acceso a las 35 animaciones nativas a 60–120 FPS.
 ///
 /// Permite autocompletado nativo en el IDE mediante `NativeAnimations.nombre(...)`.
 abstract class NativeAnimations {
@@ -457,6 +459,52 @@ abstract class NativeAnimations {
         key: key,
         size: size,
         planeColor: planeColor,
+        duration: duration,
+      );
+
+  // 💼 Negocios, Cobranzas & Microfinanzas
+  static Widget cashPaymentFlow({
+    double size = 56.0,
+    Color billColor = const Color(0xFF2E7D32),
+    Color walletColor = const Color(0xFF5D4037),
+    Duration duration = const Duration(milliseconds: 1600),
+    Key? key,
+  }) =>
+      NativeCashPaymentFlow(
+        key: key,
+        size: size,
+        billColor: billColor,
+        walletColor: walletColor,
+        duration: duration,
+      );
+
+  static Widget loanProgressArc({
+    double size = 64.0,
+    double percent = 0.75,
+    Color trackColor = const Color(0xFFE0E0E0),
+    Color progressColor = const Color(0xFF1E88E5),
+    Duration duration = const Duration(milliseconds: 2000),
+    Key? key,
+  }) =>
+      NativeLoanProgressArc(
+        key: key,
+        size: size,
+        percent: percent,
+        trackColor: trackColor,
+        progressColor: progressColor,
+        duration: duration,
+      );
+
+  static Widget paidStamp({
+    double size = 64.0,
+    Color stampColor = const Color(0xFF2E7D32),
+    Duration duration = const Duration(milliseconds: 2200),
+    Key? key,
+  }) =>
+      NativePaidStampAnimation(
+        key: key,
+        size: size,
+        stampColor: stampColor,
         duration: duration,
       );
 }

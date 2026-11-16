@@ -58,7 +58,7 @@ class DemoHomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('flutter_native_ui (NyK)'),
+        title: const Text('flutter native ui (NyK)'),
         centerTitle: true,
         actions: [
           IconButton(
@@ -77,7 +77,7 @@ class DemoHomeScreen extends StatelessWidget {
               _buildMenuCard(
                 context: context,
                 title: 'Catálogo de Iconos (NativeIcons)',
-                subtitle: '83 iconos accedidos con NativeIcons.nombre(...)',
+                subtitle: '93 iconos accedidos con NativeIcons.nombre(...)',
                 leadingWidget: NativeIcons.sparkles(size: 38),
                 onTap: () {
                   Navigator.push(
@@ -93,7 +93,7 @@ class DemoHomeScreen extends StatelessWidget {
                 context: context,
                 title: 'Catálogo de Animaciones (NativeAnimations)',
                 subtitle:
-                    '32 animaciones accedidas con NativeAnimations.nombre(...)',
+                    '35 animaciones accedidas con NativeAnimations.nombre(...)',
                 leadingWidget: NativeAnimations.pulsingHeart(size: 38),
                 onTap: () {
                   Navigator.push(
@@ -177,7 +177,7 @@ class ExampleIconsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Catálogo NativeIcons (83 Iconos)')),
+      appBar: AppBar(title: const Text('Catálogo NativeIcons (93 Iconos)')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -187,6 +187,37 @@ class ExampleIconsScreen extends StatelessWidget {
               context,
               '💡 Tip de DX: Usa NativeIcons.nombre(...) para autocompletado en el IDE o instanciamiento directo.',
             ),
+            const SizedBox(height: 16),
+            _buildSectionTitle('👥 Clientes, Servicios & Deudas (Negocios)'),
+            const SizedBox(height: 12),
+            _buildIconGrid([
+              _IconItem(
+                  name: 'Directorio', icon: NativeIcons.clientDirectory(size: 36)),
+              _IconItem(
+                  name: 'Llamada', icon: NativeIcons.phoneCallContact(size: 36)),
+              _IconItem(
+                  name: 'Orden Serv.', icon: NativeIcons.workOrderTool(size: 36)),
+              _IconItem(
+                  name: 'Recibo', icon: NativeIcons.receiptBill(size: 36)),
+              _IconItem(
+                  name: 'Alerta Mora', icon: NativeIcons.debtAlertBadge(size: 36)),
+            ]),
+            const SizedBox(height: 24),
+            _buildSectionTitle('💰 Control de Préstamos & Cartera'),
+            const SizedBox(height: 12),
+            _buildIconGrid([
+              _IconItem(
+                  name: 'Préstamo', icon: NativeIcons.loanHandMoney(size: 36)),
+              _IconItem(
+                  name: 'Cuotas Cobro', icon: NativeIcons.calendarSchedulePay(size: 36)),
+              _IconItem(
+                  name: 'Pagaré', icon: NativeIcons.promissoryNote(size: 36)),
+              _IconItem(
+                  name: 'Calculadora', icon: NativeIcons.loanCalculator(size: 36)),
+              _IconItem(
+                  name: 'Garantía', icon: NativeIcons.collateralAsset(size: 36)),
+            ]),
+            const SizedBox(height: 24),
 
 
             const SizedBox(height: 16),
@@ -542,7 +573,7 @@ class _ExampleAnimacionesScreenState extends State<ExampleAnimacionesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          title: const Text('Catálogo NativeAnimations (32 Animaciones)')),
+          title: const Text('Catálogo NativeAnimations (35 Animaciones)')),
       body: ListView(
         addAutomaticKeepAlives: false,
         padding: const EdgeInsets.all(16.0),
@@ -569,6 +600,37 @@ class _ExampleAnimacionesScreenState extends State<ExampleAnimacionesScreen> {
               ],
             ),
           ),
+          const SizedBox(height: 16),
+          const Text(
+            '💼 Negocios, Cobranzas y Control de Préstamos',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Wrap(
+                alignment: WrapAlignment.spaceAround,
+                spacing: 16,
+                runSpacing: 16,
+                children: [
+                  _AnimContainer(
+                    title: 'Ingreso Caja',
+                    widget: NativeAnimations.cashPaymentFlow(size: 48),
+                  ),
+                  _AnimContainer(
+                    title: 'Amortización',
+                    widget: NativeAnimations.loanProgressArc(size: 52),
+                  ),
+                  _AnimContainer(
+                    title: 'Sello Pagado',
+                    widget: NativeAnimations.paidStamp(size: 56),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
           const SizedBox(height: 16),
           const Text(
             '🤖 IA, Seguridad, Pagos y Logística Nativas',
