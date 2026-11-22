@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de alerta de deuda vencida o mora de pago.
 class DebtAlertBadgeIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class DebtAlertBadgeIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFC62828));
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFC62828));
     final accent = secondaryColor ?? const Color(0xFFFFB300);
 
     return SizedBox(
@@ -71,8 +73,10 @@ class _DebtAlertBadgePainter extends CustomPainter {
 
     // Detalle de moneda en el billete
     canvas.drawCircle(const Offset(10.0, 12.5), 2.5, billPaint);
-    canvas.drawLine(const Offset(5.5, 9.5), const Offset(7.5, 9.5), billPaint..strokeWidth = 1.2);
-    canvas.drawLine(const Offset(5.5, 15.5), const Offset(7.5, 15.5), billPaint);
+    canvas.drawLine(const Offset(5.5, 9.5), const Offset(7.5, 9.5),
+        billPaint..strokeWidth = 1.2);
+    canvas.drawLine(
+        const Offset(5.5, 15.5), const Offset(7.5, 15.5), billPaint);
 
     // Escudo / Triángulo de advertencia (alerta de mora) en esquina superior derecha
     final alertPath = Path()
@@ -84,15 +88,22 @@ class _DebtAlertBadgePainter extends CustomPainter {
 
     // Signo de exclamación dentro del triángulo de alerta
     final exclamPaint = Paint()
-      ..color = Colors.black87
+      ..color = const Color(0xDD000000)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.3
       ..strokeCap = StrokeCap.round;
-    canvas.drawLine(const Offset(18.0, 6.5), const Offset(18.0, 8.5), exclamPaint);
-    canvas.drawCircle(const Offset(18.0, 9.8), 0.5, Paint()..color = Colors.black87..style = PaintingStyle.fill);
+    canvas.drawLine(
+        const Offset(18.0, 6.5), const Offset(18.0, 8.5), exclamPaint);
+    canvas.drawCircle(
+        const Offset(18.0, 9.8),
+        0.5,
+        Paint()
+          ..color = const Color(0xDD000000)
+          ..style = PaintingStyle.fill);
   }
 
   @override
   bool shouldRepaint(covariant _DebtAlertBadgePainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

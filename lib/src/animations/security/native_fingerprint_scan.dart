@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de Escaneo de Huella Dactilar por Láser.
 class NativeFingerprintScan extends StatefulWidget {
@@ -6,6 +8,7 @@ class NativeFingerprintScan extends StatefulWidget {
   final Color fingerprintColor;
   final Color laserColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeFingerprintScan({
     super.key,
@@ -13,6 +16,7 @@ class NativeFingerprintScan extends StatefulWidget {
     this.fingerprintColor = const Color(0xFF0288D1),
     this.laserColor = const Color(0xFF00E676),
     this.duration = const Duration(milliseconds: 1800),
+    this.semanticLabel,
   });
 
   @override
@@ -29,7 +33,31 @@ class _NativeFingerprintScanState extends State<NativeFingerprintScan>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat(reverse: true);
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeatReverse,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeFingerprintScan oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeatReverse,
+      );
+    }
   }
 
   @override
@@ -40,37 +68,33 @@ class _NativeFingerprintScanState extends State<NativeFingerprintScan>
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _FingerprintScanPainter(
-                laserY: _controller.value * widget.size,
-                fingerprintColor: widget.fingerprintColor,
-                laserColor: widget.laserColor,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _FingerprintScanPainter(
+            animation: _controller,
+            fingerprintColor: widget.fingerprintColor,
+            laserColor: widget.laserColor,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _FingerprintScanPainter extends CustomPainter {
-  final double laserY;
+  final Animation<double> animation;
   final Color fingerprintColor;
   final Color laserColor;
 
-  const _FingerprintScanPainter({
-    required this.laserY,
+  _FingerprintScanPainter({
+    required this.animation,
     required this.fingerprintColor,
     required this.laserColor,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -85,9 +109,27 @@ class _FingerprintScanPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     // Fingerprint Arcs
-    canvas.drawArc(const Rect.fromLTRB(4.0, 4.0, 20.0, 20.0), -2.8, 4.2, false, fpPaint);
-    canvas.drawArc(const Rect.fromLTRB(7.0, 7.0, 17.0, 17.0), -2.8, 3.8, false, fpPaint);
-    canvas.drawArc(const Rect.fromLTRB(10.0, 10.0, 14.0, 14.0), -2.8, 3.2, false, fpPaint);
+    canvas.drawArc(
+      const Rect.fromLTRB(4.0, 4.0, 20.0, 20.0),
+      -2.8,
+      4.2,
+      false,
+      fpPaint,
+    );
+    canvas.drawArc(
+      const Rect.fromLTRB(7.0, 7.0, 17.0, 17.0),
+      -2.8,
+      3.8,
+      false,
+      fpPaint,
+    );
+    canvas.drawArc(
+      const Rect.fromLTRB(10.0, 10.0, 14.0, 14.0),
+      -2.8,
+      3.2,
+      false,
+      fpPaint,
+    );
 
     // Animated Laser Line
     final laserPaint = Paint()
@@ -96,11 +138,13 @@ class _FingerprintScanPainter extends CustomPainter {
       ..strokeWidth = 2.2
       ..isAntiAlias = true;
 
-    final ly = laserY / scale;
+    final ly = animation.value * 24.0;
     canvas.drawLine(Offset(2.0, ly), Offset(22.0, ly), laserPaint);
   }
 
   @override
   bool shouldRepaint(covariant _FingerprintScanPainter oldDelegate) =>
-      oldDelegate.laserY != laserY || oldDelegate.laserColor != laserColor;
+      oldDelegate.animation != animation ||
+      oldDelegate.fingerprintColor != fingerprintColor ||
+      oldDelegate.laserColor != laserColor;
 }

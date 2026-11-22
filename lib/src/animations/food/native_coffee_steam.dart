@@ -1,5 +1,8 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de vapor de café caliente ascendente.
 class NativeCoffeeSteam extends StatefulWidget {
@@ -7,6 +10,7 @@ class NativeCoffeeSteam extends StatefulWidget {
   final Color? cupColor;
   final Color? steamColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeCoffeeSteam({
     super.key,
@@ -14,6 +18,7 @@ class NativeCoffeeSteam extends StatefulWidget {
     this.cupColor,
     this.steamColor,
     this.duration = const Duration(milliseconds: 2000),
+    this.semanticLabel,
   });
 
   @override
@@ -30,7 +35,31 @@ class _NativeCoffeeSteamState extends State<NativeCoffeeSteam>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeCoffeeSteam oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+      );
+    }
   }
 
   @override
@@ -41,46 +70,57 @@ class _NativeCoffeeSteamState extends State<NativeCoffeeSteam>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (widget.cupColor == null || widget.steamColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primaryCup = widget.cupColor ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF6D4C41));
-    final activeSteam = widget.steamColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFBCAAA4));
+    final primaryCup = widget.cupColor ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF6D4C41));
+    final activeSteam = widget.steamColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFBCAAA4));
 
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _CoffeeSteamPainter(
-                progress: _controller.value,
-                cupColor: primaryCup,
-                steamColor: activeSteam,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _CoffeeSteamPainter(
+            animation: _controller,
+            cupColor: primaryCup,
+            steamColor: activeSteam,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _CoffeeSteamPainter extends CustomPainter {
-  final double progress;
+  static final Path _cupPath = Path()
+    ..moveTo(4, 11)
+    ..lineTo(17, 11)
+    ..lineTo(15.5, 20)
+    ..cubicTo(15.5, 22, 5.5, 22, 5.5, 20)
+    ..close();
+
+  static final Path _handlePath = Path()
+    ..moveTo(16, 13)
+    ..cubicTo(20, 13, 20, 18, 15.5, 18);
+
+  final Animation<double> animation;
   final Color cupColor;
   final Color steamColor;
 
-  const _CoffeeSteamPainter({
-    required this.progress,
+  _CoffeeSteamPainter({
+    required this.animation,
     required this.cupColor,
     required this.steamColor,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
     final scale = size.width / 24.0;
     canvas.scale(scale, scale);
 
@@ -94,32 +134,21 @@ class _CoffeeSteamPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.0;
 
-    // Cup Body
-    final cupPath = Path()
-      ..moveTo(4, 11)
-      ..lineTo(17, 11)
-      ..lineTo(15.5, 20)
-      ..cubicTo(15.5, 22, 5.5, 22, 5.5, 20)
-      ..close();
-    canvas.drawPath(cupPath, cupPaint);
-
-    // Cup Handle
-    final handlePath = Path()
-      ..moveTo(16, 13)
-      ..cubicTo(20, 13, 20, 18, 15.5, 18);
-    canvas.drawPath(handlePath, handlePaint);
+    canvas.drawPath(_cupPath, cupPaint);
+    canvas.drawPath(_handlePath, handlePaint);
 
     // Animated Steam Lines
+    final steamPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..strokeCap = StrokeCap.round;
+
     void drawSteam(double x, double delay) {
       final t = (progress + delay) % 1.0;
       final yOffset = 10.0 - (t * 8.0);
-      final alpha = math.sin(t * math.pi);
+      final alpha = math.sin(t * math.pi).clamp(0.0, 1.0);
 
-      final steamPaint = Paint()
-        ..color = steamColor.withValues(alpha: alpha.clamp(0.0, 1.0))
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.4
-        ..strokeCap = StrokeCap.round;
+      steamPaint.color = steamColor.withValues(alpha: alpha);
 
       final steamPath = Path()
         ..moveTo(x, yOffset)
@@ -134,5 +163,7 @@ class _CoffeeSteamPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _CoffeeSteamPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.cupColor != cupColor || oldDelegate.steamColor != steamColor;
+      oldDelegate.animation != animation ||
+      oldDelegate.cupColor != cupColor ||
+      oldDelegate.steamColor != steamColor;
 }

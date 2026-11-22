@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de tractor agrícola e industrial.
 class TractorIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class TractorIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final yellowAccent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFFFB300));
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final yellowAccent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFFFB300));
 
     return SizedBox(
       width: size,
@@ -77,10 +82,12 @@ class _TractorPainter extends CustomPainter {
     canvas.drawCircle(const Offset(7, 15), 4.0, strokePaint..strokeWidth = 2.2);
 
     // Small Front Wheel
-    canvas.drawCircle(const Offset(17, 16), 2.2, Paint()..color = const Color(0xFF263238));
+    canvas.drawCircle(
+        const Offset(17, 16), 2.2, Paint()..color = const Color(0xFF263238));
   }
 
   @override
   bool shouldRepaint(covariant _TractorPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

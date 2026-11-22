@@ -1,7 +1,7 @@
 name: flutter_native_ui_nyk
 description: "Paquete de UI nativa para Flutter con iconos vectoriales y animaciones de alto rendimiento (60-120 FPS)."
 
-version: 1.2.0
+version: 1.3.0
 
 homepage: https://github.com/Juancito1984/flutter_native_ui/blob/master/README.md
 repository: https://github.com/Juancito1984/flutter_native_ui
@@ -19,8 +19,8 @@ topics:
   - custom-painter
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
-  flutter: ">=3.10.0"
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
 
 dependencies:
   flutter:

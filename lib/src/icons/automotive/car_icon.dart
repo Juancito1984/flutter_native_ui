@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de automóvil para automotriz y movilidad.
 class CarIcon extends StatelessWidget {
@@ -17,11 +19,15 @@ class CarIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = ((color ?? carColor) == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? carColor ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFF0288D1));
+    final primary = color ??
+        carColor ??
+        (palette!.isDark ? palette.onSurface : palette.primary);
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFF0288D1));
 
     return SizedBox(
       width: size,
@@ -90,5 +96,6 @@ class _CarPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _CarPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

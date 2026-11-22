@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Icono vectorial oficial de YouTube.
 class YouTubeIcon extends StatelessWidget {
@@ -54,7 +54,7 @@ class _YouTubeIconPainter extends CustomPainter {
     canvas.drawPath(bgPath, bgPaint);
 
     final playPaint = Paint()
-      ..color = Colors.white
+      ..color = const Color(0xFFFFFFFF)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 

@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial oficial de Apple (Manzana).
 class AppleIcon extends StatelessWidget {
@@ -13,7 +15,7 @@ class AppleIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final activeColor = color ?? Theme.of(context).colorScheme.onSurface;
+    final activeColor = color ?? NativeUiTheme.resolve(context).onSurface;
 
     return SizedBox(
       width: size,

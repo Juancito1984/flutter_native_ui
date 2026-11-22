@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de recibo de cobro o comprobante de pago emitido.
 class ReceiptBillIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class ReceiptBillIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF37474F));
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFF00897B));
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF37474F));
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFF00897B));
 
     return SizedBox(
       width: size,
@@ -81,16 +86,26 @@ class _ReceiptBillPainter extends CustomPainter {
     canvas.drawPath(receiptPath, paperPaint);
 
     // Líneas de detalle del ticket
-    canvas.drawLine(const Offset(8.0, 7.0), const Offset(16.0, 7.0), paperPaint..strokeWidth = 1.3);
-    canvas.drawLine(const Offset(8.0, 10.0), const Offset(14.0, 10.0), paperPaint);
-    canvas.drawLine(const Offset(8.0, 13.0), const Offset(16.0, 13.0), paperPaint);
+    canvas.drawLine(const Offset(8.0, 7.0), const Offset(16.0, 7.0),
+        paperPaint..strokeWidth = 1.3);
+    canvas.drawLine(
+        const Offset(8.0, 10.0), const Offset(14.0, 10.0), paperPaint);
+    canvas.drawLine(
+        const Offset(8.0, 13.0), const Offset(16.0, 13.0), paperPaint);
 
     // Símbolo de moneda / total destacado (accent $)
-    canvas.drawLine(const Offset(8.0, 16.0), const Offset(12.0, 16.0), accentPaint);
-    canvas.drawCircle(const Offset(15.0, 15.8), 1.5, Paint()..color = accentColor..style = PaintingStyle.fill);
+    canvas.drawLine(
+        const Offset(8.0, 16.0), const Offset(12.0, 16.0), accentPaint);
+    canvas.drawCircle(
+        const Offset(15.0, 15.8),
+        1.5,
+        Paint()
+          ..color = accentColor
+          ..style = PaintingStyle.fill);
   }
 
   @override
   bool shouldRepaint(covariant _ReceiptBillPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

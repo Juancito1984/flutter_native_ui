@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'ai/ai.dart';
 import 'business/business.dart';
@@ -22,7 +22,9 @@ import 'ui/ui.dart';
 
 /// Catálogo centralizado de acceso a las 35 animaciones nativas a 60–120 FPS.
 ///
-/// Permite autocompletado nativo en el IDE mediante `NativeAnimations.nombre(...)`.
+/// Permite autocompletado nativo en el IDE mediante `NativeAnimations.nombre(...)`,
+/// con soporte para cambios dinámicos de `duration`, movimiento reducido
+/// (`MediaQuery.disableAnimationsOf`) y accesibilidad opcional (`semanticLabel`).
 abstract class NativeAnimations {
   // 🤖 Inteligencia Artificial & Chatbots
   static Widget aiThinkingOrbit({
@@ -30,6 +32,7 @@ abstract class NativeAnimations {
     Color primaryColor = const Color(0xFF7B2CBF),
     Color accentColor = const Color(0xFF00F5D4),
     Duration duration = const Duration(milliseconds: 2000),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeAiThinkingOrbit(
@@ -38,12 +41,14 @@ abstract class NativeAnimations {
         primaryColor: primaryColor,
         accentColor: accentColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget typingIndicator({
     double size = 36.0,
     Color? dotColor,
     Duration duration = const Duration(milliseconds: 1200),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeTypingIndicator(
@@ -51,6 +56,7 @@ abstract class NativeAnimations {
         size: size,
         dotColor: dotColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   // 🔒 Seguridad & Biometría
@@ -59,6 +65,7 @@ abstract class NativeAnimations {
     Color fingerprintColor = const Color(0xFF0288D1),
     Color laserColor = const Color(0xFF00E676),
     Duration duration = const Duration(milliseconds: 1800),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeFingerprintScan(
@@ -67,6 +74,7 @@ abstract class NativeAnimations {
         fingerprintColor: fingerprintColor,
         laserColor: laserColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   // 💳 Finanzas & Pagos
@@ -76,6 +84,7 @@ abstract class NativeAnimations {
     Color cardColor = const Color(0xFF1E88E5),
     Color signalColor = const Color(0xFFFFCA28),
     Duration duration = const Duration(milliseconds: 1500),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeCreditCardNfc(
@@ -85,12 +94,14 @@ abstract class NativeAnimations {
         cardColor: cardColor,
         signalColor: signalColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget cryptoChartUp({
     double width = 54.0,
     double height = 36.0,
     Duration duration = const Duration(milliseconds: 2000),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeCryptoChartUp(
@@ -98,6 +109,7 @@ abstract class NativeAnimations {
         width: width,
         height: height,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   // 🏋️ Salud & Fitness
@@ -105,6 +117,7 @@ abstract class NativeAnimations {
     double size = 56.0,
     Color waveColor = const Color(0xFF0288D1),
     Duration duration = const Duration(milliseconds: 2000),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeWaterWaveFill(
@@ -112,6 +125,7 @@ abstract class NativeAnimations {
         size: size,
         waveColor: waveColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   // 📦 Logística & Envíos
@@ -119,6 +133,7 @@ abstract class NativeAnimations {
     double size = 64.0,
     Color truckColor = const Color(0xFF1565C0),
     Duration duration = const Duration(milliseconds: 1500),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeTruckMoving(
@@ -126,6 +141,7 @@ abstract class NativeAnimations {
         size: size,
         truckColor: truckColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget radarPin({
@@ -133,6 +149,7 @@ abstract class NativeAnimations {
     Color pinColor = const Color(0xFFD32F2F),
     Color pulseColor = const Color(0xFFEF5350),
     Duration duration = const Duration(milliseconds: 1600),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeRadarPin(
@@ -141,6 +158,7 @@ abstract class NativeAnimations {
         pinColor: pinColor,
         pulseColor: pulseColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   // 🔥 Firebase & Nube
@@ -149,6 +167,7 @@ abstract class NativeAnimations {
     Color cloudColor = const Color(0xFF0288D1),
     Color syncColor = const Color(0xFFFFCA28),
     Duration duration = const Duration(milliseconds: 1500),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeCloudSync(
@@ -157,6 +176,7 @@ abstract class NativeAnimations {
         cloudColor: cloudColor,
         syncColor: syncColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget dataUpload({
@@ -164,6 +184,7 @@ abstract class NativeAnimations {
     Color cloudColor = const Color(0xFF0288D1),
     Color arrowColor = const Color(0xFF00E676),
     Duration duration = const Duration(milliseconds: 1500),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeDataUpload(
@@ -172,6 +193,7 @@ abstract class NativeAnimations {
         cloudColor: cloudColor,
         arrowColor: arrowColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget dataDownload({
@@ -179,6 +201,7 @@ abstract class NativeAnimations {
     Color cloudColor = const Color(0xFF0288D1),
     Color arrowColor = const Color(0xFF2979FF),
     Duration duration = const Duration(milliseconds: 1500),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeDataDownload(
@@ -187,17 +210,20 @@ abstract class NativeAnimations {
         cloudColor: cloudColor,
         arrowColor: arrowColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget databaseOffline({
     double size = 56.0,
     Duration duration = const Duration(milliseconds: 1500),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeDatabaseOffline(
         key: key,
         size: size,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   // 🌀 Cargadores & Spinners
@@ -205,6 +231,7 @@ abstract class NativeAnimations {
     double size = 40.0,
     Color color = const Color(0xFF0288D1),
     Duration duration = const Duration(milliseconds: 1000),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeLoadingSpinner(
@@ -212,12 +239,14 @@ abstract class NativeAnimations {
         size: size,
         color: color,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget pulsingHeart({
     double size = 44.0,
     Color color = const Color(0xFFE53935),
     Duration duration = const Duration(milliseconds: 1000),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativePulsingHeart(
@@ -225,12 +254,14 @@ abstract class NativeAnimations {
         size: size,
         color: color,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget pulseRipple({
     double size = 48.0,
     Color color = const Color(0xFF0288D1),
     Duration duration = const Duration(milliseconds: 1500),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativePulseRipple(
@@ -238,12 +269,14 @@ abstract class NativeAnimations {
         size: size,
         color: color,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget bouncingDots({
     double size = 10.0,
     Color? color,
     Duration duration = const Duration(milliseconds: 1200),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeBouncingDots(
@@ -251,40 +284,47 @@ abstract class NativeAnimations {
         size: size,
         color: color,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   // ✅ Retroalimentación (Feedback)
   static Widget successCheckmark({
     double size = 48.0,
     Duration duration = const Duration(milliseconds: 1200),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeSuccessCheckmark(
         key: key,
         size: size,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget errorCross({
     double size = 48.0,
     Duration duration = const Duration(milliseconds: 1200),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeErrorCross(
         key: key,
         size: size,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget waveBars({
     double height = 32.0,
     Duration duration = const Duration(milliseconds: 1200),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeWaveBars(
         key: key,
         height: height,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   // ✨ Interfaz de Usuario Avanzada (UI)
@@ -294,6 +334,8 @@ abstract class NativeAnimations {
     Color? backgroundColor,
     Color? textColor,
     double height = 48.0,
+    Duration duration = const Duration(milliseconds: 2000),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeShimmerButton(
@@ -303,6 +345,8 @@ abstract class NativeAnimations {
         backgroundColor: backgroundColor,
         textColor: textColor,
         height: height,
+        duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget pulseBadge({
@@ -310,6 +354,7 @@ abstract class NativeAnimations {
     String? count,
     Color badgeColor = const Color(0xFFE53935),
     Duration duration = const Duration(milliseconds: 1500),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativePulseBadge(
@@ -317,6 +362,7 @@ abstract class NativeAnimations {
         count: count,
         badgeColor: badgeColor,
         duration: duration,
+        semanticLabel: semanticLabel,
         child: child,
       );
 
@@ -324,6 +370,8 @@ abstract class NativeAnimations {
     double width = double.infinity,
     double height = 16.0,
     double borderRadius = 8.0,
+    Duration duration = const Duration(milliseconds: 1400),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeSkeletonShimmer(
@@ -331,6 +379,8 @@ abstract class NativeAnimations {
         width: width,
         height: height,
         borderRadius: borderRadius,
+        duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget ringProgress({
@@ -338,6 +388,7 @@ abstract class NativeAnimations {
     Color primaryColor = const Color(0xFF00E676),
     Color secondaryColor = const Color(0xFF2979FF),
     Duration duration = const Duration(milliseconds: 2000),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeRingProgress(
@@ -346,6 +397,7 @@ abstract class NativeAnimations {
         primaryColor: primaryColor,
         secondaryColor: secondaryColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   // 🎭 Animaciones Temáticas por Industria
@@ -354,6 +406,7 @@ abstract class NativeAnimations {
     Color cartColor = const Color(0xFF1E88E5),
     Color badgeColor = const Color(0xFFE53935),
     Duration duration = const Duration(milliseconds: 1500),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeCartBadgePulse(
@@ -362,12 +415,14 @@ abstract class NativeAnimations {
         cartColor: cartColor,
         badgeColor: badgeColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget ideaBulbGlow({
     double size = 48.0,
     Color bulbColor = const Color(0xFFFFB300),
     Duration duration = const Duration(milliseconds: 1500),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeIdeaBulbGlow(
@@ -375,45 +430,53 @@ abstract class NativeAnimations {
         size: size,
         bulbColor: bulbColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget excavatorDigging({
     double size = 56.0,
     Duration duration = const Duration(milliseconds: 2000),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeExcavatorDigging(
         key: key,
         size: size,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget coffeeSteam({
     double size = 48.0,
     Duration duration = const Duration(milliseconds: 2000),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeCoffeeSteam(
         key: key,
         size: size,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget soccerBallBounce({
     double size = 48.0,
     Duration duration = const Duration(milliseconds: 1000),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeSoccerBallBounce(
         key: key,
         size: size,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget audioEqualizer({
     double width = 48.0,
     double height = 36.0,
     Duration duration = const Duration(milliseconds: 1200),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeAudioEqualizer(
@@ -421,6 +484,7 @@ abstract class NativeAnimations {
         width: width,
         height: height,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget heartbeatPulse({
@@ -428,6 +492,7 @@ abstract class NativeAnimations {
     double height = 36.0,
     Color lineColor = const Color(0xFFE53935),
     Duration duration = const Duration(milliseconds: 1500),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeHeartbeatPulse(
@@ -436,23 +501,27 @@ abstract class NativeAnimations {
         height: height,
         lineColor: lineColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget pillDrip({
     double size = 48.0,
     Duration duration = const Duration(milliseconds: 2000),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativePillDrip(
         key: key,
         size: size,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget flightTakeoff({
     double size = 48.0,
     Color planeColor = const Color(0xFF1E88E5),
     Duration duration = const Duration(milliseconds: 2000),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeFlightTakeoff(
@@ -460,6 +529,7 @@ abstract class NativeAnimations {
         size: size,
         planeColor: planeColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   // 💼 Negocios, Cobranzas & Microfinanzas
@@ -468,6 +538,7 @@ abstract class NativeAnimations {
     Color billColor = const Color(0xFF2E7D32),
     Color walletColor = const Color(0xFF5D4037),
     Duration duration = const Duration(milliseconds: 1600),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeCashPaymentFlow(
@@ -476,6 +547,7 @@ abstract class NativeAnimations {
         billColor: billColor,
         walletColor: walletColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget loanProgressArc({
@@ -484,6 +556,7 @@ abstract class NativeAnimations {
     Color trackColor = const Color(0xFFE0E0E0),
     Color progressColor = const Color(0xFF1E88E5),
     Duration duration = const Duration(milliseconds: 2000),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativeLoanProgressArc(
@@ -493,12 +566,14 @@ abstract class NativeAnimations {
         trackColor: trackColor,
         progressColor: progressColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 
   static Widget paidStamp({
     double size = 64.0,
     Color stampColor = const Color(0xFF2E7D32),
     Duration duration = const Duration(milliseconds: 2200),
+    String? semanticLabel,
     Key? key,
   }) =>
       NativePaidStampAnimation(
@@ -506,5 +581,6 @@ abstract class NativeAnimations {
         size: size,
         stampColor: stampColor,
         duration: duration,
+        semanticLabel: semanticLabel,
       );
 }

@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de Base de Datos Fuera de Línea / Desconectada.
 class NativeDatabaseOffline extends StatefulWidget {
@@ -6,6 +9,7 @@ class NativeDatabaseOffline extends StatefulWidget {
   final Color? dbColor;
   final Color? alertColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeDatabaseOffline({
     super.key,
@@ -13,6 +17,7 @@ class NativeDatabaseOffline extends StatefulWidget {
     this.dbColor,
     this.alertColor,
     this.duration = const Duration(milliseconds: 1200),
+    this.semanticLabel,
   });
 
   @override
@@ -29,7 +34,33 @@ class _NativeDatabaseOfflineState extends State<NativeDatabaseOffline>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat(reverse: true);
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeatReverse,
+      reducedMotionValue: 1.0,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeDatabaseOffline oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeatReverse,
+        reducedMotionValue: 1.0,
+      );
+    }
   }
 
   @override
@@ -40,43 +71,54 @@ class _NativeDatabaseOfflineState extends State<NativeDatabaseOffline>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (widget.dbColor == null || widget.alertColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primaryDb = widget.dbColor ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF757575));
-    final activeAlert = widget.alertColor ?? (isDark ? theme.colorScheme.error : const Color(0xFFD32F2F));
+    final primaryDb = widget.dbColor ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF757575));
+    final activeAlert = widget.alertColor ??
+        (palette!.isDark ? palette.error : const Color(0xFFD32F2F));
 
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _DatabaseOfflinePainter(
-                alertAlpha: 0.4 + (_controller.value * 0.6),
-                dbColor: primaryDb,
-                alertColor: activeAlert,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _DatabaseOfflinePainter(
+            animation: _controller,
+            dbColor: primaryDb,
+            alertColor: activeAlert,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _DatabaseOfflinePainter extends CustomPainter {
-  final double alertAlpha;
+  static final Path _middleCylinderPath = Path()
+    ..moveTo(4, 6)
+    ..lineTo(4, 12)
+    ..cubicTo(4, 15, 20, 15, 20, 12)
+    ..lineTo(20, 6);
+
+  static final Path _bottomCylinderPath = Path()
+    ..moveTo(4, 12)
+    ..lineTo(4, 18)
+    ..cubicTo(4, 21, 20, 21, 20, 18)
+    ..lineTo(20, 12);
+
+  final Animation<double> animation;
   final Color dbColor;
   final Color alertColor;
 
-  const _DatabaseOfflinePainter({
-    required this.alertAlpha,
+  _DatabaseOfflinePainter({
+    required this.animation,
     required this.dbColor,
     required this.alertColor,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -92,23 +134,12 @@ class _DatabaseOfflinePainter extends CustomPainter {
     // Cylinder 1 (Top)
     canvas.drawOval(const Rect.fromLTWH(4, 3, 16, 6), dbPaint);
 
-    // Cylinder 2 (Middle)
-    final p2 = Path()
-      ..moveTo(4, 6)
-      ..lineTo(4, 12)
-      ..cubicTo(4, 15, 20, 15, 20, 12)
-      ..lineTo(20, 6);
-    canvas.drawPath(p2, dbPaint);
-
-    // Cylinder 3 (Bottom)
-    final p3 = Path()
-      ..moveTo(4, 12)
-      ..lineTo(4, 18)
-      ..cubicTo(4, 21, 20, 21, 20, 18)
-      ..lineTo(20, 12);
-    canvas.drawPath(p3, dbPaint);
+    // Cylinder 2 (Middle) & Cylinder 3 (Bottom)
+    canvas.drawPath(_middleCylinderPath, dbPaint);
+    canvas.drawPath(_bottomCylinderPath, dbPaint);
 
     // Pulsing Red Slash Off Line
+    final alertAlpha = 0.4 + (animation.value * 0.6);
     final alertPaint = Paint()
       ..color = alertColor.withValues(alpha: alertAlpha)
       ..style = PaintingStyle.stroke
@@ -121,5 +152,7 @@ class _DatabaseOfflinePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _DatabaseOfflinePainter oldDelegate) =>
-      oldDelegate.alertAlpha != alertAlpha || oldDelegate.dbColor != dbColor || oldDelegate.alertColor != alertColor;
+      oldDelegate.animation != animation ||
+      oldDelegate.dbColor != dbColor ||
+      oldDelegate.alertColor != alertColor;
 }

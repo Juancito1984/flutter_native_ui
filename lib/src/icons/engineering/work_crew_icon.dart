@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de equipo de trabajo / cuadrilla de ingeniería.
 class WorkCrewIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class WorkCrewIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFFFB300));
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFFFB300));
 
     return SizedBox(
       width: size,
@@ -74,9 +79,15 @@ class _WorkCrewPainter extends CustomPainter {
     canvas.drawCircle(const Offset(18, 9), 2.0, sideHeadFill);
 
     // Bodies
-    final bCenter = Path()..moveTo(8, 18)..cubicTo(8, 13, 16, 13, 16, 18);
-    final bLeft = Path()..moveTo(3, 20)..cubicTo(3, 15, 9, 15, 9, 20);
-    final bRight = Path()..moveTo(15, 20)..cubicTo(15, 15, 21, 15, 21, 20);
+    final bCenter = Path()
+      ..moveTo(8, 18)
+      ..cubicTo(8, 13, 16, 13, 16, 18);
+    final bLeft = Path()
+      ..moveTo(3, 20)
+      ..cubicTo(3, 15, 9, 15, 9, 20);
+    final bRight = Path()
+      ..moveTo(15, 20)
+      ..cubicTo(15, 15, 21, 15, 21, 20);
 
     canvas.drawPath(bLeft, strokePaint);
     canvas.drawPath(bRight, strokePaint);
@@ -85,5 +96,6 @@ class _WorkCrewPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _WorkCrewPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

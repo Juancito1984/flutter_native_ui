@@ -16,31 +16,38 @@ La mayoría de librerías de iconos y animaciones dependen de parseadores XML/SV
 
 ---
 
-## 🛡️ Aislamiento de Renderizado con `RepaintBoundary`
+## 🛡️ Aislamiento de Renderizado (`RepaintBoundary`) y 0 Rebuilds por Frame
 
-En Flutter, cuando un widget solicita repintarse (por ejemplo, mediante `AnimationController.addListener` o `setState`), por defecto puede invalidar la capa de dibujo (*layer*) de sus ancestros en la jerarquía.
+En Flutter, reconstruir widgets con `AnimatedBuilder` o `setState` a 60–120 FPS genera presión innecesaria en el árbol de elementos y el recolector de basura.
 
-Para evitar esto, **todas las 24 animaciones nativas** están envueltas internamente en un `RepaintBoundary`:
+Para evitarlo, **todas las 35 animaciones nativas** están envueltas en un `RepaintBoundary` y delegan la animación directamente a la capa de pintura o composición (**0 reconstrucciones de widgets por frame**):
 
 ```dart
 @override
 Widget build(BuildContext context) {
   return RepaintBoundary(
-    child: AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        return CustomPaint(
-          painter: _MiPintorAnimado(_controller.value),
-        );
-      },
+    child: CustomPaint(
+      size: Size(widget.size, widget.size),
+      willChange: true,
+      painter: _MiPintorAnimado(animation: _controller),
     ),
   );
 }
+
+class _MiPintorAnimado extends CustomPainter {
+  final Animation<double> animation;
+  _MiPintorAnimado({required this.animation}) : super(repaint: animation);
+  // ...
+}
 ```
 
+Las animaciones basadas en transformaciones geométricas puras (`NativeLoadingSpinner`, `NativePulsingHeart`, `NativeCartBadgePulse`) utilizan `RotationTransition` y `ScaleTransition`, animando directamente en el compositor sin repintar el `Canvas`.
+
 ### Beneficios Técnicos:
-- **Capa separada en la GPU**: Las animaciones corren en su propia capa de composición.
-- **60 a 120 FPS constantes**: El árbol de UI principal no sufre recomposiciones ni repintados mientras la animación oscila.
+- **0 rebuilds de widgets por frame**: El método `build()` no se vuelve a ejecutar durante los ciclos de animación.
+- **Capa separada en la GPU (`RepaintBoundary` + `willChange: true`)**: Las animaciones corren en su propia capa de composición sin invalidar el árbol principal ni saturar el raster cache.
+- **Caché de `Path` y `Shader`**: Trazados vectoriales estáticos y gradientes (`SweepGradient`) se reutilizan entre frames evitando asignaciones repetitivas.
+- **60 a 120 FPS constantes**: Fluidez nativa incluso en pantallas ProMotion / 120 Hz.
 
 ---
 
@@ -75,8 +82,14 @@ void dispose() {
 
 ---
 
-## 🌗 Adaptación Automática a ThemeData
+## 🌗 Independencia de Material (`flutter/widgets.dart`) y `NativeUiTheme`
 
-Los componentes leen el contexto de tema mediante `Theme.of(context)` de manera pasiva:
-- Si no se especifica un color explícito, los iconos toman la tonalidad por defecto del esquema de colores (`colorScheme.primary` u `onSurface`).
-- Total compatibilidad con **Material 3**, modo oscuro y modo claro.
+El 100 % de la librería está construida sobre **`package:flutter/widgets.dart` puro** (sin importar `package:flutter/material.dart`). Esto garantiza compatibilidad nativa e inmediata con:
+- Proyectos nuevos en **Flutter 3.50+** que utilizan **`package:material_ui`** o **`package:cupertino_ui`** (sin necesidad de `MaterialUiCompatibilityBridge`).
+- Proyectos existentes con `package:flutter/material.dart` (desde Flutter 3.27+).
+- Aplicaciones con sistemas de diseño propios basados en `WidgetsApp`.
+
+### Resolución automática y perezosa (*lazy*) de colores:
+- Cuando el desarrollador proporciona `color` y `secondaryColor` explícitos, los iconos no suscriben ningún `InheritedWidget` de tema.
+- Cuando se omiten colores, `NativeUiTheme.resolve(context)` detecta automáticamente el brillo y color de superficie heredado desde `IconTheme`, `DefaultTextStyle` o `MediaQuery.maybePlatformBrightnessOf`.
+- Opcionalmente, puedes envolver tu aplicación o un subárbol con `NativeUiTheme(data: NativeUiThemeData(...), child: ...)` para inyectar una paleta global personalizada.

@@ -1,18 +1,21 @@
-// ignore_for_file: deprecated_member_use
+import 'package:flutter/widgets.dart';
 
-import 'package:flutter/material.dart';
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación de ondas expansivas de pulso/radar.
 class NativePulseRipple extends StatefulWidget {
   final double size;
   final Color? color;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativePulseRipple({
     super.key,
     this.size = 60.0,
     this.color,
     this.duration = const Duration(milliseconds: 1500),
+    this.semanticLabel,
   });
 
   @override
@@ -29,7 +32,31 @@ class _NativePulseRippleState extends State<NativePulseRipple>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativePulseRipple oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+      );
+    }
   }
 
   @override
@@ -40,47 +67,63 @@ class _NativePulseRippleState extends State<NativePulseRipple>
 
   @override
   Widget build(BuildContext context) {
-    final rippleColor = widget.color ?? Theme.of(context).colorScheme.primary;
+    final rippleColor = widget.color ?? NativeUiTheme.resolve(context).primary;
 
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          final progress = _controller.value;
-          final radius = (widget.size / 2) * progress;
-          final opacity = (1.0 - progress).clamp(0.0, 1.0);
-
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Container(
-                  width: radius * 2,
-                  height: radius * 2,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: rippleColor.withOpacity(opacity * 0.4),
-                    border: Border.all(
-                      color: rippleColor.withOpacity(opacity),
-                      width: 1.5,
-                    ),
-                  ),
-                ),
-                Container(
-                  width: widget.size * 0.25,
-                  height: widget.size * 0.25,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: rippleColor,
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _PulseRipplePainter(
+            animation: _controller,
+            color: rippleColor,
+          ),
+        ),
       ),
     );
   }
+}
+
+class _PulseRipplePainter extends CustomPainter {
+  final Animation<double> animation;
+  final Color color;
+
+  _PulseRipplePainter({
+    required this.animation,
+    required this.color,
+  }) : super(repaint: animation);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = (size.width / 2) * progress;
+    final opacity = (1.0 - progress).clamp(0.0, 1.0);
+
+    if (radius > 0) {
+      final fillPaint = Paint()
+        ..color = color.withValues(alpha: opacity * 0.4)
+        ..style = PaintingStyle.fill
+        ..isAntiAlias = true;
+      canvas.drawCircle(center, radius, fillPaint);
+
+      final borderPaint = Paint()
+        ..color = color.withValues(alpha: opacity)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..isAntiAlias = true;
+      canvas.drawCircle(center, radius, borderPaint);
+    }
+
+    final corePaint = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+    canvas.drawCircle(center, size.width * 0.125, corePaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PulseRipplePainter oldDelegate) =>
+      oldDelegate.animation != animation || oldDelegate.color != color;
 }

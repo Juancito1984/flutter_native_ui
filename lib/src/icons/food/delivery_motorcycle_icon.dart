@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de motocicleta de reparto gastronómico.
 class DeliveryMotorcycleIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class DeliveryMotorcycleIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
     final greenAccent = secondaryColor ?? const Color(0xFF00E676);
 
     return SizedBox(
@@ -78,5 +80,6 @@ class _DeliveryMotorcyclePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _DeliveryMotorcyclePainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

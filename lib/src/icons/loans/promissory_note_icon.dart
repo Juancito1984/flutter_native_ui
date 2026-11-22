@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de pagaré o contrato de préstamo con firma.
 class PromissoryNoteIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class PromissoryNoteIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF424242));
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFF1976D2));
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF424242));
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFF1976D2));
 
     return SizedBox(
       width: size,
@@ -89,8 +94,10 @@ class _PromissoryNotePainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
 
     canvas.drawLine(const Offset(7.5, 9.0), const Offset(11.5, 9.0), linePaint);
-    canvas.drawLine(const Offset(7.5, 12.0), const Offset(16.5, 12.0), linePaint);
-    canvas.drawLine(const Offset(7.5, 14.5), const Offset(14.5, 14.5), linePaint);
+    canvas.drawLine(
+        const Offset(7.5, 12.0), const Offset(16.5, 12.0), linePaint);
+    canvas.drawLine(
+        const Offset(7.5, 14.5), const Offset(14.5, 14.5), linePaint);
 
     // Firma caligráfica / rúbrica del deudor en la parte inferior
     final signaturePath = Path()
@@ -102,5 +109,6 @@ class _PromissoryNotePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _PromissoryNotePainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

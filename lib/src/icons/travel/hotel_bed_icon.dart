@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de cama de hotel.
 class HotelBedIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class HotelBedIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFF1E88E5));
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFF1E88E5));
 
     return SizedBox(
       width: size,
@@ -71,18 +76,21 @@ class _HotelBedPainter extends CustomPainter {
 
     // Pillow (Vibrant Accent Fill)
     canvas.drawRRect(
-      RRect.fromRectAndRadius(const Rect.fromLTWH(5, 10, 5, 4), const Radius.circular(1)),
+      RRect.fromRectAndRadius(
+          const Rect.fromLTWH(5, 10, 5, 4), const Radius.circular(1)),
       fillPaint,
     );
 
     // Blanket
     canvas.drawRRect(
-      RRect.fromRectAndRadius(const Rect.fromLTWH(11, 11, 9, 4), const Radius.circular(1)),
+      RRect.fromRectAndRadius(
+          const Rect.fromLTWH(11, 11, 9, 4), const Radius.circular(1)),
       fillPaint,
     );
   }
 
   @override
   bool shouldRepaint(covariant _HotelBedPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

@@ -1,17 +1,21 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de Gota de Agua Llenándose con Ondas de Líquido.
 class NativeWaterWaveFill extends StatefulWidget {
   final double size;
   final Color waveColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeWaterWaveFill({
     super.key,
     this.size = 56.0,
     this.waveColor = const Color(0xFF0288D1),
     this.duration = const Duration(milliseconds: 2000),
+    this.semanticLabel,
   });
 
   @override
@@ -28,7 +32,31 @@ class _NativeWaterWaveFillState extends State<NativeWaterWaveFill>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeWaterWaveFill oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+      );
+    }
   }
 
   @override
@@ -39,47 +67,44 @@ class _NativeWaterWaveFillState extends State<NativeWaterWaveFill>
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _WaterWaveFillPainter(
-                progress: _controller.value,
-                waveColor: widget.waveColor,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _WaterWaveFillPainter(
+            animation: _controller,
+            waveColor: widget.waveColor,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _WaterWaveFillPainter extends CustomPainter {
-  final double progress;
+  static final Path _dropPath = Path()
+    ..moveTo(12.0, 3.0)
+    ..cubicTo(12.0, 3.0, 5.0, 11.0, 5.0, 15.0)
+    ..cubicTo(5.0, 19.0, 8.0, 21.0, 12.0, 21.0)
+    ..cubicTo(16.0, 21.0, 19.0, 19.0, 19.0, 15.0)
+    ..cubicTo(19.0, 11.0, 12.0, 3.0, 12.0, 3.0)
+    ..close();
+
+  final Animation<double> animation;
   final Color waveColor;
 
-  const _WaterWaveFillPainter({
-    required this.progress,
+  _WaterWaveFillPainter({
+    required this.animation,
     required this.waveColor,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
     final scale = size.width / 24.0;
     canvas.scale(scale, scale);
-
-    final dropPath = Path()
-      ..moveTo(12.0, 3.0)
-      ..cubicTo(12.0, 3.0, 5.0, 11.0, 5.0, 15.0)
-      ..cubicTo(5.0, 19.0, 8.0, 21.0, 12.0, 21.0)
-      ..cubicTo(16.0, 21.0, 19.0, 19.0, 19.0, 15.0)
-      ..cubicTo(19.0, 11.0, 12.0, 3.0, 12.0, 3.0)
-      ..close();
 
     final borderPaint = Paint()
       ..color = waveColor
@@ -87,11 +112,11 @@ class _WaterWaveFillPainter extends CustomPainter {
       ..strokeWidth = 1.8
       ..isAntiAlias = true;
 
-    canvas.drawPath(dropPath, borderPaint);
+    canvas.drawPath(_dropPath, borderPaint);
 
     // Clip Wave inside Drop
     canvas.save();
-    canvas.clipPath(dropPath);
+    canvas.clipPath(_dropPath);
 
     final fillPaint = Paint()
       ..color = waveColor.withValues(alpha: 0.6)
@@ -103,7 +128,8 @@ class _WaterWaveFillPainter extends CustomPainter {
     wavePath.moveTo(0.0, waveY);
 
     for (double x = 0; x <= 24.0; x += 1.0) {
-      final y = waveY + math.sin((x / 24.0 * 2 * math.pi) + (progress * 2 * math.pi)) * 1.5;
+      final y = waveY +
+          math.sin((x / 24.0 * 2 * math.pi) + (progress * 2 * math.pi)) * 1.5;
       wavePath.lineTo(x, y);
     }
     wavePath.lineTo(24.0, 24.0);
@@ -116,5 +142,5 @@ class _WaterWaveFillPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _WaterWaveFillPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.waveColor != waveColor;
+      oldDelegate.animation != animation || oldDelegate.waveColor != waveColor;
 }

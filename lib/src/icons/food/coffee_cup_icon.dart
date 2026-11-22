@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de taza de café caliente.
 class CoffeeCupIcon extends StatelessWidget {
@@ -17,11 +19,15 @@ class CoffeeCupIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = ((color ?? cupColor) == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final activeCup = color ?? cupColor ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF6D4C41));
-    final activeSteam = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFBCAAA4));
+    final activeCup = color ??
+        cupColor ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF6D4C41));
+    final activeSteam = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFBCAAA4));
 
     return SizedBox(
       width: size,

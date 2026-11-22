@@ -1,5 +1,7 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de indicador de amortización y progreso de pago de préstamos (60-120 FPS).
 class NativeLoanProgressArc extends StatefulWidget {
@@ -8,6 +10,7 @@ class NativeLoanProgressArc extends StatefulWidget {
   final Color trackColor;
   final Color progressColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeLoanProgressArc({
     super.key,
@@ -16,6 +19,7 @@ class NativeLoanProgressArc extends StatefulWidget {
     this.trackColor = const Color(0xFFE0E0E0),
     this.progressColor = const Color(0xFF1E88E5),
     this.duration = const Duration(milliseconds: 2000),
+    this.semanticLabel,
   });
 
   @override
@@ -32,7 +36,34 @@ class _NativeLoanProgressArcState extends State<NativeLoanProgressArc>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat(reverse: true);
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeatReverse,
+      reducedMotionValue: widget.percent.clamp(0.0, 1.0),
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeLoanProgressArc oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration ||
+        oldWidget.percent != widget.percent) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeatReverse,
+        reducedMotionValue: widget.percent.clamp(0.0, 1.0),
+      );
+    }
   }
 
   @override
@@ -43,46 +74,44 @@ class _NativeLoanProgressArcState extends State<NativeLoanProgressArc>
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _LoanProgressArcPainter(
-                progress: _controller.value,
-                trackColor: widget.trackColor,
-                progressColor: widget.progressColor,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _LoanProgressArcPainter(
+            animation: _controller,
+            trackColor: widget.trackColor,
+            progressColor: widget.progressColor,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _LoanProgressArcPainter extends CustomPainter {
-  final double progress;
+  final Animation<double> animation;
   final Color trackColor;
   final Color progressColor;
 
-  const _LoanProgressArcPainter({
-    required this.progress,
+  _LoanProgressArcPainter({
+    required this.animation,
     required this.trackColor,
     required this.progressColor,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
     final center = Offset(size.width / 2.0, size.height / 2.0);
     final radius = (size.width - 12.0) / 2.0;
 
     // Arco de fondo (Track) 270 grados
     const startAngle = 0.75 * math.pi;
     const sweepTotal = 1.5 * math.pi;
+    final arcRect = Rect.fromCircle(center: center, radius: radius);
 
     final trackPaint = Paint()
       ..color = trackColor
@@ -90,13 +119,7 @@ class _LoanProgressArcPainter extends CustomPainter {
       ..strokeWidth = 5.0
       ..strokeCap = StrokeCap.round;
 
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      startAngle,
-      sweepTotal,
-      false,
-      trackPaint,
-    );
+    canvas.drawArc(arcRect, startAngle, sweepTotal, false, trackPaint);
 
     // Arco activo animado
     final currentSweep = sweepTotal * (0.2 + progress * 0.75);
@@ -106,21 +129,23 @@ class _LoanProgressArcPainter extends CustomPainter {
       ..strokeWidth = 6.0
       ..strokeCap = StrokeCap.round;
 
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      startAngle,
-      currentSweep,
-      false,
-      activePaint,
-    );
+    canvas.drawArc(arcRect, startAngle, currentSweep, false, activePaint);
 
     // Indicador o punto terminal con brillo
     final endAngle = startAngle + currentSweep;
     final endX = center.dx + radius * math.cos(endAngle);
     final endY = center.dy + radius * math.sin(endAngle);
 
-    canvas.drawCircle(Offset(endX, endY), 4.5, Paint()..color = const Color(0xFF00C853));
-    canvas.drawCircle(Offset(endX, endY), 2.2, Paint()..color = Colors.white);
+    canvas.drawCircle(
+      Offset(endX, endY),
+      4.5,
+      Paint()..color = const Color(0xFF00C853),
+    );
+    canvas.drawCircle(
+      Offset(endX, endY),
+      2.2,
+      Paint()..color = const Color(0xFFFFFFFF),
+    );
 
     // Símbolo de porcentaje o moneda en el centro
     final symbolPaint = Paint()
@@ -129,18 +154,20 @@ class _LoanProgressArcPainter extends CustomPainter {
       ..strokeWidth = 2.0
       ..strokeCap = StrokeCap.round;
 
+    final dotPaint = Paint()..color = progressColor;
+
     canvas.drawLine(
       Offset(center.dx - 5.0, center.dy + 5.0),
       Offset(center.dx + 5.0, center.dy - 5.0),
       symbolPaint,
     );
-    canvas.drawCircle(Offset(center.dx - 4.5, center.dy - 4.5), 1.5, Paint()..color = progressColor);
-    canvas.drawCircle(Offset(center.dx + 4.5, center.dy + 4.5), 1.5, Paint()..color = progressColor);
+    canvas.drawCircle(Offset(center.dx - 4.5, center.dy - 4.5), 1.5, dotPaint);
+    canvas.drawCircle(Offset(center.dx + 4.5, center.dy + 4.5), 1.5, dotPaint);
   }
 
   @override
   bool shouldRepaint(covariant _LoanProgressArcPainter oldDelegate) =>
-      oldDelegate.progress != progress ||
+      oldDelegate.animation != animation ||
       oldDelegate.trackColor != trackColor ||
       oldDelegate.progressColor != progressColor;
 }

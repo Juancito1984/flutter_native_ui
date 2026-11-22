@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Escaneo de Huella Dactilar (Fingerprint).
 class FingerprintScanIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class FingerprintScanIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFF00E676));
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFF00E676));
 
     return SizedBox(
       width: size,
@@ -64,13 +69,16 @@ class _FingerprintScanIconPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     // Outer Arc
-    canvas.drawArc(const Rect.fromLTRB(4.0, 4.0, 20.0, 20.0), -2.8, 4.2, false, fpPaint);
+    canvas.drawArc(
+        const Rect.fromLTRB(4.0, 4.0, 20.0, 20.0), -2.8, 4.2, false, fpPaint);
 
     // Middle Arc
-    canvas.drawArc(const Rect.fromLTRB(7.0, 7.0, 17.0, 17.0), -2.8, 3.8, false, fpPaint);
+    canvas.drawArc(
+        const Rect.fromLTRB(7.0, 7.0, 17.0, 17.0), -2.8, 3.8, false, fpPaint);
 
     // Inner Arc (Vibrant Accent)
-    canvas.drawArc(const Rect.fromLTRB(10.0, 10.0, 14.0, 14.0), -2.8, 3.2, false, accentPaint);
+    canvas.drawArc(const Rect.fromLTRB(10.0, 10.0, 14.0, 14.0), -2.8, 3.2,
+        false, accentPaint);
 
     // Center Core Trace
     final centerPath = Path()
@@ -82,5 +90,6 @@ class _FingerprintScanIconPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _FingerprintScanIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Pin de Mapa con Radar de Ubicación.
 class LocationRadarIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class LocationRadarIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFD32F2F));
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFEF5350));
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFD32F2F));
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFEF5350));
 
     return SizedBox(
       width: size,
@@ -74,10 +79,12 @@ class _LocationRadarIconPainter extends CustomPainter {
     canvas.drawPath(pinPath, pinPaint);
 
     // Inner Dot
-    canvas.drawCircle(const Offset(12.0, 9.0), 2.0, Paint()..color = Colors.white);
+    canvas.drawCircle(
+        const Offset(12.0, 9.0), 2.0, Paint()..color = const Color(0xFFFFFFFF));
   }
 
   @override
   bool shouldRepaint(covariant _LocationRadarIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

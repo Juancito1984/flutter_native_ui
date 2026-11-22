@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de calendario de partidos.
 class MatchCalendarIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class MatchCalendarIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final redAccent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFD32F2F));
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final redAccent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFD32F2F));
 
     return SizedBox(
       width: size,
@@ -87,5 +92,6 @@ class _MatchCalendarPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _MatchCalendarPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

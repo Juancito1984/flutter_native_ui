@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Foco Domótico Inteligente.
 class LightBulbSmartIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class LightBulbSmartIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
     final goldAccent = secondaryColor ?? const Color(0xFFFFCA28);
 
     return SizedBox(
@@ -76,13 +78,16 @@ class _LightBulbSmartIconPainter extends CustomPainter {
     canvas.drawPath(bulbPath, mainStroke);
 
     // Base Lines
-    canvas.drawLine(const Offset(10.0, 20.0), const Offset(14.0, 20.0), mainStroke);
+    canvas.drawLine(
+        const Offset(10.0, 20.0), const Offset(14.0, 20.0), mainStroke);
 
     // Glowing Wi-Fi Waves Inside Filament (Golden Accent)
-    canvas.drawArc(const Rect.fromLTRB(10.0, 9.0, 14.0, 13.0), -2.8, 2.4, false, accentStroke);
+    canvas.drawArc(const Rect.fromLTRB(10.0, 9.0, 14.0, 13.0), -2.8, 2.4, false,
+        accentStroke);
   }
 
   @override
   bool shouldRepaint(covariant _LightBulbSmartIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

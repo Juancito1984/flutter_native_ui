@@ -1,6 +1,6 @@
-// ignore_for_file: deprecated_member_use
+import 'package:flutter/widgets.dart';
 
-import 'package:flutter/material.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de carrito de compras con indicador de badge pulsante.
 class NativeCartBadgePulse extends StatefulWidget {
@@ -9,6 +9,7 @@ class NativeCartBadgePulse extends StatefulWidget {
   final Color cartColor;
   final Color badgeColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeCartBadgePulse({
     super.key,
@@ -17,6 +18,7 @@ class NativeCartBadgePulse extends StatefulWidget {
     this.cartColor = const Color(0xFF1E88E5),
     this.badgeColor = const Color(0xFFE53935),
     this.duration = const Duration(milliseconds: 1200),
+    this.semanticLabel,
   });
 
   @override
@@ -26,6 +28,7 @@ class NativeCartBadgePulse extends StatefulWidget {
 class _NativeCartBadgePulseState extends State<NativeCartBadgePulse>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
+  late final Animation<double> _scaleAnimation;
 
   @override
   void initState() {
@@ -33,7 +36,35 @@ class _NativeCartBadgePulseState extends State<NativeCartBadgePulse>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat(reverse: true);
+    );
+    _scaleAnimation =
+        Tween<double>(begin: 0.95, end: 1.10).animate(_controller);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeatReverse,
+      reducedMotionValue: 0.0,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeCartBadgePulse oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeatReverse,
+        reducedMotionValue: 0.0,
+      );
+    }
   }
 
   @override
@@ -44,54 +75,56 @@ class _NativeCartBadgePulseState extends State<NativeCartBadgePulse>
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          final scale = 0.95 + (_controller.value * 0.15);
-
-          return Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.center,
-            children: [
-              SizedBox(
-                width: widget.size,
-                height: widget.size,
-                child: CustomPaint(
-                  painter: _CartPainter(cartColor: widget.cartColor),
-                ),
-              ),
-              Positioned(
-                top: -2,
-                right: -2,
-                child: Transform.scale(
-                  scale: scale,
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: widget.badgeColor,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Text(
-                      widget.count,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                      ),
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.center,
+          children: [
+            CustomPaint(
+              size: Size(widget.size, widget.size),
+              painter: _CartPainter(cartColor: widget.cartColor),
+            ),
+            Positioned(
+              top: -2,
+              right: -2,
+              child: ScaleTransition(
+                scale: _scaleAnimation,
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: widget.badgeColor,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Text(
+                    widget.count,
+                    style: const TextStyle(
+                      color: Color(0xFFFFFFFF),
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                      decoration: TextDecoration.none,
                     ),
                   ),
                 ),
               ),
-            ],
-          );
-        },
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
 class _CartPainter extends CustomPainter {
+  static final Path _cartPath = Path()
+    ..moveTo(2, 3)
+    ..lineTo(5, 3)
+    ..lineTo(8, 14)
+    ..lineTo(19, 14)
+    ..lineTo(21, 6)
+    ..lineTo(6, 6);
+
   final Color cartColor;
 
   const _CartPainter({required this.cartColor});
@@ -113,14 +146,7 @@ class _CartPainter extends CustomPainter {
       ..color = cartColor
       ..style = PaintingStyle.fill;
 
-    final cartPath = Path()
-      ..moveTo(2, 3)
-      ..lineTo(5, 3)
-      ..lineTo(8, 14)
-      ..lineTo(19, 14)
-      ..lineTo(21, 6)
-      ..lineTo(6, 6);
-    canvas.drawPath(cartPath, cartPaint);
+    canvas.drawPath(_cartPath, cartPaint);
 
     canvas.drawCircle(const Offset(9, 19), 2.0, wheelPaint);
     canvas.drawCircle(const Offset(18, 19), 2.0, wheelPaint);

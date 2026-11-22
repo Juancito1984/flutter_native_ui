@@ -1,5 +1,8 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Spinner nativo con gradiente giratorio.
 class NativeLoadingSpinner extends StatefulWidget {
@@ -7,6 +10,7 @@ class NativeLoadingSpinner extends StatefulWidget {
   final Color? color;
   final double strokeWidth;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeLoadingSpinner({
     super.key,
@@ -14,6 +18,7 @@ class NativeLoadingSpinner extends StatefulWidget {
     this.color,
     this.strokeWidth = 4.0,
     this.duration = const Duration(milliseconds: 1000),
+    this.semanticLabel,
   });
 
   @override
@@ -30,7 +35,31 @@ class _NativeLoadingSpinnerState extends State<NativeLoadingSpinner>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeLoadingSpinner oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+      );
+    }
   }
 
   @override
@@ -41,29 +70,24 @@ class _NativeLoadingSpinnerState extends State<NativeLoadingSpinner>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette =
+        widget.color == null ? NativeUiTheme.resolve(context) : null;
+    final spinnerColor = widget.color ??
+        (palette!.isDark ? palette.primary : const Color(0xFF0288D1));
 
-    final spinnerColor = widget.color ?? (isDark ? theme.colorScheme.primary : const Color(0xFF0288D1));
-
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return Transform.rotate(
-            angle: _controller.value * 2 * math.pi,
-            child: SizedBox(
-              width: widget.size,
-              height: widget.size,
-              child: CustomPaint(
-                painter: _SpinnerPainter(
-                  color: spinnerColor,
-                  strokeWidth: widget.strokeWidth,
-                ),
-              ),
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: RotationTransition(
+          turns: _controller,
+          child: CustomPaint(
+            size: Size(widget.size, widget.size),
+            painter: _SpinnerPainter(
+              color: spinnerColor,
+              strokeWidth: widget.strokeWidth,
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }

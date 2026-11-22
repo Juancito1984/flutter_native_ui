@@ -16,31 +16,38 @@ Most icon and animation libraries rely on runtime XML/SVG parsers (such as `flut
 
 ---
 
-## 🛡️ Isolated Rendering Layer via `RepaintBoundary`
+## 🛡️ Isolated Rendering (`RepaintBoundary`) & Zero Widget Rebuilds per Frame
 
-In Flutter, when a widget requests a repaint (e.g., via `AnimationController.addListener`), by default it can invalidate the render layer of its ancestor widgets in the hierarchy.
+In Flutter, rebuilding widget subtrees with `AnimatedBuilder` or `setState` at 60–120 FPS adds unnecessary overhead to the element tree and garbage collector.
 
-To prevent this, **all 24 native animations** are internally wrapped in a `RepaintBoundary`:
+To eliminate this overhead, **all 35 native animations** are wrapped in a `RepaintBoundary` and drive frames directly at the paint or compositor layer (**0 widget rebuilds per frame**):
 
 ```dart
 @override
 Widget build(BuildContext context) {
   return RepaintBoundary(
-    child: AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        return CustomPaint(
-          painter: _MyAnimatedPainter(_controller.value),
-        );
-      },
+    child: CustomPaint(
+      size: Size(widget.size, widget.size),
+      willChange: true,
+      painter: _MyAnimatedPainter(animation: _controller),
     ),
   );
 }
+
+class _MyAnimatedPainter extends CustomPainter {
+  final Animation<double> animation;
+  _MyAnimatedPainter({required this.animation}) : super(repaint: animation);
+  // ...
+}
 ```
 
+Pure transform animations (`NativeLoadingSpinner`, `NativePulsingHeart`, `NativeCartBadgePulse`) use `RotationTransition` and `ScaleTransition`, animating directly in the compositor with neither widget rebuilds nor `Canvas` repaints.
+
 ### Technical Benefits:
-- **Dedicated GPU Layer**: Animations execute on their own composited layer.
-- **Constant 60 to 120 FPS**: The main UI widget tree experiences no rebuilds or repaints as the animation oscillates.
+- **0 widget rebuilds per frame**: `build()` does not re-execute across animation ticks.
+- **Dedicated GPU Layer (`RepaintBoundary` + `willChange: true`)**: Animations execute on their own composited layer without invalidating the main UI tree or thrashing the raster cache.
+- **`Path` & `Shader` Caching**: Static vector paths and shaders (`SweepGradient`) are reused across frames to minimize per-frame allocations.
+- **Constant 60 to 120 FPS**: Native smoothness even on 120 Hz displays.
 
 ---
 
@@ -75,8 +82,14 @@ void dispose() {
 
 ---
 
-## 🌗 Automatic ThemeData Integration
+## 🌗 Design-System Agnostic (`flutter/widgets.dart`) & `NativeUiTheme`
 
-Components sample theme context via `Theme.of(context)` passively:
-- If no explicit color is passed, icons default to the theme color scheme (`colorScheme.primary` or `onSurface`).
-- Full compatibility with **Material 3**, dark mode, and light mode.
+100% of the library is built on **pure `package:flutter/widgets.dart`** (zero imports of legacy `package:flutter/material.dart`). This guarantees immediate native compatibility with:
+- New **Flutter 3.50+** projects using standalone **`package:material_ui`** or **`package:cupertino_ui`** (no `MaterialUiCompatibilityBridge` needed).
+- Existing apps using `package:flutter/material.dart` (Flutter 3.27+).
+- Custom design systems built directly on `WidgetsApp`.
+
+### Automatic & Lazy Color Resolution:
+- When explicit `color` and `secondaryColor` values are supplied, icons skip `InheritedWidget` lookups completely.
+- When colors are omitted, `NativeUiTheme.resolve(context)` automatically detects brightness and foreground color from `IconTheme`, `DefaultTextStyle`, or `MediaQuery.maybePlatformBrightnessOf`.
+- Optionally, wrap your app or subtree with `NativeUiTheme(data: NativeUiThemeData(...), child: ...)` to provide a custom global palette.

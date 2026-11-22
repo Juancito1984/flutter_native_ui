@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de edificio bancario.
 class BankBuildingIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class BankBuildingIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final emeraldAccent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFF00E676));
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final emeraldAccent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFF00E676));
 
     return SizedBox(
       width: size,
@@ -65,7 +70,11 @@ class _BankBuildingPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     // Roof Triangle (Vibrant Emerald Accent)
-    final roof = Path()..moveTo(2, 8)..lineTo(12, 3)..lineTo(22, 8)..close();
+    final roof = Path()
+      ..moveTo(2, 8)
+      ..lineTo(12, 3)
+      ..lineTo(22, 8)
+      ..close();
     canvas.drawPath(roof, roofStroke);
 
     // Columns
@@ -75,10 +84,12 @@ class _BankBuildingPainter extends CustomPainter {
     canvas.drawLine(const Offset(19, 8), const Offset(19, 18), columnStroke);
 
     // Base Line
-    canvas.drawLine(const Offset(2, 18), const Offset(22, 18), roofStroke..strokeWidth = 2.2);
+    canvas.drawLine(const Offset(2, 18), const Offset(22, 18),
+        roofStroke..strokeWidth = 2.2);
   }
 
   @override
   bool shouldRepaint(covariant _BankBuildingPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Icono vectorial oficial de Google ("G" de 4 colores).
 class GoogleIcon extends StatelessWidget {

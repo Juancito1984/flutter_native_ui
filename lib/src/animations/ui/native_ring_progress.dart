@@ -1,5 +1,7 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de Anillo de Progreso Circular con Degradado.
 class NativeRingProgress extends StatefulWidget {
@@ -7,6 +9,7 @@ class NativeRingProgress extends StatefulWidget {
   final Color primaryColor;
   final Color secondaryColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeRingProgress({
     super.key,
@@ -14,6 +17,7 @@ class NativeRingProgress extends StatefulWidget {
     this.primaryColor = const Color(0xFF00E676),
     this.secondaryColor = const Color(0xFF2979FF),
     this.duration = const Duration(milliseconds: 2000),
+    this.semanticLabel,
   });
 
   @override
@@ -30,7 +34,31 @@ class _NativeRingProgressState extends State<NativeRingProgress>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeRingProgress oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+      );
+    }
   }
 
   @override
@@ -41,42 +69,54 @@ class _NativeRingProgressState extends State<NativeRingProgress>
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _RingProgressPainter(
-                progress: _controller.value,
-                primaryColor: widget.primaryColor,
-                secondaryColor: widget.secondaryColor,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _RingProgressPainter(
+            animation: _controller,
+            primaryColor: widget.primaryColor,
+            secondaryColor: widget.secondaryColor,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _RingProgressPainter extends CustomPainter {
-  final double progress;
+  final Animation<double> animation;
   final Color primaryColor;
   final Color secondaryColor;
 
-  const _RingProgressPainter({
-    required this.progress,
+  Size? _cachedSize;
+  Shader? _cachedShader;
+
+  _RingProgressPainter({
+    required this.animation,
     required this.primaryColor,
     required this.secondaryColor,
-  });
+  }) : super(repaint: animation);
+
+  Shader _shaderFor(Size size, Rect rect) {
+    if (_cachedSize == size && _cachedShader != null) {
+      return _cachedShader!;
+    }
+    _cachedSize = size;
+    _cachedShader = SweepGradient(
+      colors: [primaryColor, secondaryColor, primaryColor],
+      transform: const GradientRotation(-math.pi / 2),
+    ).createShader(rect);
+    return _cachedShader!;
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = (size.width - 8.0) / 2;
+    final rect = Rect.fromCircle(center: center, radius: radius);
 
     final trackPaint = Paint()
       ..color = primaryColor.withValues(alpha: 0.15)
@@ -86,20 +126,17 @@ class _RingProgressPainter extends CustomPainter {
 
     canvas.drawCircle(center, radius, trackPaint);
 
-    final sweepAngle = progress * 2 * math.pi;
+    final sweepAngle = animation.value * 2 * math.pi;
 
     final ringPaint = Paint()
-      ..shader = SweepGradient(
-        colors: [primaryColor, secondaryColor, primaryColor],
-        transform: GradientRotation(-math.pi / 2),
-      ).createShader(Rect.fromCircle(center: center, radius: radius))
+      ..shader = _shaderFor(size, rect)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 6.0
       ..strokeCap = StrokeCap.round
       ..isAntiAlias = true;
 
     canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
+      rect,
       -math.pi / 2,
       sweepAngle,
       false,
@@ -109,5 +146,7 @@ class _RingProgressPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _RingProgressPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.primaryColor != primaryColor;
+      oldDelegate.animation != animation ||
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.secondaryColor != secondaryColor;
 }

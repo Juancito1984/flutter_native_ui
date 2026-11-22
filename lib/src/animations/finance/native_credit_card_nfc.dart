@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de Tarjeta de Crédito con Ondas NFC / Contactless.
 class NativeCreditCardNfc extends StatefulWidget {
@@ -7,6 +9,7 @@ class NativeCreditCardNfc extends StatefulWidget {
   final Color cardColor;
   final Color signalColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeCreditCardNfc({
     super.key,
@@ -15,6 +18,7 @@ class NativeCreditCardNfc extends StatefulWidget {
     this.cardColor = const Color(0xFF1E88E5),
     this.signalColor = const Color(0xFFFFCA28),
     this.duration = const Duration(milliseconds: 1500),
+    this.semanticLabel,
   });
 
   @override
@@ -31,7 +35,31 @@ class _NativeCreditCardNfcState extends State<NativeCreditCardNfc>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeCreditCardNfc oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+      );
+    }
   }
 
   @override
@@ -42,54 +70,55 @@ class _NativeCreditCardNfcState extends State<NativeCreditCardNfc>
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.width,
-            height: widget.height,
-            child: CustomPaint(
-              painter: _CreditCardNfcPainter(
-                progress: _controller.value,
-                cardColor: widget.cardColor,
-                signalColor: widget.signalColor,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.width, widget.height),
+          willChange: true,
+          painter: _CreditCardNfcPainter(
+            animation: _controller,
+            cardColor: widget.cardColor,
+            signalColor: widget.signalColor,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _CreditCardNfcPainter extends CustomPainter {
-  final double progress;
+  final Animation<double> animation;
   final Color cardColor;
   final Color signalColor;
 
-  const _CreditCardNfcPainter({
-    required this.progress,
+  _CreditCardNfcPainter({
+    required this.animation,
     required this.cardColor,
     required this.signalColor,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
     final cardPaint = Paint()
       ..color = cardColor
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
     final cardRect = RRect.fromRectAndRadius(
-      Rect.fromLTRB(0, size.height * 0.15, size.width * 0.75, size.height * 0.95),
+      Rect.fromLTRB(
+          0, size.height * 0.15, size.width * 0.75, size.height * 0.95),
       const Radius.circular(6.0),
     );
     canvas.drawRRect(cardRect, cardPaint);
 
     // Magnetic Strip / Chip
     final chipPaint = Paint()..color = const Color(0xFFFFD54F);
-    canvas.drawRect(Rect.fromLTWH(size.width * 0.1, size.height * 0.35, 10, 8), chipPaint);
+    canvas.drawRect(
+      Rect.fromLTWH(size.width * 0.1, size.height * 0.35, 10, 8),
+      chipPaint,
+    );
 
     // NFC Wireless Signal Arcs
     final signalPaint = Paint()
@@ -103,10 +132,18 @@ class _CreditCardNfcPainter extends CustomPainter {
     final cy = size.height * 0.35;
     final r = 6.0 + progress * 14.0;
 
-    canvas.drawArc(Rect.fromCircle(center: Offset(cx, cy), radius: r), -0.8, 1.6, false, signalPaint);
+    canvas.drawArc(
+      Rect.fromCircle(center: Offset(cx, cy), radius: r),
+      -0.8,
+      1.6,
+      false,
+      signalPaint,
+    );
   }
 
   @override
   bool shouldRepaint(covariant _CreditCardNfcPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.cardColor != cardColor;
+      oldDelegate.animation != animation ||
+      oldDelegate.cardColor != cardColor ||
+      oldDelegate.signalColor != signalColor;
 }

@@ -3,3 +3,4 @@ library;
 
 export 'src/animations/animations.dart';
 export 'src/icons/icons.dart';
+export 'src/theme/native_ui_theme.dart';

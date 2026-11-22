@@ -1,6 +1,6 @@
 # 🎯 Guía de Iconos Vectoriales Nativos
 
-La librería **`flutter_native_ui_nyk`** incluye **93 iconos vectoriales nativos** dibujados con `CustomPainter`. Al no requerir archivos SVG ni fuentes tipográficas de terceros, garantizan **0 sobrecarga en tiempo de ejecución**, peso mínimo y total nitidez a cualquier tamaño de pantalla.
+La librería **`flutter_native_ui_nyk`** incluye **101 iconos vectoriales nativos** dibujados con `CustomPainter`. Al no requerir archivos SVG ni fuentes tipográficas de terceros, garantizan **0 sobrecarga en tiempo de ejecución**, peso mínimo y total nitidez a cualquier tamaño de pantalla.
 
 ---
 
@@ -13,10 +13,11 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | **`size`** | `double` | `24.0` | Ancho y alto del contenedor del icono en píxeles lógicos. |
 | **`color`** | `Color?` | `null` | Color principal de trazo o relleno (si el icono es monocromático). Si es nulo, toma el tema actual. |
 | **`secondaryColor`** | `Color?` | `null` | Color secundario de acento para acabados bi-tonales. |
+| **`semanticLabel`** | `String?` | `null` | Etiqueta descriptiva opcional en `NativeIcons.nombre(...)` para lectores de pantalla (`Semantics`). |
 
 ---
 
-## 📂 Catálogo Completo por Categorías (93 Iconos / 21 Categorías)
+## 📂 Catálogo Completo por Categorías (101 Iconos / 21 Categorías)
 
 ### 1. 👥 Gestión de Negocios, Clientes & Servicios (`business`)
 | Icono | Clase Dart | Acceso NativeIcons | Descripción |
@@ -44,15 +45,14 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🪄 | `WandMagicIcon` | Varita mágica de prompts e IA generativa. |
 | 🔲 | `CpuChipIcon` | Procesador CPU / Chip NPU de IA. |
 
-### 2. 🔒 Biometría & Seguridad (`security`)
+### 4. 🔒 Biometría & Seguridad (`security`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 👆 | `FingerprintScanIcon` | Escaneo de huella dactilar. |
 | 👤 | `FaceIdIcon` | Reconocimiento facial / Face ID. |
 | 🔑 | `KeyholeLockIcon` | Candado con ojo de cerradura. |
-| 🛡️ | `ShieldCheckIcon` | Escudo de seguridad verificado. |
 
-### 3. 🏠 Domótica & Smart Home (`smarthome`)
+### 5. 🏠 Domótica & Smart Home (`smarthome`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🔓 | `SmartLockIcon` | Candado inteligente con señal inalámbrica. |
@@ -60,7 +60,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🌡️ | `ThermometerSmartIcon` | Termostato digital inteligente. |
 | ☀️ | `SolarPanelIcon` | Panel solar de energía limpia. |
 
-### 4. 🏋️ Salud, Fitness & Deportes (`fitness`)
+### 6. 🏋️ Salud, Fitness & Deportes (`fitness`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🏋️ | `DumbbellIcon` | Mancuerna / Pesas de gimnasio. |
@@ -68,14 +68,14 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 💧 | `WaterDropIcon` | Gota de agua / Hidratación. |
 | 🏆 | `TrophyAwardIcon` | Trofeo / Copa de victoria. |
 
-### 5. 📦 Logística, Envíos & GPS (`logistics`)
+### 7. 📦 Logística, Envíos & GPS (`logistics`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 📦 | `PackageBoxIcon` | Caja de paquete / Envío. |
 | 📷 | `QrScannerIcon` | Marco de escáner de código QR. |
 | 📍 | `LocationRadarIcon` | Pin de mapa con radar de ubicación. |
 
-### 6. 🔥 Firebase & Nube (`cloud`)
+### 8. 🔥 Firebase & Nube (`cloud`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🔥 | `FirebaseIcon` | Llama oficial de Firebase de 3 colores. |
@@ -84,34 +84,34 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | ☁️ | `CloudStorageIcon` | Nube de almacenamiento de datos. |
 | 🚫 | `DatabaseDisabledIcon` | Base de datos deshabilitada o fuera de línea. |
 
-### 7. 📱 Redes Sociales & Autenticación (`social`)
+### 9. 📱 Redes Sociales & Autenticación (`social`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🌐 | `GoogleIcon` | G multicolor oficial de Google. |
 | 👍 | `FacebookIcon` | Logotipo oficial de Facebook. |
 | 🍎 | `AppleIcon` | Manzana vectorial oficial de Apple. |
-| 🐙 | `GithubIcon` | Octocat / Logotipo de GitHub. |
+| 🐙 | `GitHubIcon` | Octocat / Logotipo de GitHub. |
 | 📸 | `InstagramIcon` | Cámara con gradiente de Instagram. |
 | 𝕏 | `TwitterXIcon` | Logotipo X / Twitter. |
-| 💼 | `LinkedinIcon` | Logotipo profesional de LinkedIn. |
-| 🎵 | `TiktokIcon` | Nota musical estilizada de TikTok. |
-| 💬 | `WhatsappIcon` | Burbuja de chat de WhatsApp. |
-| ▶️ | `YoutubeIcon` | Botón de reproducción oficial de YouTube. |
+| 💼 | `LinkedInIcon` | Logotipo profesional de LinkedIn. |
+| 🎵 | `TikTokIcon` | Nota musical estilizada de TikTok. |
+| 💬 | `WhatsAppIcon` | Burbuja de chat de WhatsApp. |
+| ▶️ | `YouTubeIcon` | Botón de reproducción oficial de YouTube. |
 
-### 8. 💳 Pasarelas de Pago (`payments`)
+### 10. 💳 Pasarelas de Pago (`payments`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 💳 | `VisaIcon` | Logotipo oficial de Visa. |
 | 💳 | `MastercardIcon` | Esferas entrelazadas de Mastercard. |
-| 🅿️ | `PaypalIcon` | Logotipo oficial de PayPal. |
+| 🅿️ | `PayPalIcon` | Logotipo oficial de PayPal. |
 
-### 9. ✦ Sistema & UI (`system`)
+### 11. ✦ Sistema & UI (`system`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | ✨ | `SparklesIcon` | Destellos de Inteligencia Artificial / Magia. |
 | 🛡️ | `ShieldCheckIcon` | Escudo de seguridad verificado. |
 
-### 10. 🏗️ Ingeniería & Construcción (`engineering`)
+### 12. 🏗️ Ingeniería & Construcción (`engineering`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 👷 | `HardhatWorkerIcon` | Casco de obrero de construcción. |
@@ -121,7 +121,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🚜 | `TractorIcon` | Tractor agrícola e industrial. |
 | 🛠️ | `EngineeringToolsIcon` | Herramientas cruzadas de ingeniería. |
 
-### 11. 🎵 Música & Controles (`music`)
+### 13. 🎵 Música & Controles (`music`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🎼 | `MusicSheetIcon` | Partitura musical. |
@@ -130,7 +130,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | ⏸️ | `PauseControlIcon` | Botón de pausa. |
 | ⏹️ | `StopControlIcon` | Botón de detención. |
 
-### 12. ⚽ Deportes & Fútbol (`football`)
+### 14. ⚽ Deportes & Fútbol (`football`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | ⚽ | `SoccerBallIcon` | Balón de fútbol clásico. |
@@ -142,7 +142,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 📢 | `RefereeWhistleIcon` | Silbato de árbitro. |
 | 📅 | `MatchCalendarIcon` | Calendario de partidos. |
 
-### 13. 💊 Farmacia & Salud (`pharmacy`)
+### 15. 💊 Farmacia & Salud (`pharmacy`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 💊 | `PillIcon` | Cápsula / Pastilla médica. |
@@ -152,7 +152,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🏥 | `HospitalBuildingIcon` | Edificio de hospital. |
 | 🍾 | `MedicineBottleIcon` | Frasco de medicina. |
 
-### 14. 🛒 E-Commerce (`ecommerce`)
+### 16. 🛒 E-Commerce (`ecommerce`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🛍️ | `ShoppingBagIcon` | Bolsa de compras. |
@@ -161,7 +161,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🚚 | `DeliveryTruckIcon` | Camión de envíos. |
 | 📊 | `BarcodeQrIcon` | Código de barras y QR. |
 
-### 15. 🍔 Gastronomía (`food`)
+### 17. 🍔 Gastronomía (`food`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🍽️ | `RestaurantPlateIcon` | Plato de restaurante con cubiertos. |
@@ -170,7 +170,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🛵 | `DeliveryMotorcycleIcon` | Motocicleta de reparto gastronómico. |
 | 👨‍🍳 | `ChefHatIcon` | Gorro de chef. |
 
-### 16. 💼 Finanzas (`finance`)
+### 18. 💼 Finanzas (`finance`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 👛 | `WalletIcon` | Billetera digital/física. |
@@ -179,7 +179,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 📈 | `TrendingChartIcon` | Gráfico financiero ascendente. |
 | 🏦 | `BankBuildingIcon` | Edificio bancario. |
 
-### 17. ✈️ Viajes & Turismo (`travel`)
+### 19. ✈️ Viajes & Turismo (`travel`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | ✈️ | `AirplaneIcon` | Avión comercial. |
@@ -188,7 +188,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🧭 | `CompassIcon` | Brújula de navegación. |
 | 🏨 | `HotelBedIcon` | Cama de hotel. |
 
-### 18. 🎓 Educación (`education`)
+### 20. 🎓 Educación (`education`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🎓 | `GraduationCapIcon` | Birrete de graduación. |
@@ -196,7 +196,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 📜 | `CertificateAwardIcon` | Certificado / Diploma. |
 | 💡 | `IdeaBulbIcon` | Bombilla de idea / conocimiento. |
 
-### 19. 🚗 Automotriz (`automotive`)
+### 21. 🚗 Automotriz (`automotive`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🚗 | `CarIcon` | Vehículo automóvil. |
@@ -209,11 +209,14 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 ## 💻 Ejemplos de Código
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart'; // o package:flutter/material.dart / widgets.dart
 import 'package:flutter_native_ui_nyk/flutter_native_ui_nyk.dart';
 
-// 1. Icono de Cerebro IA
-const aiBrain = BrainAiIcon(size: 48);
+// 1. Icono de Cerebro IA con etiqueta de accesibilidad
+final aiBrain = NativeIcons.brainAi(
+  size: 48,
+  semanticLabel: 'Inteligencia Artificial',
+);
 
 // 2. Icono de Huella Dactilar
 const fingerprint = FingerprintScanIcon(size: 32);

@@ -1,16 +1,21 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de cruz de error (Error Cross).
 class NativeErrorCross extends StatefulWidget {
   final double size;
   final Color? color;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeErrorCross({
     super.key,
     this.size = 56.0,
     this.color,
     this.duration = const Duration(milliseconds: 1000),
+    this.semanticLabel,
   });
 
   @override
@@ -27,7 +32,31 @@ class _NativeErrorCrossState extends State<NativeErrorCross>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..forward();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.forward,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeErrorCross oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.forward,
+      );
+    }
   }
 
   @override
@@ -38,42 +67,39 @@ class _NativeErrorCrossState extends State<NativeErrorCross>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette =
+        widget.color == null ? NativeUiTheme.resolve(context) : null;
+    final crossColor = widget.color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFE53935));
 
-    final crossColor = widget.color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFE53935));
-
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _ErrorCrossPainter(
-                progress: _controller.value,
-                color: crossColor,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _ErrorCrossPainter(
+            animation: _controller,
+            color: crossColor,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _ErrorCrossPainter extends CustomPainter {
-  final double progress;
+  final Animation<double> animation;
   final Color color;
 
-  const _ErrorCrossPainter({
-    required this.progress,
+  _ErrorCrossPainter({
+    required this.animation,
     required this.color,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
     final center = Offset(size.width / 2, size.height / 2);
     final radius = size.width / 2 - 4;
 
@@ -134,5 +160,5 @@ class _ErrorCrossPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _ErrorCrossPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.color != color;
+      oldDelegate.animation != animation || oldDelegate.color != color;
 }

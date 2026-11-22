@@ -1,17 +1,22 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de Excavadora en Movimiento de Excavación.
 class NativeExcavatorDigging extends StatefulWidget {
   final double size;
   final Color? excavatorColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeExcavatorDigging({
     super.key,
     this.size = 56.0,
     this.excavatorColor,
     this.duration = const Duration(milliseconds: 2000),
+    this.semanticLabel,
   });
 
   @override
@@ -28,7 +33,31 @@ class _NativeExcavatorDiggingState extends State<NativeExcavatorDigging>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat(reverse: true);
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeatReverse,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeExcavatorDigging oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeatReverse,
+      );
+    }
   }
 
   @override
@@ -39,39 +68,49 @@ class _NativeExcavatorDiggingState extends State<NativeExcavatorDigging>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette =
+        widget.excavatorColor == null ? NativeUiTheme.resolve(context) : null;
+    final color = widget.excavatorColor ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFFFB300));
 
-    final color = widget.excavatorColor ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFFFB300));
-
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _ExcavatorDiggingPainter(
-                armAngle: math.sin(_controller.value * math.pi) * 0.25,
-                color: color,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _ExcavatorDiggingPainter(
+            animation: _controller,
+            color: color,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _ExcavatorDiggingPainter extends CustomPainter {
-  final double armAngle;
+  static final RRect _trackRRect = RRect.fromRectAndRadius(
+    const Rect.fromLTWH(2, 16, 14, 5),
+    const Radius.circular(2.5),
+  );
+  static final RRect _cabinRRect = RRect.fromRectAndRadius(
+    const Rect.fromLTWH(5, 10, 8, 6),
+    const Radius.circular(1.5),
+  );
+  static final Path _armPath = Path()
+    ..moveTo(0, 0)
+    ..lineTo(5, -7)
+    ..lineTo(10, -2)
+    ..lineTo(11, 3);
+
+  final Animation<double> animation;
   final Color color;
 
-  const _ExcavatorDiggingPainter({
-    required this.armAngle,
+  _ExcavatorDiggingPainter({
+    required this.animation,
     required this.color,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -91,32 +130,21 @@ class _ExcavatorDiggingPainter extends CustomPainter {
       ..style = PaintingStyle.fill;
 
     // Track Base
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(const Rect.fromLTWH(2, 16, 14, 5), const Radius.circular(2.5)),
-      strokePaint,
-    );
+    canvas.drawRRect(_trackRRect, strokePaint);
 
     // Cabin
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(const Rect.fromLTWH(5, 10, 8, 6), const Radius.circular(1.5)),
-      fillPaint,
-    );
+    canvas.drawRRect(_cabinRRect, fillPaint);
 
     // Moving Arm
+    final armAngle = math.sin(animation.value * math.pi) * 0.25;
     canvas.save();
     canvas.translate(11, 11);
     canvas.rotate(armAngle);
-
-    final armPath = Path()
-      ..moveTo(0, 0)
-      ..lineTo(5, -7)
-      ..lineTo(10, -2)
-      ..lineTo(11, 3);
-    canvas.drawPath(armPath, strokePaint..strokeWidth = 2.0);
+    canvas.drawPath(_armPath, strokePaint..strokeWidth = 2.0);
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _ExcavatorDiggingPainter oldDelegate) =>
-      oldDelegate.armAngle != armAngle || oldDelegate.color != color;
+      oldDelegate.animation != animation || oldDelegate.color != color;
 }

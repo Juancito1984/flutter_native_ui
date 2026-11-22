@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de llave de auto.
 class CarKeyIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class CarKeyIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFFFB703));
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFFFB703));
 
     return SizedBox(
       width: size,
@@ -61,17 +66,20 @@ class _CarKeyPainter extends CustomPainter {
       ..style = PaintingStyle.fill;
 
     // Head Bow RRect
-    final head = RRect.fromRectAndRadius(const Rect.fromLTWH(3, 8, 8, 8), const Radius.circular(3));
+    final head = RRect.fromRectAndRadius(
+        const Rect.fromLTWH(3, 8, 8, 8), const Radius.circular(3));
     canvas.drawRRect(head, strokePaint);
     canvas.drawCircle(const Offset(7, 12), 1.6, fillPaint);
 
     // Blade
-    canvas.drawLine(const Offset(11, 12), const Offset(21, 12), strokePaint..strokeWidth = 2.0);
+    canvas.drawLine(const Offset(11, 12), const Offset(21, 12),
+        strokePaint..strokeWidth = 2.0);
     canvas.drawLine(const Offset(16, 12), const Offset(16, 15), strokePaint);
     canvas.drawLine(const Offset(19, 12), const Offset(19, 15), strokePaint);
   }
 
   @override
   bool shouldRepaint(covariant _CarKeyPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

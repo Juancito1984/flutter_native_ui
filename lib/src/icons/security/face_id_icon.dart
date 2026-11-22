@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Reconocimiento Facial / Face ID.
 class FaceIdIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class FaceIdIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : theme.colorScheme.secondary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : palette.secondary);
 
     return SizedBox(
       width: size,
@@ -64,27 +69,43 @@ class _FaceIdIconPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     // Top Left Corner
-    final tl = Path()..moveTo(3.0, 7.0)..lineTo(3.0, 4.0)..lineTo(7.0, 4.0);
+    final tl = Path()
+      ..moveTo(3.0, 7.0)
+      ..lineTo(3.0, 4.0)
+      ..lineTo(7.0, 4.0);
     canvas.drawPath(tl, bracketPaint);
 
     // Top Right Corner
-    final tr = Path()..moveTo(17.0, 4.0)..lineTo(21.0, 4.0)..lineTo(21.0, 7.0);
+    final tr = Path()
+      ..moveTo(17.0, 4.0)
+      ..lineTo(21.0, 4.0)
+      ..lineTo(21.0, 7.0);
     canvas.drawPath(tr, bracketPaint);
 
     // Bottom Left Corner
-    final bl = Path()..moveTo(3.0, 17.0)..lineTo(3.0, 20.0)..lineTo(7.0, 20.0);
+    final bl = Path()
+      ..moveTo(3.0, 17.0)
+      ..lineTo(3.0, 20.0)
+      ..lineTo(7.0, 20.0);
     canvas.drawPath(bl, bracketPaint);
 
     // Bottom Right Corner
-    final br = Path()..moveTo(17.0, 20.0)..lineTo(21.0, 20.0)..lineTo(21.0, 17.0);
+    final br = Path()
+      ..moveTo(17.0, 20.0)
+      ..lineTo(21.0, 20.0)
+      ..lineTo(21.0, 17.0);
     canvas.drawPath(br, bracketPaint);
 
     // Eyes
     canvas.drawLine(const Offset(8.0, 9.0), const Offset(8.0, 11.0), facePaint);
-    canvas.drawLine(const Offset(16.0, 9.0), const Offset(16.0, 11.0), facePaint);
+    canvas.drawLine(
+        const Offset(16.0, 9.0), const Offset(16.0, 11.0), facePaint);
 
     // Nose
-    final nose = Path()..moveTo(12.0, 10.0)..lineTo(12.0, 13.0)..lineTo(10.5, 13.0);
+    final nose = Path()
+      ..moveTo(12.0, 10.0)
+      ..lineTo(12.0, 13.0)
+      ..lineTo(10.5, 13.0);
     canvas.drawPath(nose, facePaint);
 
     // Smile
@@ -96,5 +117,6 @@ class _FaceIdIconPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _FaceIdIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

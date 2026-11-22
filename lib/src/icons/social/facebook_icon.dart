@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Icono vectorial oficial de Facebook.
 class FacebookIcon extends StatelessWidget {
@@ -42,7 +42,7 @@ class _FacebookIconPainter extends CustomPainter {
     canvas.drawCircle(const Offset(12, 12), 12, bgPaint);
 
     final fPaint = Paint()
-      ..color = Colors.white
+      ..color = const Color(0xFFFFFFFF)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 

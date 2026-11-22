@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de bolsa de compras para comercio electrónico.
 class ShoppingBagIcon extends StatelessWidget {
@@ -19,11 +21,17 @@ class ShoppingBagIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette =
+        ((color ?? bagColor) == null || (secondaryColor ?? handleColor) == null)
+            ? NativeUiTheme.resolve(context)
+            : null;
 
-    final primary = color ?? bagColor ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFAB47BC));
-    final accent = secondaryColor ?? handleColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFFFCA28));
+    final primary = color ??
+        bagColor ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFAB47BC));
+    final accent = secondaryColor ??
+        handleColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFFFCA28));
 
     return SizedBox(
       width: size,
@@ -83,5 +91,6 @@ class _ShoppingBagPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _ShoppingBagPainter oldDelegate) =>
-      oldDelegate.bagColor != bagColor || oldDelegate.handleColor != handleColor;
+      oldDelegate.bagColor != bagColor ||
+      oldDelegate.handleColor != handleColor;
 }

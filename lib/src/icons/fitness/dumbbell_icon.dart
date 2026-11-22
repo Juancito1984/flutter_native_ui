@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Mancuerna / Pesas de Gimnasio.
 class DumbbellIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class DumbbellIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : theme.colorScheme.secondary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : palette.secondary);
 
     return SizedBox(
       width: size,
@@ -62,18 +67,32 @@ class _DumbbellIconPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     // Handle Line
-    canvas.drawLine(const Offset(7.0, 12.0), const Offset(17.0, 12.0), handlePaint);
+    canvas.drawLine(
+        const Offset(7.0, 12.0), const Offset(17.0, 12.0), handlePaint);
 
     // Left Weights (Vibrant Accent Fill)
-    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(2.0, 7.0, 5.0, 17.0), const Radius.circular(1.5)), weightFill);
-    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(5.0, 9.0, 7.0, 15.0), const Radius.circular(1.0)), weightFill);
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(const Rect.fromLTRB(2.0, 7.0, 5.0, 17.0),
+            const Radius.circular(1.5)),
+        weightFill);
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(const Rect.fromLTRB(5.0, 9.0, 7.0, 15.0),
+            const Radius.circular(1.0)),
+        weightFill);
 
     // Right Weights (Vibrant Accent Fill)
-    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(19.0, 7.0, 22.0, 17.0), const Radius.circular(1.5)), weightFill);
-    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(17.0, 9.0, 19.0, 15.0), const Radius.circular(1.0)), weightFill);
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(const Rect.fromLTRB(19.0, 7.0, 22.0, 17.0),
+            const Radius.circular(1.5)),
+        weightFill);
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(const Rect.fromLTRB(17.0, 9.0, 19.0, 15.0),
+            const Radius.circular(1.0)),
+        weightFill);
   }
 
   @override
   bool shouldRepaint(covariant _DumbbellIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

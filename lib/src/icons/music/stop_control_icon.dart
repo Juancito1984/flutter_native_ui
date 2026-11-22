@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de botón de detención.
 class StopControlIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class StopControlIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFE53935));
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFE53935));
 
     return SizedBox(
       width: size,

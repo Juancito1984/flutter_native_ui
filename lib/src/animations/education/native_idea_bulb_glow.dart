@@ -1,16 +1,21 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de bombilla de idea con destello resplandeciente.
 class NativeIdeaBulbGlow extends StatefulWidget {
   final double size;
   final Color? bulbColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeIdeaBulbGlow({
     super.key,
     this.size = 48.0,
     this.bulbColor,
     this.duration = const Duration(milliseconds: 1500),
+    this.semanticLabel,
   });
 
   @override
@@ -27,7 +32,33 @@ class _NativeIdeaBulbGlowState extends State<NativeIdeaBulbGlow>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat(reverse: true);
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeatReverse,
+      reducedMotionValue: 1.0,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeIdeaBulbGlow oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeatReverse,
+        reducedMotionValue: 1.0,
+      );
+    }
   }
 
   @override
@@ -38,39 +69,44 @@ class _NativeIdeaBulbGlowState extends State<NativeIdeaBulbGlow>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette =
+        widget.bulbColor == null ? NativeUiTheme.resolve(context) : null;
+    final color = widget.bulbColor ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFFFB300));
 
-    final color = widget.bulbColor ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFFFB300));
-
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _IdeaBulbGlowPainter(
-                glowAlpha: 0.3 + (_controller.value * 0.7),
-                bulbColor: color,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _IdeaBulbGlowPainter(
+            animation: _controller,
+            bulbColor: color,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _IdeaBulbGlowPainter extends CustomPainter {
-  final double glowAlpha;
+  static final Path _bulbPath = Path()
+    ..moveTo(9, 18)
+    ..lineTo(15, 18)
+    ..lineTo(15, 16)
+    ..cubicTo(18, 14, 19, 10, 17, 6.5)
+    ..cubicTo(15, 3, 9, 3, 7, 6.5)
+    ..cubicTo(5, 10, 6, 14, 9, 16)
+    ..close();
+
+  final Animation<double> animation;
   final Color bulbColor;
 
-  const _IdeaBulbGlowPainter({
-    required this.glowAlpha,
+  _IdeaBulbGlowPainter({
+    required this.animation,
     required this.bulbColor,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -84,6 +120,7 @@ class _IdeaBulbGlowPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..isAntiAlias = true;
 
+    final glowAlpha = 0.3 + (animation.value * 0.7);
     final glowPaint = Paint()
       ..color = bulbColor.withValues(alpha: glowAlpha)
       ..style = PaintingStyle.stroke
@@ -91,15 +128,7 @@ class _IdeaBulbGlowPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
 
     // Bulb Contour
-    final bulbPath = Path()
-      ..moveTo(9, 18)
-      ..lineTo(15, 18)
-      ..lineTo(15, 16)
-      ..cubicTo(18, 14, 19, 10, 17, 6.5)
-      ..cubicTo(15, 3, 9, 3, 7, 6.5)
-      ..cubicTo(5, 10, 6, 14, 9, 16)
-      ..close();
-    canvas.drawPath(bulbPath, bulbStroke);
+    canvas.drawPath(_bulbPath, bulbStroke);
 
     // Rays Glow
     canvas.drawLine(const Offset(12, 1), const Offset(12, 3), glowPaint);
@@ -109,5 +138,5 @@ class _IdeaBulbGlowPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _IdeaBulbGlowPainter oldDelegate) =>
-      oldDelegate.glowAlpha != glowAlpha || oldDelegate.bulbColor != bulbColor;
+      oldDelegate.animation != animation || oldDelegate.bulbColor != bulbColor;
 }

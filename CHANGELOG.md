@@ -1,3 +1,27 @@
+## 1.3.0
+
+* **Desacoplamiento Total de `material.dart` (`package:flutter/widgets.dart` puro) — Preparado para Flutter 3.50+ (`material_ui` & `cupertino_ui`)**:
+  - Migración del 100 % de `lib/` (101 iconos, 35 animaciones y catálogos) a **`package:flutter/widgets.dart` puro**, eliminando cualquier importación del legado `package:flutter/material.dart`.
+  - Compatibilidad nativa inmediata con proyectos nuevos de Flutter 3.50+ basados en `package:material_ui`, `package:cupertino_ui`, aplicaciones existentes con `package:flutter/material.dart` y `WidgetsApp`, **sin requerir `MaterialUiCompatibilityBridge`**.
+  - Reimplementación de `NativeShimmerButton` sobre primitivas accesibles de `flutter/widgets.dart` (`Semantics`, `FocusableActionDetector`, `GestureDetector`), eliminando su dependencia de `ElevatedButton`.
+  - Nuevo `InheritedWidget` ligero opcional **`NativeUiTheme`** / **`NativeUiThemeData`** con detección automática de modo claro/oscuro desde `IconTheme`, `DefaultTextStyle` y `MediaQuery`, y evaluación perezosa (*lazy*) cuando se especifican colores explícitos.
+* **Alineación Real de SDK y Migración Completa a Color `.withValues()`**:
+  - Ajuste preciso del rango de SDK en `pubspec.yaml` a `sdk: ">=3.6.0 <4.0.0"` y `flutter: ">=3.27.0"` para garantizar compatibilidad real con `Color.withValues(alpha: ...)`.
+  - Migración de los últimos usos heredados de `.withOpacity()` a `.withValues(alpha: ...)` en `NativeCryptoChartUp`, `NativePulseRipple`, `NativePulseBadge` y `NativeShimmerButton`, eliminando los `ignore_for_file: deprecated_member_use`.
+* **Motor de Animaciones de Alto Rendimiento (0 Rebuilds por Frame a 60–120 FPS)**:
+  - Eliminación completa de `AnimatedBuilder` en las **35 animaciones nativas**, logrando **0 reconstrucciones de widgets por frame**.
+  - Migración a `CustomPainter(repaint: _controller)` con `willChange: true` en 32 animaciones (incluyendo `NativeBouncingDots`, `NativePulseRipple`, el halo de `NativePulseBadge`, el brillo de `NativeShimmerButton` y `NativeSkeletonShimmer`) y a `RotationTransition` / `ScaleTransition` nativos del compositor en `NativeLoadingSpinner`, `NativePulsingHeart` y `NativeCartBadgePulse`.
+  - Caché estática de trazados vectoriales (`Path` / `RRect`) y caché de `Shader` (`SweepGradient` en `NativeRingProgress`) y `Path` por tamaño (`NativeHeartbeatPulse`) para evitar asignaciones de memoria por frame.
+  - Correcciones en `shouldRepaint` (`NativeRingProgress`, `NativeAiThinkingOrbit`, `NativeRadarPin`, `NativeCreditCardNfc`, `NativeFingerprintScan`), liberación explícita de `CurvedAnimation` en `NativePulsingHeart` y optimización `canvas.clipRRect` en `PillIcon`.
+* **Ciclo de Vida Dinámico y Accesibilidad en las 35 Animaciones y los 101 Iconos**:
+  - Soporte dinámico de `duration` mediante `didUpdateWidget` en las 35 animaciones (incluyendo nuevo parámetro opcional `duration` en `NativeShimmerButton` y `NativeSkeletonShimmer`).
+  - Soporte automático para accesibilidad de movimiento reducido respetando `MediaQuery.disableAnimationsOf(context)`.
+  - Nuevo parámetro opcional `semanticLabel` en los 101 métodos de `NativeIcons` y en las 35 animaciones de `NativeAnimations` (y sus clases individuales) para compatibilidad con lectores de pantalla (`Semantics`).
+* **App de Ejemplo Migrada a `material_ui` (Flutter 3.50.0), Documentación y Cobertura Total de Tests**:
+  - Migración completa de `example/` a **`package:material_ui`** (`material_ui: ^1.11.1`) sin advertencias de deprecación (`deprecated_member_use` removido de `example/analysis_options.yaml`), integrando `NativeUiTheme` sincronizado con el `ColorScheme` de Material 3.
+  - Corrección del conteo oficial a **101 iconos vectoriales nativos** (antes reportados como 93) en `README.md`, `doc/es/`, `doc/en/`, KDoc y `example/`.
+  - Ampliación de `test/flutter_native_ui_test.dart` y `example/test/widget_test.dart` con cobertura de renderizado para los 101 iconos (modo claro y oscuro), las 35 animaciones (verificando 0 `AnimatedBuilder`), renderizado puro sin `MaterialApp`, `NativeUiTheme`, `semanticLabel`, `disableAnimations`, actualización dinámica de `duration` y navegación completa en `example/` con `material_ui`.
+
 ## 1.2.0
 
 * **Nueva Suite de Iconos para Negocios, Clientes y Servicios (`business`)**:

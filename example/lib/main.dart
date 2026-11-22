@@ -1,7 +1,5 @@
-// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
-
-import 'package:flutter/material.dart';
 import 'package:flutter_native_ui_nyk/flutter_native_ui_nyk.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -15,6 +13,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  static const _seedColor = Color(0xFF216971);
   bool _isDarkMode = false;
 
   void _toggleTheme() {
@@ -25,17 +24,36 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    final lightScheme = ColorScheme.fromSeed(
+      seedColor: _seedColor,
+      brightness: Brightness.light,
+    );
+    final darkScheme = ColorScheme.fromSeed(
+      seedColor: _seedColor,
+      brightness: Brightness.dark,
+    );
+
     return MaterialApp(
       title: 'flutter_native_ui Demo (NyK)',
       debugShowCheckedModeBanner: false,
-      theme: _isDarkMode
-          ? ThemeData.dark(useMaterial3: true)
-          : ThemeData(
-              useMaterial3: true,
-              colorScheme: ColorScheme.fromSeed(
-                seedColor: const Color(0xFF216971),
-              ),
-            ),
+      themeMode: _isDarkMode ? ThemeMode.dark : ThemeMode.light,
+      theme: ThemeData(colorScheme: lightScheme),
+      darkTheme: ThemeData(colorScheme: darkScheme),
+      builder: (context, child) {
+        final scheme = Theme.of(context).colorScheme;
+        return NativeUiTheme(
+          data: NativeUiThemeData(
+            brightness: scheme.brightness,
+            primaryColor: scheme.primary,
+            onPrimaryColor: scheme.onPrimary,
+            secondaryColor: scheme.secondary,
+            onSurfaceColor: scheme.onSurface,
+            onSurfaceVariantColor: scheme.onSurfaceVariant,
+            errorColor: scheme.error,
+          ),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       home: DemoHomeScreen(
         isDarkMode: _isDarkMode,
         onToggleTheme: _toggleTheme,
@@ -77,7 +95,7 @@ class DemoHomeScreen extends StatelessWidget {
               _buildMenuCard(
                 context: context,
                 title: 'Catálogo de Iconos (NativeIcons)',
-                subtitle: '93 iconos accedidos con NativeIcons.nombre(...)',
+                subtitle: '101 iconos accedidos con NativeIcons.nombre(...)',
                 leadingWidget: NativeIcons.sparkles(size: 38),
                 onTap: () {
                   Navigator.push(
@@ -131,9 +149,7 @@ class DemoHomeScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .primaryContainer
+                  color: Theme.of(context).colorScheme.primaryContainer
                       .withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -177,7 +193,7 @@ class ExampleIconsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Catálogo NativeIcons (93 Iconos)')),
+      appBar: AppBar(title: const Text('Catálogo NativeIcons (101 Iconos)')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -192,44 +208,69 @@ class ExampleIconsScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _buildIconGrid([
               _IconItem(
-                  name: 'Directorio', icon: NativeIcons.clientDirectory(size: 36)),
+                name: 'Directorio',
+                icon: NativeIcons.clientDirectory(size: 36),
+              ),
               _IconItem(
-                  name: 'Llamada', icon: NativeIcons.phoneCallContact(size: 36)),
+                name: 'Llamada',
+                icon: NativeIcons.phoneCallContact(size: 36),
+              ),
               _IconItem(
-                  name: 'Orden Serv.', icon: NativeIcons.workOrderTool(size: 36)),
+                name: 'Orden Serv.',
+                icon: NativeIcons.workOrderTool(size: 36),
+              ),
               _IconItem(
-                  name: 'Recibo', icon: NativeIcons.receiptBill(size: 36)),
+                name: 'Recibo',
+                icon: NativeIcons.receiptBill(size: 36),
+              ),
               _IconItem(
-                  name: 'Alerta Mora', icon: NativeIcons.debtAlertBadge(size: 36)),
+                name: 'Alerta Mora',
+                icon: NativeIcons.debtAlertBadge(size: 36),
+              ),
             ]),
             const SizedBox(height: 24),
             _buildSectionTitle('💰 Control de Préstamos & Cartera'),
             const SizedBox(height: 12),
             _buildIconGrid([
               _IconItem(
-                  name: 'Préstamo', icon: NativeIcons.loanHandMoney(size: 36)),
+                name: 'Préstamo',
+                icon: NativeIcons.loanHandMoney(size: 36),
+              ),
               _IconItem(
-                  name: 'Cuotas Cobro', icon: NativeIcons.calendarSchedulePay(size: 36)),
+                name: 'Cuotas Cobro',
+                icon: NativeIcons.calendarSchedulePay(size: 36),
+              ),
               _IconItem(
-                  name: 'Pagaré', icon: NativeIcons.promissoryNote(size: 36)),
+                name: 'Pagaré',
+                icon: NativeIcons.promissoryNote(size: 36),
+              ),
               _IconItem(
-                  name: 'Calculadora', icon: NativeIcons.loanCalculator(size: 36)),
+                name: 'Calculadora',
+                icon: NativeIcons.loanCalculator(size: 36),
+              ),
               _IconItem(
-                  name: 'Garantía', icon: NativeIcons.collateralAsset(size: 36)),
+                name: 'Garantía',
+                icon: NativeIcons.collateralAsset(size: 36),
+              ),
             ]),
             const SizedBox(height: 24),
-
 
             const SizedBox(height: 16),
             _buildSectionTitle('🤖 Inteligencia Artificial & GenAI'),
             const SizedBox(height: 12),
             _buildIconGrid([
               _IconItem(
-                  name: 'Cerebro IA', icon: NativeIcons.brainAi(size: 36)),
+                name: 'Cerebro IA',
+                icon: NativeIcons.brainAi(size: 36),
+              ),
               _IconItem(
-                  name: 'Bot Chat', icon: NativeIcons.botMessage(size: 36)),
+                name: 'Bot Chat',
+                icon: NativeIcons.botMessage(size: 36),
+              ),
               _IconItem(
-                  name: 'Varita Prompt', icon: NativeIcons.wandMagic(size: 36)),
+                name: 'Varita Prompt',
+                icon: NativeIcons.wandMagic(size: 36),
+              ),
               _IconItem(name: 'Chip CPU', icon: NativeIcons.cpuChip(size: 36)),
             ]),
             const SizedBox(height: 24),
@@ -237,51 +278,77 @@ class ExampleIconsScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _buildIconGrid([
               _IconItem(
-                  name: 'Huella', icon: NativeIcons.fingerprintScan(size: 36)),
+                name: 'Huella',
+                icon: NativeIcons.fingerprintScan(size: 36),
+              ),
               _IconItem(name: 'Face ID', icon: NativeIcons.faceId(size: 36)),
               _IconItem(
-                  name: 'Cerradura', icon: NativeIcons.keyholeLock(size: 36)),
+                name: 'Cerradura',
+                icon: NativeIcons.keyholeLock(size: 36),
+              ),
               _IconItem(
-                  name: 'Escudo', icon: NativeIcons.shieldCheck(size: 36)),
+                name: 'Escudo',
+                icon: NativeIcons.shieldCheck(size: 36),
+              ),
             ]),
             const SizedBox(height: 24),
             _buildSectionTitle('🏠 Domótica y Smart Home'),
             const SizedBox(height: 12),
             _buildIconGrid([
               _IconItem(
-                  name: 'Smart Lock', icon: NativeIcons.smartLock(size: 36)),
+                name: 'Smart Lock',
+                icon: NativeIcons.smartLock(size: 36),
+              ),
               _IconItem(
-                  name: 'Foco Smart',
-                  icon: NativeIcons.lightBulbSmart(size: 36)),
+                name: 'Foco Smart',
+                icon: NativeIcons.lightBulbSmart(size: 36),
+              ),
               _IconItem(
-                  name: 'Termostato',
-                  icon: NativeIcons.thermometerSmart(size: 36)),
+                name: 'Termostato',
+                icon: NativeIcons.thermometerSmart(size: 36),
+              ),
               _IconItem(
-                  name: 'Panel Solar', icon: NativeIcons.solarPanel(size: 36)),
+                name: 'Panel Solar',
+                icon: NativeIcons.solarPanel(size: 36),
+              ),
             ]),
             const SizedBox(height: 24),
             _buildSectionTitle('🏋️ Salud, Fitness y Deportes'),
             const SizedBox(height: 12),
             _buildIconGrid([
               _IconItem(
-                  name: 'Mancuerna', icon: NativeIcons.dumbbell(size: 36)),
+                name: 'Mancuerna',
+                icon: NativeIcons.dumbbell(size: 36),
+              ),
               _IconItem(
-                  name: 'Calorías', icon: NativeIcons.flameKcal(size: 36)),
+                name: 'Calorías',
+                icon: NativeIcons.flameKcal(size: 36),
+              ),
               _IconItem(
-                  name: 'Gota Agua', icon: NativeIcons.waterDrop(size: 36)),
+                name: 'Gota Agua',
+                icon: NativeIcons.waterDrop(size: 36),
+              ),
               _IconItem(
-                  name: 'Trofeo', icon: NativeIcons.trophyAward(size: 36)),
+                name: 'Trofeo',
+                icon: NativeIcons.trophyAward(size: 36),
+              ),
             ]),
             const SizedBox(height: 24),
             _buildSectionTitle('📦 Logística, Envíos y GPS'),
             const SizedBox(height: 12),
             _buildIconGrid([
               _IconItem(
-                  name: 'Paquete', icon: NativeIcons.packageBox(size: 36)),
+                name: 'Paquete',
+                icon: NativeIcons.packageBox(size: 36),
+              ),
               _IconItem(
-                  name: 'Escáner QR', icon: NativeIcons.qrScanner(size: 36)),
+                name: 'Escáner QR',
+                icon: NativeIcons.qrScanner(size: 36),
+              ),
               _IconItem(
-                  name: 'Radar GPS', icon: NativeIcons.locationRadar(size: 36)),
+                name: 'Radar GPS',
+                icon: NativeIcons.locationRadar(size: 36),
+              ),
             ]),
             const SizedBox(height: 24),
             _buildSectionTitle('🔥 Firebase & Nube'),
@@ -289,13 +356,18 @@ class ExampleIconsScreen extends StatelessWidget {
             _buildIconGrid([
               _IconItem(name: 'Firebase', icon: NativeIcons.firebase(size: 36)),
               _IconItem(
-                  name: 'Firestore', icon: NativeIcons.firestore(size: 36)),
+                name: 'Firestore',
+                icon: NativeIcons.firestore(size: 36),
+              ),
               _IconItem(name: 'Auth', icon: NativeIcons.firebaseAuth(size: 36)),
               _IconItem(
-                  name: 'Storage', icon: NativeIcons.cloudStorage(size: 36)),
+                name: 'Storage',
+                icon: NativeIcons.cloudStorage(size: 36),
+              ),
               _IconItem(
-                  name: 'Base Offline',
-                  icon: NativeIcons.databaseDisabled(size: 36)),
+                name: 'Base Offline',
+                icon: NativeIcons.databaseDisabled(size: 36),
+              ),
             ]),
             const SizedBox(height: 24),
             _buildSectionTitle('📱 Redes Sociales y Autenticación'),
@@ -306,9 +378,13 @@ class ExampleIconsScreen extends StatelessWidget {
               _IconItem(name: 'Apple', icon: NativeIcons.apple(size: 36)),
               _IconItem(name: 'GitHub', icon: NativeIcons.github(size: 36)),
               _IconItem(
-                  name: 'Instagram', icon: NativeIcons.instagram(size: 36)),
+                name: 'Instagram',
+                icon: NativeIcons.instagram(size: 36),
+              ),
               _IconItem(
-                  name: 'Twitter / X', icon: NativeIcons.twitterX(size: 36)),
+                name: 'Twitter / X',
+                icon: NativeIcons.twitterX(size: 36),
+              ),
               _IconItem(name: 'LinkedIn', icon: NativeIcons.linkedin(size: 36)),
               _IconItem(name: 'TikTok', icon: NativeIcons.tiktok(size: 36)),
               _IconItem(name: 'WhatsApp', icon: NativeIcons.whatsapp(size: 36)),
@@ -320,7 +396,9 @@ class ExampleIconsScreen extends StatelessWidget {
             _buildIconGrid([
               _IconItem(name: 'Visa', icon: NativeIcons.visa(size: 40)),
               _IconItem(
-                  name: 'Mastercard', icon: NativeIcons.mastercard(size: 40)),
+                name: 'Mastercard',
+                icon: NativeIcons.mastercard(size: 40),
+              ),
               _IconItem(name: 'PayPal', icon: NativeIcons.paypal(size: 40)),
             ]),
             const SizedBox(height: 24),
@@ -328,29 +406,44 @@ class ExampleIconsScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _buildIconGrid([
               _IconItem(
-                  name: 'Ingeniero', icon: NativeIcons.hardhatWorker(size: 36)),
+                name: 'Ingeniero',
+                icon: NativeIcons.hardhatWorker(size: 36),
+              ),
               _IconItem(
-                  name: 'Cuadrilla', icon: NativeIcons.workCrew(size: 36)),
+                name: 'Cuadrilla',
+                icon: NativeIcons.workCrew(size: 36),
+              ),
               _IconItem(
-                  name: 'Excavadora', icon: NativeIcons.excavator(size: 36)),
+                name: 'Excavadora',
+                icon: NativeIcons.excavator(size: 36),
+              ),
               _IconItem(
-                  name: 'Volqueta', icon: NativeIcons.dumpTruck(size: 36)),
+                name: 'Volqueta',
+                icon: NativeIcons.dumpTruck(size: 36),
+              ),
               _IconItem(name: 'Tractor', icon: NativeIcons.tractor(size: 36)),
               _IconItem(
-                  name: 'Herramientas',
-                  icon: NativeIcons.engineeringTools(size: 36)),
+                name: 'Herramientas',
+                icon: NativeIcons.engineeringTools(size: 36),
+              ),
             ]),
             const SizedBox(height: 24),
             _buildSectionTitle('🎵 Música y Audio'),
             const SizedBox(height: 12),
             _buildIconGrid([
               _IconItem(
-                  name: 'Partitura', icon: NativeIcons.musicSheet(size: 36)),
+                name: 'Partitura',
+                icon: NativeIcons.musicSheet(size: 36),
+              ),
               _IconItem(
-                  name: 'Acordes', icon: NativeIcons.musicChords(size: 36)),
+                name: 'Acordes',
+                icon: NativeIcons.musicChords(size: 36),
+              ),
               _IconItem(name: 'Play', icon: NativeIcons.playControl(size: 36)),
               _IconItem(
-                  name: 'Pause', icon: NativeIcons.pauseControl(size: 36)),
+                name: 'Pause',
+                icon: NativeIcons.pauseControl(size: 36),
+              ),
               _IconItem(name: 'Stop', icon: NativeIcons.stopControl(size: 36)),
             ]),
             const SizedBox(height: 24),
@@ -359,19 +452,27 @@ class ExampleIconsScreen extends StatelessWidget {
             _buildIconGrid([
               _IconItem(name: 'Balón', icon: NativeIcons.soccerBall(size: 36)),
               _IconItem(
-                  name: 'Jugador', icon: NativeIcons.soccerPlayer(size: 36)),
+                name: 'Jugador',
+                icon: NativeIcons.soccerPlayer(size: 36),
+              ),
               _IconItem(name: 'Equipo', icon: NativeIcons.soccerTeam(size: 36)),
               _IconItem(
-                  name: 'T. Amarilla', icon: NativeIcons.yellowCard(size: 36)),
+                name: 'T. Amarilla',
+                icon: NativeIcons.yellowCard(size: 36),
+              ),
               _IconItem(name: 'T. Roja', icon: NativeIcons.redCard(size: 36)),
               _IconItem(
-                  name: 'Doble Tarjeta',
-                  icon: NativeIcons.refereeCard(size: 36)),
+                name: 'Doble Tarjeta',
+                icon: NativeIcons.refereeCard(size: 36),
+              ),
               _IconItem(
-                  name: 'Silbato', icon: NativeIcons.refereeWhistle(size: 36)),
+                name: 'Silbato',
+                icon: NativeIcons.refereeWhistle(size: 36),
+              ),
               _IconItem(
-                  name: 'Calendario',
-                  icon: NativeIcons.matchCalendar(size: 36)),
+                name: 'Calendario',
+                icon: NativeIcons.matchCalendar(size: 36),
+              ),
             ]),
             const SizedBox(height: 24),
             _buildSectionTitle('💊 Farmacia y Salud'),
@@ -380,15 +481,21 @@ class ExampleIconsScreen extends StatelessWidget {
               _IconItem(name: 'Pastilla', icon: NativeIcons.pill(size: 36)),
               _IconItem(name: 'Jeringa', icon: NativeIcons.syringe(size: 36)),
               _IconItem(
-                  name: 'Estetoscopio',
-                  icon: NativeIcons.stethoscope(size: 36)),
+                name: 'Estetoscopio',
+                icon: NativeIcons.stethoscope(size: 36),
+              ),
               _IconItem(
-                  name: 'Botiquín', icon: NativeIcons.firstAidKit(size: 36)),
+                name: 'Botiquín',
+                icon: NativeIcons.firstAidKit(size: 36),
+              ),
               _IconItem(
-                  name: 'Hospital',
-                  icon: NativeIcons.hospitalBuilding(size: 36)),
+                name: 'Hospital',
+                icon: NativeIcons.hospitalBuilding(size: 36),
+              ),
               _IconItem(
-                  name: 'Medicina', icon: NativeIcons.medicineBottle(size: 36)),
+                name: 'Medicina',
+                icon: NativeIcons.medicineBottle(size: 36),
+              ),
             ]),
             const SizedBox(height: 24),
             _buildSectionTitle('🛒 Comercio Electrónico'),
@@ -396,28 +503,39 @@ class ExampleIconsScreen extends StatelessWidget {
             _buildIconGrid([
               _IconItem(name: 'Bolsa', icon: NativeIcons.shoppingBag(size: 36)),
               _IconItem(
-                  name: 'Carrito', icon: NativeIcons.shoppingCart(size: 36)),
+                name: 'Carrito',
+                icon: NativeIcons.shoppingCart(size: 36),
+              ),
               _IconItem(
-                  name: 'Descuento', icon: NativeIcons.tagDiscount(size: 36)),
+                name: 'Descuento',
+                icon: NativeIcons.tagDiscount(size: 36),
+              ),
               _IconItem(
-                  name: 'Camión Envío',
-                  icon: NativeIcons.deliveryTruck(size: 36)),
+                name: 'Camión Envío',
+                icon: NativeIcons.deliveryTruck(size: 36),
+              ),
               _IconItem(
-                  name: 'Código QR', icon: NativeIcons.barcodeQr(size: 36)),
+                name: 'Código QR',
+                icon: NativeIcons.barcodeQr(size: 36),
+              ),
             ]),
             const SizedBox(height: 24),
             _buildSectionTitle('🍔 Gastronomía y Delivery'),
             const SizedBox(height: 12),
             _buildIconGrid([
               _IconItem(
-                  name: 'Restaurante',
-                  icon: NativeIcons.restaurantPlate(size: 36)),
+                name: 'Restaurante',
+                icon: NativeIcons.restaurantPlate(size: 36),
+              ),
               _IconItem(
-                  name: 'Comida', icon: NativeIcons.burgerPizza(size: 36)),
+                name: 'Comida',
+                icon: NativeIcons.burgerPizza(size: 36),
+              ),
               _IconItem(name: 'Café', icon: NativeIcons.coffeeCup(size: 36)),
               _IconItem(
-                  name: 'Moto Reparto',
-                  icon: NativeIcons.deliveryMotorcycle(size: 36)),
+                name: 'Moto Reparto',
+                icon: NativeIcons.deliveryMotorcycle(size: 36),
+              ),
               _IconItem(name: 'Chef', icon: NativeIcons.chefHat(size: 36)),
             ]),
             const SizedBox(height: 24),
@@ -426,13 +544,21 @@ class ExampleIconsScreen extends StatelessWidget {
             _buildIconGrid([
               _IconItem(name: 'Billetera', icon: NativeIcons.wallet(size: 36)),
               _IconItem(
-                  name: 'Alcancía', icon: NativeIcons.piggyBank(size: 36)),
+                name: 'Alcancía',
+                icon: NativeIcons.piggyBank(size: 36),
+              ),
               _IconItem(
-                  name: 'Bitcoin', icon: NativeIcons.bitcoinCrypto(size: 36)),
+                name: 'Bitcoin',
+                icon: NativeIcons.bitcoinCrypto(size: 36),
+              ),
               _IconItem(
-                  name: 'Tendencia', icon: NativeIcons.trendingChart(size: 36)),
+                name: 'Tendencia',
+                icon: NativeIcons.trendingChart(size: 36),
+              ),
               _IconItem(
-                  name: 'Banco', icon: NativeIcons.bankBuilding(size: 36)),
+                name: 'Banco',
+                icon: NativeIcons.bankBuilding(size: 36),
+              ),
             ]),
             const SizedBox(height: 24),
             _buildSectionTitle('✈️ Viajes y Turismo'),
@@ -449,13 +575,18 @@ class ExampleIconsScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _buildIconGrid([
               _IconItem(
-                  name: 'Birrete', icon: NativeIcons.graduationCap(size: 36)),
+                name: 'Birrete',
+                icon: NativeIcons.graduationCap(size: 36),
+              ),
               _IconItem(name: 'Libro', icon: NativeIcons.bookOpen(size: 36)),
               _IconItem(
-                  name: 'Certificado',
-                  icon: NativeIcons.certificateAward(size: 36)),
+                name: 'Certificado',
+                icon: NativeIcons.certificateAward(size: 36),
+              ),
               _IconItem(
-                  name: 'Idea Foco', icon: NativeIcons.ideaBulb(size: 36)),
+                name: 'Idea Foco',
+                icon: NativeIcons.ideaBulb(size: 36),
+              ),
             ]),
             const SizedBox(height: 24),
             _buildSectionTitle('🚗 Automotriz y Movilidad'),
@@ -464,9 +595,13 @@ class ExampleIconsScreen extends StatelessWidget {
               _IconItem(name: 'Automóvil', icon: NativeIcons.car(size: 36)),
               _IconItem(name: 'Gasolina', icon: NativeIcons.fuelGas(size: 36)),
               _IconItem(
-                  name: 'Velocímetro', icon: NativeIcons.speedometer(size: 36)),
+                name: 'Velocímetro',
+                icon: NativeIcons.speedometer(size: 36),
+              ),
               _IconItem(
-                  name: 'Llave Coche', icon: NativeIcons.carKey(size: 36)),
+                name: 'Llave Coche',
+                icon: NativeIcons.carKey(size: 36),
+              ),
             ]),
           ],
         ),
@@ -478,9 +613,7 @@ class ExampleIconsScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Theme.of(context)
-            .colorScheme
-            .primaryContainer
+        color: Theme.of(context).colorScheme.primaryContainer
             .withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(12),
       ),
@@ -573,7 +706,8 @@ class _ExampleAnimacionesScreenState extends State<ExampleAnimacionesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          title: const Text('Catálogo NativeAnimations (35 Animaciones)')),
+        title: const Text('Catálogo NativeAnimations (35 Animaciones)'),
+      ),
       body: ListView(
         addAutomaticKeepAlives: false,
         padding: const EdgeInsets.all(16.0),
@@ -581,9 +715,7 @@ class _ExampleAnimacionesScreenState extends State<ExampleAnimacionesScreen> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Theme.of(context)
-                  .colorScheme
-                  .primaryContainer
+              color: Theme.of(context).colorScheme.primaryContainer
                   .withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -655,8 +787,10 @@ class _ExampleAnimacionesScreenState extends State<ExampleAnimacionesScreen> {
                   ),
                   _AnimContainer(
                     title: 'Tarjeta NFC',
-                    widget:
-                        NativeAnimations.creditCardNfc(width: 56, height: 38),
+                    widget: NativeAnimations.creditCardNfc(
+                      width: 56,
+                      height: 38,
+                    ),
                   ),
                   _AnimContainer(
                     title: 'Gota Ola Agua',
@@ -736,8 +870,10 @@ class _ExampleAnimacionesScreenState extends State<ExampleAnimacionesScreen> {
                   ),
                   _AnimContainer(
                     title: 'Ecualizador',
-                    widget:
-                        NativeAnimations.audioEqualizer(width: 48, height: 36),
+                    widget: NativeAnimations.audioEqualizer(
+                      width: 48,
+                      height: 36,
+                    ),
                   ),
                   _AnimContainer(
                     title: 'Rebote Balón',
@@ -745,8 +881,10 @@ class _ExampleAnimacionesScreenState extends State<ExampleAnimacionesScreen> {
                   ),
                   _AnimContainer(
                     title: 'Pulso ECG',
-                    widget:
-                        NativeAnimations.heartbeatPulse(width: 54, height: 36),
+                    widget: NativeAnimations.heartbeatPulse(
+                      width: 54,
+                      height: 36,
+                    ),
                   ),
                   _AnimContainer(
                     title: 'Píldora Halo',
@@ -762,8 +900,10 @@ class _ExampleAnimacionesScreenState extends State<ExampleAnimacionesScreen> {
                   ),
                   _AnimContainer(
                     title: 'Grafica Cripto',
-                    widget:
-                        NativeAnimations.cryptoChartUp(width: 54, height: 36),
+                    widget: NativeAnimations.cryptoChartUp(
+                      width: 54,
+                      height: 36,
+                    ),
                   ),
                   _AnimContainer(
                     title: 'Despegue Avión',
@@ -835,8 +975,10 @@ class _ExampleAnimacionesScreenState extends State<ExampleAnimacionesScreen> {
                     onTap: _replayCross,
                     child: _AnimContainer(
                       title: 'Error (Toca aquí)',
-                      widget:
-                          NativeAnimations.errorCross(key: _crossKey, size: 48),
+                      widget: NativeAnimations.errorCross(
+                        key: _crossKey,
+                        size: 48,
+                      ),
                     ),
                   ),
                   _AnimContainer(
@@ -917,7 +1059,9 @@ class _ExampleAnimacionesScreenState extends State<ExampleAnimacionesScreen> {
                         ),
                         SizedBox(height: 10),
                         NativeAnimations.skeletonShimmer(
-                            width: 160, height: 12),
+                          width: 160,
+                          height: 12,
+                        ),
                       ],
                     ),
                   ),

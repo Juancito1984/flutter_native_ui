@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Icono vectorial oficial de LinkedIn.
 class LinkedInIcon extends StatelessWidget {
@@ -46,7 +46,7 @@ class _LinkedInIconPainter extends CustomPainter {
     canvas.drawRRect(bgRRect, bgPaint);
 
     final whitePaint = Paint()
-      ..color = Colors.white
+      ..color = const Color(0xFFFFFFFF)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 

@@ -1,6 +1,6 @@
-// ignore_for_file: deprecated_member_use
+import 'package:flutter/widgets.dart';
 
-import 'package:flutter/material.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Insignia/Badge con animación de halo pulsante.
 class NativePulseBadge extends StatefulWidget {
@@ -8,6 +8,7 @@ class NativePulseBadge extends StatefulWidget {
   final String? count;
   final Color badgeColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativePulseBadge({
     super.key,
@@ -15,6 +16,7 @@ class NativePulseBadge extends StatefulWidget {
     this.count,
     this.badgeColor = const Color(0xFFD32F2F),
     this.duration = const Duration(milliseconds: 1400),
+    this.semanticLabel,
   });
 
   @override
@@ -31,7 +33,33 @@ class _NativePulseBadgeState extends State<NativePulseBadge>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+      reducedMotionValue: 0.0,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativePulseBadge oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+        reducedMotionValue: 0.0,
+      );
+    }
   }
 
   @override
@@ -42,65 +70,89 @@ class _NativePulseBadgeState extends State<NativePulseBadge>
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          widget.child,
-          Positioned(
-            top: -4,
-            right: -4,
-            child: AnimatedBuilder(
-              animation: _controller,
-              builder: (context, child) {
-                final scale = 1.0 + (_controller.value * 0.8);
-                final opacity = (1.0 - _controller.value).clamp(0.0, 1.0);
-
-                return Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    // Pulsing Halo Ring
-                    Transform.scale(
-                      scale: scale,
-                      child: Container(
-                        width: 18,
-                        height: 18,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: widget.badgeColor.withOpacity(opacity * 0.6),
-                        ),
-                      ),
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      isImage: false,
+      child: RepaintBoundary(
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            widget.child,
+            Positioned(
+              top: -4,
+              right: -4,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  // Pulsing Halo Ring (0 widget rebuilds per frame)
+                  CustomPaint(
+                    size: const Size(18, 18),
+                    willChange: true,
+                    painter: _PulseHaloPainter(
+                      animation: _controller,
+                      color: widget.badgeColor,
                     ),
-                    // Solid Badge Center
-                    Container(
-                      padding: const EdgeInsets.all(4),
-                      constraints: const BoxConstraints(
-                        minWidth: 16,
-                        minHeight: 16,
-                      ),
-                      decoration: BoxDecoration(
-                        color: widget.badgeColor,
-                        shape: BoxShape.circle,
-                      ),
-                      child: widget.count != null
-                          ? Text(
-                              widget.count!,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 9,
-                                fontWeight: FontWeight.bold,
-                              ),
-                              textAlign: TextAlign.center,
-                            )
-                          : null,
+                  ),
+                  // Solid Badge Center
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    constraints: const BoxConstraints(
+                      minWidth: 16,
+                      minHeight: 16,
                     ),
-                  ],
-                );
-              },
+                    decoration: BoxDecoration(
+                      color: widget.badgeColor,
+                      shape: BoxShape.circle,
+                    ),
+                    child: widget.count != null
+                        ? Text(
+                            widget.count!,
+                            style: const TextStyle(
+                              color: Color(0xFFFFFFFF),
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              decoration: TextDecoration.none,
+                            ),
+                            textAlign: TextAlign.center,
+                          )
+                        : null,
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
+}
+
+class _PulseHaloPainter extends CustomPainter {
+  final Animation<double> animation;
+  final Color color;
+
+  _PulseHaloPainter({
+    required this.animation,
+    required this.color,
+  }) : super(repaint: animation);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
+    final scale = 1.0 + (progress * 0.8);
+    final opacity = (1.0 - progress).clamp(0.0, 1.0);
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = (size.width / 2) * scale;
+
+    final paint = Paint()
+      ..color = color.withValues(alpha: opacity * 0.6)
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+
+    canvas.drawCircle(center, radius, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PulseHaloPainter oldDelegate) =>
+      oldDelegate.animation != animation || oldDelegate.color != color;
 }

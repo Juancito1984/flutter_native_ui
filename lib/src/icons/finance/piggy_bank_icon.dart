@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de alcancía de ahorro.
 class PiggyBankIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class PiggyBankIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFEC407A));
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFEC407A));
     final goldAccent = secondaryColor ?? const Color(0xFFFFCA28);
 
     return SizedBox(
@@ -82,5 +84,6 @@ class _PiggyBankPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _PiggyBankPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

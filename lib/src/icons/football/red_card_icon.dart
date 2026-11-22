@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de tarjeta roja de expulsión.
 class RedCardIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class RedCardIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final cardColor = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFD32F2F));
+    final cardColor = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFD32F2F));
 
     return SizedBox(
       width: size,

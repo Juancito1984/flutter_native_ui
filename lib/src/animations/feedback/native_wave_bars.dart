@@ -1,17 +1,22 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de barras de onda de voz/audio oscilantes.
 class NativeWaveBars extends StatefulWidget {
   final double height;
   final Color? barColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeWaveBars({
     super.key,
     this.height = 32.0,
     this.barColor,
     this.duration = const Duration(milliseconds: 1200),
+    this.semanticLabel,
   });
 
   @override
@@ -28,7 +33,31 @@ class _NativeWaveBarsState extends State<NativeWaveBars>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeWaveBars oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+      );
+    }
   }
 
   @override
@@ -39,42 +68,39 @@ class _NativeWaveBarsState extends State<NativeWaveBars>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette =
+        widget.barColor == null ? NativeUiTheme.resolve(context) : null;
+    final activeColor = widget.barColor ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF0288D1));
 
-    final activeColor = widget.barColor ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF0288D1));
-
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.height * 2.0,
-            height: widget.height,
-            child: CustomPaint(
-              painter: _WaveBarsPainter(
-                progress: _controller.value,
-                color: activeColor,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.height * 2.0, widget.height),
+          willChange: true,
+          painter: _WaveBarsPainter(
+            animation: _controller,
+            color: activeColor,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _WaveBarsPainter extends CustomPainter {
-  final double progress;
+  final Animation<double> animation;
   final Color color;
 
-  const _WaveBarsPainter({
-    required this.progress,
+  _WaveBarsPainter({
+    required this.animation,
     required this.color,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
     final barPaint = Paint()
       ..color = color
       ..style = PaintingStyle.fill
@@ -85,7 +111,8 @@ class _WaveBarsPainter extends CustomPainter {
 
     for (int i = 0; i < numBars; i++) {
       final phase = i * 0.4;
-      final hFactor = 0.3 + 0.7 * math.sin((progress * 2 * math.pi) + phase).abs();
+      final hFactor =
+          0.3 + 0.7 * math.sin((progress * 2 * math.pi) + phase).abs();
       final barHeight = size.height * hFactor;
       final x = i * barWidth * 2;
       final y = (size.height - barHeight) / 2;
@@ -100,5 +127,5 @@ class _WaveBarsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _WaveBarsPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.color != color;
+      oldDelegate.animation != animation || oldDelegate.color != color;
 }

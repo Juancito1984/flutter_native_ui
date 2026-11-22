@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de tarjeta amarilla reglamentaria.
 class YellowCardIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class YellowCardIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final cardColor = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFFFCA28));
+    final cardColor = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFFFCA28));
 
     return SizedBox(
       width: size,

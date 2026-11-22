@@ -4,7 +4,7 @@ A comprehensive, high-performance Material 3 **Native Vector Icons & 60–120 FP
 
 [![pub package](https://img.shields.io/pub/v/flutter_native_ui_nyk.svg)](https://pub.dev/packages/flutter_native_ui_nyk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Flutter](https://img.shields.io/badge/Flutter-%3E%3D3.10.0-02569B?logo=flutter)](https://flutter.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-%3E%3D3.27.0-02569B?logo=flutter)](https://flutter.dev)
 
 *🌍 [Ver Documentación en Español](../es/README.md) | [🏠 Main Cover](../../README.md)*
 
@@ -12,11 +12,11 @@ A comprehensive, high-performance Material 3 **Native Vector Icons & 60–120 FP
 
 ## 🌟 Key Features
 
-- 🚀 **Zero External Dependencies**: Pure native canvas rendering with `CustomPainter` and `AnimationController` with zero SVG parsing overhead or external fonts.
+- 🚀 **Zero External Dependencies & Pure `flutter/widgets.dart`**: Built 100% on `package:flutter/widgets.dart` (`CustomPainter` & `AnimationController`) — natively compatible with Flutter 3.50+ (`material_ui` & `cupertino_ui`), legacy `flutter/material.dart`, and `WidgetsApp` **with no `MaterialUiCompatibilityBridge` required**.
 - 💡 **IDE Autocompletion (`NativeIcons` & `NativeAnimations`)**: Access all components via `NativeIcons.name(...)` and `NativeAnimations.name(...)` with instant IntelliSense code completion.
-- 🎯 **93 Native Vector Icons**: Geometrically drawn and scalable without quality loss across 21 industry categories with optional `color` and `secondaryColor` bi-tone parameters.
-- ⚡ **35 Ultra-Smooth Native Animations (60–120 FPS)**: Isolated rendering layers using `RepaintBoundary` for zero GPU repaint lag.
-- 🌓 **ThemeData Adaptive**: Automatic vivid bi-tone light mode and sleek high-contrast flat dark mode support.
+- 🎯 **101 Native Vector Icons**: Geometrically drawn and scalable without quality loss across 21 industry categories with optional `color`, `secondaryColor` bi-tone parameters, and `semanticLabel` accessibility.
+- ⚡ **35 Ultra-Smooth Native Animations (60–120 FPS)**: Isolated rendering layers using `RepaintBoundary`, dynamic `duration` updates, `semanticLabel` support, and automatic reduced-motion handling (`MediaQuery.disableAnimationsOf`).
+- 🌓 **Universal Theme Adaptability (`NativeUiTheme`)**: Automatic light/dark mode detection across any design system plus optional `NativeUiTheme` / `NativeUiThemeData` for global palette overrides.
 - 📦 **21 Industry Categories**: Business & Clients, Loans & Microfinance, AI & GenAI, Biometrics & Security, Smart Home, Fitness & Sports, Logistics & GPS, Cloud, Social/Auth, Payments, Engineering, Music, Football, Pharmacy, E-Commerce, Food/Gastronomy, Finance, Travel, Education, Automotive, and System.
 
 ---
@@ -27,7 +27,7 @@ Explore the dedicated technical documentation, property tables, and copy-paste c
 
 | Module | Source File | Full Documentation | Summary of Functionality |
 | :--- | :--- | :--- | :--- |
-| **`NativeIcons`** | [`src/icons/`](../../lib/src/icons/) | [📖 Vector Icons Guide](vector_icons.md) | Catalog of 93 native vector icons categorized into 21 industry groups with IDE autocompletion, `size`, `color`, and `secondaryColor` parameters. |
+| **`NativeIcons`** | [`src/icons/`](../../lib/src/icons/) | [📖 Vector Icons Guide](vector_icons.md) | Catalog of 101 native vector icons categorized into 21 industry groups with IDE autocompletion, `size`, `color`, `secondaryColor`, and `semanticLabel` parameters. |
 | **`NativeAnimations`** | [`src/animations/`](../../lib/src/animations/) | [📖 Native Animations Guide](native_animations.md) | Catalog of 35 ultra-smooth 60–120 FPS native canvas animations isolated with `RepaintBoundary`, `AnimationController`, `color`, and `duration`. |
 | **`Performance & Architecture`** | [`lib/src/`](../../lib/src/) | [📖 Architecture Guide](performance_and_architecture.md) | GPU layer composition, zero dependencies, matrix vector scaling, and memory lifecycle management. |
 
@@ -39,7 +39,7 @@ Add the dependency to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_native_ui_nyk: ^1.2.0
+  flutter_native_ui_nyk: ^1.3.0
 ```
 
 Run:
@@ -55,7 +55,7 @@ flutter pub get
 ### 1. Vector Icons Usage via `NativeIcons` Catalog (IDE Autocompletion)
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart'; // or package:flutter/material.dart / widgets.dart
 import 'package:flutter_native_ui_nyk/flutter_native_ui_nyk.dart';
 
 Widget iconRow() {
@@ -82,7 +82,7 @@ Widget iconRow() {
 ### 2. Native Animations Usage via `NativeAnimations` Catalog (IDE Autocompletion)
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart'; // or package:flutter/material.dart / widgets.dart
 import 'package:flutter_native_ui_nyk/flutter_native_ui_nyk.dart';
 
 Widget syncWidget() {

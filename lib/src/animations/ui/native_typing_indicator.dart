@@ -1,17 +1,22 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de Indicador de Escritura ("Escribiendo...").
 class NativeTypingIndicator extends StatefulWidget {
   final double size;
   final Color? dotColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeTypingIndicator({
     super.key,
     this.size = 36.0,
     this.dotColor,
     this.duration = const Duration(milliseconds: 1200),
+    this.semanticLabel,
   });
 
   @override
@@ -28,7 +33,33 @@ class _NativeTypingIndicatorState extends State<NativeTypingIndicator>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+      reducedMotionValue: 0.0,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeTypingIndicator oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+        reducedMotionValue: 0.0,
+      );
+    }
   }
 
   @override
@@ -39,39 +70,36 @@ class _NativeTypingIndicatorState extends State<NativeTypingIndicator>
 
   @override
   Widget build(BuildContext context) {
-    final color = widget.dotColor ?? Theme.of(context).colorScheme.primary;
+    final color = widget.dotColor ?? NativeUiTheme.resolve(context).primary;
 
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size * 2.2,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _TypingIndicatorPainter(
-                progress: _controller.value,
-                color: color,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size * 2.2, widget.size),
+          willChange: true,
+          painter: _TypingIndicatorPainter(
+            animation: _controller,
+            color: color,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _TypingIndicatorPainter extends CustomPainter {
-  final double progress;
+  final Animation<double> animation;
   final Color color;
 
-  const _TypingIndicatorPainter({
-    required this.progress,
+  _TypingIndicatorPainter({
+    required this.animation,
     required this.color,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
     final dotRadius = size.height * 0.18;
     final cy = size.height / 2;
 
@@ -86,11 +114,15 @@ class _TypingIndicatorPainter extends CustomPainter {
       final t = (progress - delay) % 1.0;
       final dy = cy - math.sin(t * math.pi) * (size.height * 0.25);
 
-      canvas.drawCircle(Offset(cx, dy.clamp(0.0, size.height)), dotRadius, paint);
+      canvas.drawCircle(
+        Offset(cx, dy.clamp(0.0, size.height)),
+        dotRadius,
+        paint,
+      );
     }
   }
 
   @override
   bool shouldRepaint(covariant _TypingIndicatorPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.color != color;
+      oldDelegate.animation != animation || oldDelegate.color != color;
 }

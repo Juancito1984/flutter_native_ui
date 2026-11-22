@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de cápsula con goteo de sustancia activa.
 class NativePillDrip extends StatefulWidget {
@@ -6,6 +9,7 @@ class NativePillDrip extends StatefulWidget {
   final Color? pillColor;
   final Color? dropColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativePillDrip({
     super.key,
@@ -13,6 +17,7 @@ class NativePillDrip extends StatefulWidget {
     this.pillColor,
     this.dropColor,
     this.duration = const Duration(milliseconds: 2000),
+    this.semanticLabel,
   });
 
   @override
@@ -29,7 +34,31 @@ class _NativePillDripState extends State<NativePillDrip>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativePillDrip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+      );
+    }
   }
 
   @override
@@ -40,46 +69,51 @@ class _NativePillDripState extends State<NativePillDrip>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (widget.pillColor == null || widget.dropColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primaryPill = widget.pillColor ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFE53935));
-    final activeDrop = widget.dropColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFF0288D1));
+    final primaryPill = widget.pillColor ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFE53935));
+    final activeDrop = widget.dropColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFF0288D1));
 
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _PillDripPainter(
-                progress: _controller.value,
-                pillColor: primaryPill,
-                dropColor: activeDrop,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _PillDripPainter(
+            animation: _controller,
+            pillColor: primaryPill,
+            dropColor: activeDrop,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _PillDripPainter extends CustomPainter {
-  final double progress;
+  static final RRect _pillRRect = RRect.fromRectAndRadius(
+    const Rect.fromLTWH(4, 5, 16, 8),
+    const Radius.circular(4),
+  );
+
+  final Animation<double> animation;
   final Color pillColor;
   final Color dropColor;
 
-  const _PillDripPainter({
-    required this.progress,
+  _PillDripPainter({
+    required this.animation,
     required this.pillColor,
     required this.dropColor,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
     final scale = size.width / 24.0;
     canvas.scale(scale, scale);
 
@@ -90,11 +124,7 @@ class _PillDripPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     // Horizontal Capsule
-    final pillRRect = RRect.fromRectAndRadius(
-      const Rect.fromLTWH(4, 5, 16, 8),
-      const Radius.circular(4),
-    );
-    canvas.drawRRect(pillRRect, strokePaint);
+    canvas.drawRRect(_pillRRect, strokePaint);
 
     // Drip Drop Line
     final dropY = 13.0 + (progress * 8.0);
@@ -103,10 +133,16 @@ class _PillDripPainter extends CustomPainter {
       ..color = dropColor.withValues(alpha: dropAlpha)
       ..style = PaintingStyle.fill;
 
-    canvas.drawCircle(Offset(12.0, dropY), 1.8 * (1.0 - progress * 0.4), dropPaint);
+    canvas.drawCircle(
+      Offset(12.0, dropY),
+      1.8 * (1.0 - progress * 0.4),
+      dropPaint,
+    );
   }
 
   @override
   bool shouldRepaint(covariant _PillDripPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.pillColor != pillColor || oldDelegate.dropColor != dropColor;
+      oldDelegate.animation != animation ||
+      oldDelegate.pillColor != pillColor ||
+      oldDelegate.dropColor != dropColor;
 }

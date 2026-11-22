@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de código de barras y QR.
 class BarcodeQrIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class BarcodeQrIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : theme.colorScheme.secondary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : palette.secondary);
 
     return SizedBox(
       width: size,
@@ -60,14 +65,20 @@ class _BarcodeQrPainter extends CustomPainter {
       ..strokeCap = StrokeCap.square;
 
     // Barcode vertical lines
-    canvas.drawLine(const Offset(4, 5), const Offset(4, 19), mainBar..strokeWidth = 2.0);
-    canvas.drawLine(const Offset(8, 5), const Offset(8, 19), accentBar..strokeWidth = 1.2);
-    canvas.drawLine(const Offset(11, 5), const Offset(11, 19), mainBar..strokeWidth = 2.5);
-    canvas.drawLine(const Offset(15, 5), const Offset(15, 19), accentBar..strokeWidth = 1.2);
-    canvas.drawLine(const Offset(19, 5), const Offset(19, 19), mainBar..strokeWidth = 2.0);
+    canvas.drawLine(
+        const Offset(4, 5), const Offset(4, 19), mainBar..strokeWidth = 2.0);
+    canvas.drawLine(
+        const Offset(8, 5), const Offset(8, 19), accentBar..strokeWidth = 1.2);
+    canvas.drawLine(
+        const Offset(11, 5), const Offset(11, 19), mainBar..strokeWidth = 2.5);
+    canvas.drawLine(const Offset(15, 5), const Offset(15, 19),
+        accentBar..strokeWidth = 1.2);
+    canvas.drawLine(
+        const Offset(19, 5), const Offset(19, 19), mainBar..strokeWidth = 2.0);
   }
 
   @override
   bool shouldRepaint(covariant _BarcodeQrPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

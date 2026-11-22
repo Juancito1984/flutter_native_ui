@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de botón de pausa.
 class PauseControlIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class PauseControlIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : theme.colorScheme.secondary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : palette.secondary);
 
     return SizedBox(
       width: size,
@@ -59,8 +64,10 @@ class _PauseControlPainter extends CustomPainter {
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    final bar1 = RRect.fromRectAndRadius(const Rect.fromLTWH(5, 4, 4, 16), const Radius.circular(1.5));
-    final bar2 = RRect.fromRectAndRadius(const Rect.fromLTWH(15, 4, 4, 16), const Radius.circular(1.5));
+    final bar1 = RRect.fromRectAndRadius(
+        const Rect.fromLTWH(5, 4, 4, 16), const Radius.circular(1.5));
+    final bar2 = RRect.fromRectAndRadius(
+        const Rect.fromLTWH(15, 4, 4, 16), const Radius.circular(1.5));
 
     canvas.drawRRect(bar1, bar1Paint);
     canvas.drawRRect(bar2, bar2Paint);
@@ -68,5 +75,6 @@ class _PauseControlPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _PauseControlPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

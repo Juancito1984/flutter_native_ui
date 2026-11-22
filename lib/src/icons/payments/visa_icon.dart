@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Icono vectorial de VISA.
 class VisaIcon extends StatelessWidget {
@@ -44,7 +44,7 @@ class _VisaIconPainter extends CustomPainter {
     );
 
     final textPaint = Paint()
-      ..color = Colors.white
+      ..color = const Color(0xFFFFFFFF)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 

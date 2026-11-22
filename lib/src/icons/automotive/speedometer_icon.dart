@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de velocímetro de vehículo.
 class SpeedometerIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class SpeedometerIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final needleAccent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFE53935));
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final needleAccent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFE53935));
 
     return SizedBox(
       width: size,
@@ -68,7 +73,8 @@ class _SpeedometerPainter extends CustomPainter {
       ..style = PaintingStyle.fill;
 
     // Gauge Arc
-    canvas.drawArc(const Rect.fromLTWH(3, 4, 18, 18), -3.5, 3.9, false, arcStroke);
+    canvas.drawArc(
+        const Rect.fromLTWH(3, 4, 18, 18), -3.5, 3.9, false, arcStroke);
 
     // Needle Pointing Top Right (Vibrant Red/Coral Accent)
     canvas.drawLine(const Offset(12, 13), const Offset(17, 8), needleStroke);
@@ -77,5 +83,6 @@ class _SpeedometerPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _SpeedometerPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

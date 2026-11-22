@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Destellos / IA / Magia (Sparkles).
 class SparklesIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class SparklesIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFFFB703));
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFFF8F00));
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFFFB703));
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFFF8F00));
 
     return SizedBox(
       width: size,
@@ -82,5 +87,6 @@ class _SparklesIconPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _SparklesIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

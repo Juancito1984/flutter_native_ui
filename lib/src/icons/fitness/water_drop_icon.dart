@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Gota de Agua / Hidratación.
 class WaterDropIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class WaterDropIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF0288D1));
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF0288D1));
     final cyanAccent = secondaryColor ?? const Color(0xFF00E676);
 
     return SizedBox(
@@ -75,10 +77,12 @@ class _WaterDropIconPainter extends CustomPainter {
     canvas.drawPath(dropPath, dropStroke);
 
     // Reflection Arc Accent (Vibrant Cyan/Emerald Accent)
-    canvas.drawArc(const Rect.fromLTRB(8.0, 12.0, 14.0, 18.0), -2.6, 1.4, false, accentStroke);
+    canvas.drawArc(const Rect.fromLTRB(8.0, 12.0, 14.0, 18.0), -2.6, 1.4, false,
+        accentStroke);
   }
 
   @override
   bool shouldRepaint(covariant _WaterDropIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

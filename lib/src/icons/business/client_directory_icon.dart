@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de directorio o ficha de clientes (contacto comercial).
 class ClientDirectoryIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class ClientDirectoryIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF1E88E5));
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFF43A047));
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF1E88E5));
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFF43A047));
 
     return SizedBox(
       width: size,
@@ -79,9 +84,12 @@ class _ClientDirectoryPainter extends CustomPainter {
     canvas.drawPath(shouldersPath, linePaint);
 
     // Líneas de datos / teléfono del cliente en lado derecho
-    canvas.drawLine(const Offset(13.5, 8.5), const Offset(18.5, 8.5), linePaint..strokeWidth = 1.4);
-    canvas.drawLine(const Offset(13.5, 11.5), const Offset(17.5, 11.5), linePaint);
-    canvas.drawLine(const Offset(13.5, 14.5), const Offset(16.0, 14.5), linePaint);
+    canvas.drawLine(const Offset(13.5, 8.5), const Offset(18.5, 8.5),
+        linePaint..strokeWidth = 1.4);
+    canvas.drawLine(
+        const Offset(13.5, 11.5), const Offset(17.5, 11.5), linePaint);
+    canvas.drawLine(
+        const Offset(13.5, 14.5), const Offset(16.0, 14.5), linePaint);
 
     // Insignia / pestaña indicadora activa (accent badge)
     canvas.drawCircle(const Offset(18.0, 5.0), 2.2, badgePaint);
@@ -89,5 +97,6 @@ class _ClientDirectoryPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _ClientDirectoryPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

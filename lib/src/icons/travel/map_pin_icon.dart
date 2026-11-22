@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de marcador de mapa / ubicación.
 class MapPinIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class MapPinIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFD32F2F));
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFD32F2F));
     final dotAccent = secondaryColor ?? const Color(0xFFFFFFFF);
 
     return SizedBox(
@@ -69,5 +71,6 @@ class _MapPinPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _MapPinPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

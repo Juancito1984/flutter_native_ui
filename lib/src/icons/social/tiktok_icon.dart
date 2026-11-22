@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Icono vectorial oficial de TikTok.
 class TikTokIcon extends StatelessWidget {
@@ -50,7 +50,7 @@ class _TikTokIconPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     final whitePaint = Paint()
-      ..color = Colors.white
+      ..color = const Color(0xFFFFFFFF)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 

@@ -1,5 +1,8 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de ecualizador de música de 4 barras.
 class NativeAudioEqualizer extends StatefulWidget {
@@ -7,6 +10,7 @@ class NativeAudioEqualizer extends StatefulWidget {
   final double height;
   final Color? barColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeAudioEqualizer({
     super.key,
@@ -14,6 +18,7 @@ class NativeAudioEqualizer extends StatefulWidget {
     this.height = 36.0,
     this.barColor,
     this.duration = const Duration(milliseconds: 1200),
+    this.semanticLabel,
   });
 
   @override
@@ -30,7 +35,31 @@ class _NativeAudioEqualizerState extends State<NativeAudioEqualizer>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeAudioEqualizer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+      );
+    }
   }
 
   @override
@@ -41,42 +70,39 @@ class _NativeAudioEqualizerState extends State<NativeAudioEqualizer>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette =
+        widget.barColor == null ? NativeUiTheme.resolve(context) : null;
+    final activeColor = widget.barColor ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF1E88E5));
 
-    final activeColor = widget.barColor ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF1E88E5));
-
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.width,
-            height: widget.height,
-            child: CustomPaint(
-              painter: _AudioEqualizerPainter(
-                progress: _controller.value,
-                barColor: activeColor,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.width, widget.height),
+          willChange: true,
+          painter: _AudioEqualizerPainter(
+            animation: _controller,
+            barColor: activeColor,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _AudioEqualizerPainter extends CustomPainter {
-  final double progress;
+  final Animation<double> animation;
   final Color barColor;
 
-  const _AudioEqualizerPainter({
-    required this.progress,
+  _AudioEqualizerPainter({
+    required this.animation,
     required this.barColor,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
     final barPaint = Paint()
       ..color = barColor
       ..style = PaintingStyle.fill
@@ -87,7 +113,8 @@ class _AudioEqualizerPainter extends CustomPainter {
 
     for (int i = 0; i < numBars; i++) {
       final phase = i * 0.5;
-      final hFactor = 0.2 + 0.8 * math.sin((progress * 2 * math.pi) + phase).abs();
+      final hFactor =
+          0.2 + 0.8 * math.sin((progress * 2 * math.pi) + phase).abs();
       final barHeight = size.height * hFactor;
       final x = i * barWidth * 2;
       final y = size.height - barHeight;
@@ -102,5 +129,5 @@ class _AudioEqualizerPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _AudioEqualizerPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.barColor != barColor;
+      oldDelegate.animation != animation || oldDelegate.barColor != barColor;
 }

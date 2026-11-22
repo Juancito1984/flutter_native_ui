@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de silueta de jugador de fútbol.
 class SoccerPlayerIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class SoccerPlayerIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
     final ballAccent = secondaryColor ?? const Color(0xFFFFB703);
 
     return SizedBox(
@@ -75,7 +77,9 @@ class _SoccerPlayerPainter extends CustomPainter {
     canvas.drawPath(body, playerStroke);
 
     // Kicking Leg
-    final leg2 = Path()..moveTo(11, 16)..lineTo(17, 19);
+    final leg2 = Path()
+      ..moveTo(11, 16)
+      ..lineTo(17, 19);
     canvas.drawPath(leg2, playerStroke);
 
     // Ball (Vibrant Gold Accent)
@@ -84,5 +88,6 @@ class _SoccerPlayerPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _SoccerPlayerPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

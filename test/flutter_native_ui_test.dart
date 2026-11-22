@@ -18,7 +18,8 @@ void main() {
       expect(find.byType(GoogleIcon), findsOneWidget);
     });
 
-    testWidgets('ShieldCheckIcon renders correctly', (WidgetTester tester) async {
+    testWidgets('ShieldCheckIcon renders correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(home: Scaffold(body: ShieldCheckIcon(size: 36))),
       );
@@ -34,7 +35,8 @@ void main() {
   });
 
   group('Catálogo Centralizado - NativeIcons y NativeAnimations', () {
-    testWidgets('NativeIcons factory methods render correctly', (WidgetTester tester) async {
+    testWidgets('NativeIcons factory methods render correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -59,7 +61,8 @@ void main() {
       expect(find.byType(PackageBoxIcon), findsOneWidget);
     });
 
-    testWidgets('NativeAnimations factory methods render correctly', (WidgetTester tester) async {
+    testWidgets('NativeAnimations factory methods render correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -82,7 +85,8 @@ void main() {
   });
 
   group('Iconos Vectoriales Nativos - Nuevas Categorías (v1.1.0)', () {
-    testWidgets('Iconos de Inteligencia Artificial renderizan correctamente', (WidgetTester tester) async {
+    testWidgets('Iconos de Inteligencia Artificial renderizan correctamente',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
@@ -103,7 +107,8 @@ void main() {
       expect(find.byType(CpuChipIcon), findsOneWidget);
     });
 
-    testWidgets('Iconos de Biometría & Seguridad renderizan correctamente', (WidgetTester tester) async {
+    testWidgets('Iconos de Biometría & Seguridad renderizan correctamente',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
@@ -122,7 +127,8 @@ void main() {
       expect(find.byType(KeyholeLockIcon), findsOneWidget);
     });
 
-    testWidgets('Iconos de Domótica & Smart Home renderizan correctamente', (WidgetTester tester) async {
+    testWidgets('Iconos de Domótica & Smart Home renderizan correctamente',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
@@ -143,7 +149,8 @@ void main() {
       expect(find.byType(SolarPanelIcon), findsOneWidget);
     });
 
-    testWidgets('Iconos de Fitness & Deportes renderizan correctamente', (WidgetTester tester) async {
+    testWidgets('Iconos de Fitness & Deportes renderizan correctamente',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
@@ -164,7 +171,8 @@ void main() {
       expect(find.byType(TrophyAwardIcon), findsOneWidget);
     });
 
-    testWidgets('Iconos de Logística & Envíos renderizan correctamente', (WidgetTester tester) async {
+    testWidgets('Iconos de Logística & Envíos renderizan correctamente',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
@@ -185,56 +193,68 @@ void main() {
   });
 
   group('Animaciones Nativas - Nuevas Animaciones (v1.1.0)', () {
-    testWidgets('NativeAiThinkingOrbit animates correctly', (WidgetTester tester) async {
+    testWidgets('NativeAiThinkingOrbit animates correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: NativeAiThinkingOrbit(size: 48))),
+        const MaterialApp(
+            home: Scaffold(body: NativeAiThinkingOrbit(size: 48))),
       );
       expect(find.byType(NativeAiThinkingOrbit), findsOneWidget);
     });
 
-    testWidgets('NativeTypingIndicator animates correctly', (WidgetTester tester) async {
+    testWidgets('NativeTypingIndicator animates correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: NativeTypingIndicator(size: 36))),
+        const MaterialApp(
+            home: Scaffold(body: NativeTypingIndicator(size: 36))),
       );
       expect(find.byType(NativeTypingIndicator), findsOneWidget);
     });
 
-    testWidgets('NativeFingerprintScan animates correctly', (WidgetTester tester) async {
+    testWidgets('NativeFingerprintScan animates correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: NativeFingerprintScan(size: 48))),
+        const MaterialApp(
+            home: Scaffold(body: NativeFingerprintScan(size: 48))),
       );
       expect(find.byType(NativeFingerprintScan), findsOneWidget);
     });
 
-    testWidgets('NativeCreditCardNfc animates correctly', (WidgetTester tester) async {
+    testWidgets('NativeCreditCardNfc animates correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: NativeCreditCardNfc(width: 64, height: 42))),
+        const MaterialApp(
+            home: Scaffold(body: NativeCreditCardNfc(width: 64, height: 42))),
       );
       expect(find.byType(NativeCreditCardNfc), findsOneWidget);
     });
 
-    testWidgets('NativeWaterWaveFill animates correctly', (WidgetTester tester) async {
+    testWidgets('NativeWaterWaveFill animates correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(home: Scaffold(body: NativeWaterWaveFill(size: 48))),
       );
       expect(find.byType(NativeWaterWaveFill), findsOneWidget);
     });
 
-    testWidgets('NativeTruckMoving animates correctly', (WidgetTester tester) async {
+    testWidgets('NativeTruckMoving animates correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(home: Scaffold(body: NativeTruckMoving(size: 48))),
       );
       expect(find.byType(NativeTruckMoving), findsOneWidget);
     });
 
-    testWidgets('NativeRadarPin animates correctly', (WidgetTester tester) async {
+    testWidgets('NativeRadarPin animates correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(home: Scaffold(body: NativeRadarPin(size: 48))),
       );
       expect(find.byType(NativeRadarPin), findsOneWidget);
     });
 
-    testWidgets('NativeRingProgress animates correctly', (WidgetTester tester) async {
+    testWidgets('NativeRingProgress animates correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(home: Scaffold(body: NativeRingProgress(size: 48))),
       );
@@ -243,7 +263,8 @@ void main() {
   });
 
   group('Nuevos Componentes - Negocios, Servicios y Préstamos', () {
-    testWidgets('Iconos de Negocios y Clientes render correctly', (WidgetTester tester) async {
+    testWidgets('Iconos de Negocios y Clientes render correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -267,7 +288,8 @@ void main() {
       expect(find.byType(DebtAlertBadgeIcon), findsOneWidget);
     });
 
-    testWidgets('Iconos de Control de Préstamos render correctly', (WidgetTester tester) async {
+    testWidgets('Iconos de Control de Préstamos render correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -291,7 +313,8 @@ void main() {
       expect(find.byType(CollateralAssetIcon), findsOneWidget);
     });
 
-    testWidgets('Animaciones de Negocios y Préstamos animate correctly', (WidgetTester tester) async {
+    testWidgets('Animaciones de Negocios y Préstamos animate correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -311,5 +334,383 @@ void main() {
       expect(find.byType(NativePaidStampAnimation), findsOneWidget);
     });
   });
-}
 
+  group('Cobertura Exhaustiva, Accesibilidad y Ciclo de Vida (v1.3.0)', () {
+    List<Widget> buildAll101Icons() => [
+          NativeIcons.brainAi(),
+          NativeIcons.botMessage(),
+          NativeIcons.wandMagic(),
+          NativeIcons.cpuChip(),
+          NativeIcons.fingerprintScan(),
+          NativeIcons.faceId(),
+          NativeIcons.keyholeLock(),
+          NativeIcons.shieldCheck(),
+          NativeIcons.smartLock(),
+          NativeIcons.lightBulbSmart(),
+          NativeIcons.thermometerSmart(),
+          NativeIcons.solarPanel(),
+          NativeIcons.dumbbell(),
+          NativeIcons.flameKcal(),
+          NativeIcons.waterDrop(),
+          NativeIcons.trophyAward(),
+          NativeIcons.packageBox(),
+          NativeIcons.qrScanner(),
+          NativeIcons.locationRadar(),
+          NativeIcons.firebase(),
+          NativeIcons.firestore(),
+          NativeIcons.firebaseAuth(),
+          NativeIcons.cloudStorage(),
+          NativeIcons.databaseDisabled(),
+          NativeIcons.google(),
+          NativeIcons.facebook(),
+          NativeIcons.apple(),
+          NativeIcons.github(),
+          NativeIcons.instagram(),
+          NativeIcons.twitterX(),
+          NativeIcons.linkedin(),
+          NativeIcons.tiktok(),
+          NativeIcons.whatsapp(),
+          NativeIcons.youtube(),
+          NativeIcons.visa(),
+          NativeIcons.mastercard(),
+          NativeIcons.paypal(),
+          NativeIcons.sparkles(),
+          NativeIcons.hardhatWorker(),
+          NativeIcons.workCrew(),
+          NativeIcons.excavator(),
+          NativeIcons.dumpTruck(),
+          NativeIcons.tractor(),
+          NativeIcons.engineeringTools(),
+          NativeIcons.musicSheet(),
+          NativeIcons.musicChords(),
+          NativeIcons.playControl(),
+          NativeIcons.pauseControl(),
+          NativeIcons.stopControl(),
+          NativeIcons.soccerBall(),
+          NativeIcons.soccerPlayer(),
+          NativeIcons.soccerTeam(),
+          NativeIcons.yellowCard(),
+          NativeIcons.redCard(),
+          NativeIcons.refereeCard(),
+          NativeIcons.refereeWhistle(),
+          NativeIcons.matchCalendar(),
+          NativeIcons.pill(),
+          NativeIcons.syringe(),
+          NativeIcons.stethoscope(),
+          NativeIcons.firstAidKit(),
+          NativeIcons.hospitalBuilding(),
+          NativeIcons.medicineBottle(),
+          NativeIcons.shoppingBag(),
+          NativeIcons.shoppingCart(),
+          NativeIcons.tagDiscount(),
+          NativeIcons.deliveryTruck(),
+          NativeIcons.barcodeQr(),
+          NativeIcons.restaurantPlate(),
+          NativeIcons.burgerPizza(),
+          NativeIcons.coffeeCup(),
+          NativeIcons.deliveryMotorcycle(),
+          NativeIcons.chefHat(),
+          NativeIcons.wallet(),
+          NativeIcons.piggyBank(),
+          NativeIcons.bitcoinCrypto(),
+          NativeIcons.trendingChart(),
+          NativeIcons.bankBuilding(),
+          NativeIcons.airplane(),
+          NativeIcons.suitcase(),
+          NativeIcons.mapPin(),
+          NativeIcons.compass(),
+          NativeIcons.hotelBed(),
+          NativeIcons.graduationCap(),
+          NativeIcons.bookOpen(),
+          NativeIcons.certificateAward(),
+          NativeIcons.ideaBulb(),
+          NativeIcons.car(),
+          NativeIcons.fuelGas(),
+          NativeIcons.speedometer(),
+          NativeIcons.carKey(),
+          NativeIcons.clientDirectory(),
+          NativeIcons.phoneCallContact(),
+          NativeIcons.workOrderTool(),
+          NativeIcons.receiptBill(),
+          NativeIcons.debtAlertBadge(),
+          NativeIcons.loanHandMoney(),
+          NativeIcons.calendarSchedulePay(),
+          NativeIcons.promissoryNote(),
+          NativeIcons.loanCalculator(),
+          NativeIcons.collateralAsset(),
+        ];
+
+    List<Widget> buildAll35Animations() => [
+          NativeAnimations.aiThinkingOrbit(),
+          NativeAnimations.typingIndicator(),
+          NativeAnimations.fingerprintScan(),
+          NativeAnimations.creditCardNfc(),
+          NativeAnimations.cryptoChartUp(),
+          NativeAnimations.waterWaveFill(),
+          NativeAnimations.truckMoving(),
+          NativeAnimations.radarPin(),
+          NativeAnimations.cloudSync(),
+          NativeAnimations.dataUpload(),
+          NativeAnimations.dataDownload(),
+          NativeAnimations.databaseOffline(),
+          NativeAnimations.loadingSpinner(),
+          NativeAnimations.pulsingHeart(),
+          NativeAnimations.pulseRipple(),
+          NativeAnimations.bouncingDots(),
+          NativeAnimations.successCheckmark(),
+          NativeAnimations.errorCross(),
+          NativeAnimations.waveBars(),
+          NativeAnimations.shimmerButton(text: 'Pagar', onPressed: () {}),
+          NativeAnimations.pulseBadge(
+            count: '5',
+            child: const Icon(Icons.notifications),
+          ),
+          NativeAnimations.skeletonShimmer(width: 120, height: 16),
+          NativeAnimations.ringProgress(),
+          NativeAnimations.cartBadgePulse(),
+          NativeAnimations.ideaBulbGlow(),
+          NativeAnimations.excavatorDigging(),
+          NativeAnimations.coffeeSteam(),
+          NativeAnimations.soccerBallBounce(),
+          NativeAnimations.audioEqualizer(),
+          NativeAnimations.heartbeatPulse(),
+          NativeAnimations.pillDrip(),
+          NativeAnimations.flightTakeoff(),
+          NativeAnimations.cashPaymentFlow(),
+          NativeAnimations.loanProgressArc(),
+          NativeAnimations.paidStamp(),
+        ];
+
+    testWidgets('Los 101 iconos renderizan en modo claro y modo oscuro',
+        (WidgetTester tester) async {
+      final icons = buildAll101Icons();
+      expect(icons.length, 101);
+
+      for (final theme in [ThemeData.light(), ThemeData.dark()]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: theme,
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: Wrap(children: icons),
+              ),
+            ),
+          ),
+        );
+        expect(tester.takeException(), isNull);
+      }
+    });
+
+    testWidgets('Las 35 animaciones renderizan y avanzan frames sin errores',
+        (WidgetTester tester) async {
+      final animations = buildAll35Animations();
+      expect(animations.length, 35);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: Wrap(children: animations),
+            ),
+          ),
+        ),
+      );
+
+      await tester.pump(const Duration(milliseconds: 250));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(
+        find.descendant(
+          of: find.byType(Wrap),
+          matching: find.byType(AnimatedBuilder),
+        ),
+        findsNothing,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('semanticLabel expone nodos Semantics en iconos y animaciones',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                NativeIcons.brainAi(semanticLabel: 'Icono IA'),
+                NativeAnimations.cloudSync(semanticLabel: 'Sincronizando nube'),
+                NativeAnimations.shimmerButton(
+                  text: 'Confirmar',
+                  semanticLabel: 'Botón confirmar pago',
+                  onPressed: () {},
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      expect(find.bySemanticsLabel('Icono IA'), findsOneWidget);
+      expect(find.bySemanticsLabel('Sincronizando nube'), findsOneWidget);
+      expect(find.bySemanticsLabel('Botón confirmar pago'), findsOneWidget);
+    });
+
+    testWidgets('Las animaciones respetan MediaQuery.disableAnimations',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: const MediaQueryData(disableAnimations: true),
+            child: Scaffold(
+              body: Column(
+                children: [
+                  NativeAnimations.aiThinkingOrbit(),
+                  NativeAnimations.successCheckmark(),
+                  NativeAnimations.pulseRipple(),
+                  NativeAnimations.shimmerButton(
+                    text: 'Acción',
+                    onPressed: () {},
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
+      // pumpAndSettle completa inmediatamente cuando ningún AnimationController está activo.
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets(
+        'Las animaciones actualizan duration dinámicamente en didUpdateWidget',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                NativeAnimations.aiThinkingOrbit(
+                  duration: const Duration(milliseconds: 2000),
+                ),
+                NativeAnimations.pulsingHeart(
+                  duration: const Duration(milliseconds: 1000),
+                ),
+                NativeAnimations.skeletonShimmer(
+                  width: 100,
+                  height: 16,
+                  duration: const Duration(milliseconds: 1400),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      await tester.pump(const Duration(milliseconds: 200));
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                NativeAnimations.aiThinkingOrbit(
+                  duration: const Duration(milliseconds: 500),
+                ),
+                NativeAnimations.pulsingHeart(
+                  duration: const Duration(milliseconds: 400),
+                ),
+                NativeAnimations.skeletonShimmer(
+                  width: 100,
+                  height: 16,
+                  duration: const Duration(milliseconds: 600),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets(
+        'Funciona 100% sin MaterialApp usando únicamente flutter/widgets.dart',
+        (WidgetTester tester) async {
+      var tapped = false;
+      final icons = buildAll101Icons();
+
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: MediaQuery(
+            data: const MediaQueryData(
+              size: Size(800, 1200),
+              platformBrightness: Brightness.dark,
+            ),
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Wrap(children: icons),
+                  NativeAnimations.shimmerButton(
+                    text: 'Continuar',
+                    onPressed: () => tapped = true,
+                  ),
+                  NativeAnimations.pulseBadge(
+                    count: '9',
+                    child: NativeIcons.brainAi(),
+                  ),
+                  NativeAnimations.skeletonShimmer(width: 120, height: 16),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(tester.takeException(), isNull);
+
+      await tester.tap(find.byType(NativeShimmerButton));
+      await tester.pump();
+      expect(tapped, isTrue);
+    });
+
+    testWidgets('NativeUiTheme propaga paleta y brillo personalizados',
+        (WidgetTester tester) async {
+      const customPrimary = Color(0xFF00BFA5);
+      const customSecondary = Color(0xFFFF6D00);
+      ResolvedNativeUiColors? resolved;
+
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: NativeUiTheme(
+            data: const NativeUiThemeData(
+              brightness: Brightness.dark,
+              primaryColor: customPrimary,
+              secondaryColor: customSecondary,
+            ),
+            child: Builder(
+              builder: (context) {
+                resolved = NativeUiTheme.resolve(context);
+                return Column(
+                  children: [
+                    NativeIcons.botMessage(),
+                    NativeAnimations.bouncingDots(),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      );
+
+      expect(resolved, isNotNull);
+      expect(resolved!.isDark, isTrue);
+      expect(resolved!.primary, customPrimary);
+      expect(resolved!.secondary, customSecondary);
+      expect(tester.takeException(), isNull);
+    });
+  });
+}

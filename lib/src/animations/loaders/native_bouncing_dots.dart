@@ -1,17 +1,22 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación de puntos saltarines para indicador de carga o escritura.
 class NativeBouncingDots extends StatefulWidget {
   final double size;
   final Color? color;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeBouncingDots({
     super.key,
     this.size = 10.0,
     this.color,
     this.duration = const Duration(milliseconds: 1200),
+    this.semanticLabel,
   });
 
   @override
@@ -28,7 +33,33 @@ class _NativeBouncingDotsState extends State<NativeBouncingDots>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+      reducedMotionValue: 0.0,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeBouncingDots oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+        reducedMotionValue: 0.0,
+      );
+    }
   }
 
   @override
@@ -39,35 +70,60 @@ class _NativeBouncingDotsState extends State<NativeBouncingDots>
 
   @override
   Widget build(BuildContext context) {
-    final dotColor = widget.color ?? Theme.of(context).colorScheme.primary;
+    final dotColor = widget.color ?? NativeUiTheme.resolve(context).primary;
 
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return Row(
-            mainAxisSize: MainAxisSize.min,
-            children: List.generate(3, (index) {
-              final delay = index * 0.2;
-              final val = math.sin((_controller.value * 2 * math.pi) - delay);
-              final dy = -math.max(0.0, val) * widget.size;
-
-              return Transform.translate(
-                offset: Offset(0, dy),
-                child: Container(
-                  margin: EdgeInsets.symmetric(horizontal: widget.size * 0.3),
-                  width: widget.size,
-                  height: widget.size,
-                  decoration: BoxDecoration(
-                    color: dotColor,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              );
-            }),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size * 4.8, widget.size),
+          willChange: true,
+          painter: _BouncingDotsPainter(
+            animation: _controller,
+            dotSize: widget.size,
+            color: dotColor,
+          ),
+        ),
       ),
     );
   }
+}
+
+class _BouncingDotsPainter extends CustomPainter {
+  final Animation<double> animation;
+  final double dotSize;
+  final Color color;
+
+  _BouncingDotsPainter({
+    required this.animation,
+    required this.dotSize,
+    required this.color,
+  }) : super(repaint: animation);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+
+    final radius = dotSize / 2;
+    final slotWidth = dotSize * 1.6;
+    final baseY = size.height / 2;
+    final phaseBase = animation.value * 2 * math.pi;
+
+    for (int i = 0; i < 3; i++) {
+      final delay = i * 0.2;
+      final val = math.sin(phaseBase - delay);
+      final dy = -math.max(0.0, val) * dotSize;
+      final cx = slotWidth * i + slotWidth / 2;
+      canvas.drawCircle(Offset(cx, baseY + dy), radius, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _BouncingDotsPainter oldDelegate) =>
+      oldDelegate.animation != animation ||
+      oldDelegate.dotSize != dotSize ||
+      oldDelegate.color != color;
 }

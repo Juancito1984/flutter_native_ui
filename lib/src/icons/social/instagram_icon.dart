@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Icono vectorial de Instagram.
 class InstagramIcon extends StatelessWidget {
@@ -50,7 +50,7 @@ class _InstagramIconPainter extends CustomPainter {
 
     // Cámara interior blanca
     final whitePaint = Paint()
-      ..color = Colors.white
+      ..color = const Color(0xFFFFFFFF)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.8
       ..isAntiAlias = true;
@@ -66,7 +66,7 @@ class _InstagramIconPainter extends CustomPainter {
 
     // Punto del flash
     final dotPaint = Paint()
-      ..color = Colors.white
+      ..color = const Color(0xFFFFFFFF)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
     canvas.drawCircle(const Offset(15.5, 8.5), 0.9, dotPaint);

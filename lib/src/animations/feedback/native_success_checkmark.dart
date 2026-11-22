@@ -1,16 +1,21 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de marca de verificación de éxito (Checkmark).
 class NativeSuccessCheckmark extends StatefulWidget {
   final double size;
   final Color? color;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeSuccessCheckmark({
     super.key,
     this.size = 56.0,
     this.color,
     this.duration = const Duration(milliseconds: 1000),
+    this.semanticLabel,
   });
 
   @override
@@ -27,7 +32,31 @@ class _NativeSuccessCheckmarkState extends State<NativeSuccessCheckmark>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..forward();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.forward,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeSuccessCheckmark oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.forward,
+      );
+    }
   }
 
   @override
@@ -38,42 +67,39 @@ class _NativeSuccessCheckmarkState extends State<NativeSuccessCheckmark>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette =
+        widget.color == null ? NativeUiTheme.resolve(context) : null;
+    final checkColor = widget.color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF4CAF50));
 
-    final checkColor = widget.color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF4CAF50));
-
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _SuccessCheckmarkPainter(
-                progress: _controller.value,
-                color: checkColor,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _SuccessCheckmarkPainter(
+            animation: _controller,
+            color: checkColor,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _SuccessCheckmarkPainter extends CustomPainter {
-  final double progress;
+  final Animation<double> animation;
   final Color color;
 
-  const _SuccessCheckmarkPainter({
-    required this.progress,
+  _SuccessCheckmarkPainter({
+    required this.animation,
     required this.color,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
     final center = Offset(size.width / 2, size.height / 2);
     final radius = size.width / 2 - 4;
 
@@ -133,5 +159,5 @@ class _SuccessCheckmarkPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _SuccessCheckmarkPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.color != color;
+      oldDelegate.animation != animation || oldDelegate.color != color;
 }

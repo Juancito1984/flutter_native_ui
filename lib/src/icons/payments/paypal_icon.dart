@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Icono vectorial de PayPal.
 class PayPalIcon extends StatelessWidget {

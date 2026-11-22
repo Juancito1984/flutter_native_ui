@@ -1,6 +1,6 @@
 # 🎯 Native Vector Icons Guide
 
-The **`flutter_native_ui_nyk`** package features **93 native vector icons** drawn programmatically via `CustomPainter`. By eliminating external SVG files and custom icon fonts, they deliver **zero runtime parsing overhead**, minimal app footprint, and perfect clarity at any display scale.
+The **`flutter_native_ui_nyk`** package features **101 native vector icons** drawn programmatically via `CustomPainter`. By eliminating external SVG files and custom icon fonts, they deliver **zero runtime parsing overhead**, minimal app footprint, and perfect clarity at any display scale.
 
 ---
 
@@ -13,10 +13,11 @@ All vector icons accept the following standard parameters:
 | **`size`** | `double` | `24.0` | Square width and height of the icon container in logical pixels. |
 | **`color`** | `Color?` | `null` | Primary stroke or fill color (for monochromatic icons). Defaults to active theme context if null. |
 | **`secondaryColor`** | `Color?` | `null` | Accent secondary color for bi-tonal finishes. |
+| **`semanticLabel`** | `String?` | `null` | Optional descriptive label on `NativeIcons.name(...)` for screen readers (`Semantics`). |
 
 ---
 
-## 📂 Complete Category Catalog (93 Icons / 21 Categories)
+## 📂 Complete Category Catalog (101 Icons / 21 Categories)
 
 ### 1. 👥 Business, Clients & Work Orders (`business`)
 | Icon | Dart Class | NativeIcons Method | Description |
@@ -44,15 +45,14 @@ All vector icons accept the following standard parameters:
 | 🪄 | `WandMagicIcon` | AI prompt & generative magic wand. |
 | 🔲 | `CpuChipIcon` | CPU processor / AI NPU chip icon. |
 
-### 2. 🔒 Biometrics & Security (`security`)
+### 4. 🔒 Biometrics & Security (`security`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 👆 | `FingerprintScanIcon` | Fingerprint scan icon. |
 | 👤 | `FaceIdIcon` | Facial recognition / Face ID icon. |
 | 🔑 | `KeyholeLockIcon` | Lock with keyhole icon. |
-| 🛡️ | `ShieldCheckIcon` | Verified security shield icon. |
 
-### 3. 🏠 Smart Home & IoT (`smarthome`)
+### 5. 🏠 Smart Home & IoT (`smarthome`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🔓 | `SmartLockIcon` | Smart lock with wireless signal. |
@@ -60,7 +60,7 @@ All vector icons accept the following standard parameters:
 | 🌡️ | `ThermometerSmartIcon` | Smart digital thermostat icon. |
 | ☀️ | `SolarPanelIcon` | Solar panel clean energy icon. |
 
-### 4. 🏋️ Health, Fitness & Sports (`fitness`)
+### 6. 🏋️ Health, Fitness & Sports (`fitness`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🏋️ | `DumbbellIcon` | Gym dumbbell weights icon. |
@@ -68,14 +68,14 @@ All vector icons accept the following standard parameters:
 | 💧 | `WaterDropIcon` | Water hydration drop icon. |
 | 🏆 | `TrophyAwardIcon` | Victory trophy cup icon. |
 
-### 5. 📦 Logistics, Shipping & GPS (`logistics`)
+### 7. 📦 Logistics, Shipping & GPS (`logistics`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 📦 | `PackageBoxIcon` | Package shipping box icon. |
 | 📷 | `QrScannerIcon` | QR code scanner frame icon. |
 | 📍 | `LocationRadarIcon` | Map pin location radar icon. |
 
-### 6. 🔥 Firebase & Cloud (`cloud`)
+### 8. 🔥 Firebase & Cloud (`cloud`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🔥 | `FirebaseIcon` | Official 3-color Firebase flame. |
@@ -84,34 +84,34 @@ All vector icons accept the following standard parameters:
 | ☁️ | `CloudStorageIcon` | Cloud Storage icon. |
 | 🚫 | `DatabaseDisabledIcon` | Disabled / Offline database icon. |
 
-### 7. 📱 Social Media & Auth (`social`)
+### 9. 📱 Social Media & Auth (`social`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🌐 | `GoogleIcon` | Official multicolor Google 'G' logo. |
 | 👍 | `FacebookIcon` | Official Facebook logo. |
 | 🍎 | `AppleIcon` | Official vector Apple logo. |
-| 🐙 | `GithubIcon` | GitHub Octocat / logo. |
+| 🐙 | `GitHubIcon` | GitHub Octocat / logo. |
 | 📸 | `InstagramIcon` | Instagram camera icon with gradient accent. |
 | 𝕏 | `TwitterXIcon` | Official X / Twitter logo. |
-| 💼 | `LinkedinIcon` | Official LinkedIn logo. |
-| 🎵 | `TiktokIcon` | Official TikTok musical note logo. |
-| 💬 | `WhatsappIcon` | Official WhatsApp chat bubble icon. |
-| ▶️ | `YoutubeIcon` | Official YouTube play button logo. |
+| 💼 | `LinkedInIcon` | Official LinkedIn logo. |
+| 🎵 | `TikTokIcon` | Official TikTok musical note logo. |
+| 💬 | `WhatsAppIcon` | Official WhatsApp chat bubble icon. |
+| ▶️ | `YouTubeIcon` | Official YouTube play button logo. |
 
-### 8. 💳 Payment Gateways (`payments`)
+### 10. 💳 Payment Gateways (`payments`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 💳 | `VisaIcon` | Official Visa logo. |
 | 💳 | `MastercardIcon` | Official Mastercard intersecting spheres logo. |
-| 🅿️ | `PaypalIcon` | Official PayPal logo. |
+| 🅿️ | `PayPalIcon` | Official PayPal logo. |
 
-### 9. ✦ System & UI (`system`)
+### 11. ✦ System & UI (`system`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | ✨ | `SparklesIcon` | AI / Magic Sparkles icon. |
 | 🛡️ | `ShieldCheckIcon` | Verified security shield icon. |
 
-### 10. 🏗️ Engineering & Construction (`engineering`)
+### 12. 🏗️ Engineering & Construction (`engineering`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 👷 | `HardhatWorkerIcon` | Construction hardhat icon. |
@@ -121,7 +121,7 @@ All vector icons accept the following standard parameters:
 | 🚜 | `TractorIcon` | Agricultural / industrial tractor icon. |
 | 🛠️ | `EngineeringToolsIcon` | Crossed engineering tools icon. |
 
-### 11. 🎵 Music & Media Controls (`music`)
+### 13. 🎵 Music & Media Controls (`music`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🎼 | `MusicSheetIcon` | Music sheet notation icon. |
@@ -130,7 +130,7 @@ All vector icons accept the following standard parameters:
 | ⏸️ | `PauseControlIcon` | Media pause button icon. |
 | ⏹️ | `StopControlIcon` | Media stop button icon. |
 
-### 12. ⚽ Sports & Football (`football`)
+### 14. ⚽ Sports & Football (`football`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | ⚽ | `SoccerBallIcon` | Classic soccer ball icon. |
@@ -142,7 +142,7 @@ All vector icons accept the following standard parameters:
 | 📢 | `RefereeWhistleIcon` | Referee whistle icon. |
 | 📅 | `MatchCalendarIcon` | Match schedule calendar icon. |
 
-### 13. 💊 Pharmacy & Healthcare (`pharmacy`)
+### 15. 💊 Pharmacy & Healthcare (`pharmacy`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 💊 | `PillIcon` | Medical capsule / pill icon. |
@@ -152,7 +152,7 @@ All vector icons accept the following standard parameters:
 | 🏥 | `HospitalBuildingIcon` | Hospital building icon. |
 | 🍾 | `MedicineBottleIcon` | Medicine bottle icon. |
 
-### 14. 🛒 E-Commerce (`ecommerce`)
+### 16. 🛒 E-Commerce (`ecommerce`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🛍️ | `ShoppingBagIcon` | Shopping bag icon. |
@@ -161,7 +161,7 @@ All vector icons accept the following standard parameters:
 | 🚚 | `DeliveryTruckIcon` | Delivery shipping truck icon. |
 | 📊 | `BarcodeQrIcon` | Barcode & QR code icon. |
 
-### 15. 🍔 Gastronomy & Food (`food`)
+### 17. 🍔 Gastronomy & Food (`food`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🍽️ | `RestaurantPlateIcon` | Restaurant plate & cutlery icon. |
@@ -170,7 +170,7 @@ All vector icons accept the following standard parameters:
 | 🛵 | `DeliveryMotorcycleIcon` | Food delivery motorcycle icon. |
 | 👨‍🍳 | `ChefHatIcon` | Chef hat icon. |
 
-### 16. 💼 Finance (`finance`)
+### 18. 💼 Finance (`finance`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 👛 | `WalletIcon` | Digital/physical wallet icon. |
@@ -179,7 +179,7 @@ All vector icons accept the following standard parameters:
 | 📈 | `TrendingChartIcon` | Trending upward financial chart icon. |
 | 🏦 | `BankBuildingIcon` | Bank building icon. |
 
-### 17. ✈️ Travel & Tourism (`travel`)
+### 19. ✈️ Travel & Tourism (`travel`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | ✈️ | `AirplaneIcon` | Commercial airplane icon. |
@@ -188,7 +188,7 @@ All vector icons accept the following standard parameters:
 | 🧭 | `CompassIcon` | Navigation compass icon. |
 | 🏨 | `HotelBedIcon` | Hotel bed icon. |
 
-### 18. 🎓 Education (`education`)
+### 20. 🎓 Education (`education`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🎓 | `GraduationCapIcon` | Graduation cap icon. |
@@ -196,7 +196,7 @@ All vector icons accept the following standard parameters:
 | 📜 | `CertificateAwardIcon` | Award certificate / diploma icon. |
 | 💡 | `IdeaBulbIcon` | Idea / knowledge light bulb icon. |
 
-### 19. 🚗 Automotive (`automotive`)
+### 21. 🚗 Automotive (`automotive`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🚗 | `CarIcon` | Passenger car icon. |
@@ -209,11 +209,14 @@ All vector icons accept the following standard parameters:
 ## 💻 Code Snippets
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart'; // or package:flutter/material.dart / widgets.dart
 import 'package:flutter_native_ui_nyk/flutter_native_ui_nyk.dart';
 
-// 1. AI Brain Icon
-const aiBrain = BrainAiIcon(size: 48);
+// 1. AI Brain Icon with accessibility label
+final aiBrain = NativeIcons.brainAi(
+  size: 48,
+  semanticLabel: 'Artificial Intelligence',
+);
 
 // 2. Fingerprint Scan Icon
 const fingerprint = FingerprintScanIcon(size: 32);

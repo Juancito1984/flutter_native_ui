@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Panel Solar / Energía Renovable.
 class SolarPanelIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class SolarPanelIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
     final sunAccent = secondaryColor ?? const Color(0xFFFFB703);
 
     return SizedBox(
@@ -74,15 +76,20 @@ class _SolarPanelIconPainter extends CustomPainter {
     canvas.drawPath(panelPath, panelStroke);
 
     // Inner Solar Grid lines (Vibrant Sun Accent)
-    canvas.drawLine(const Offset(12.0, 7.0), const Offset(12.0, 18.0), gridStroke);
-    canvas.drawLine(const Offset(4.5, 12.5), const Offset(19.5, 12.5), gridStroke);
+    canvas.drawLine(
+        const Offset(12.0, 7.0), const Offset(12.0, 18.0), gridStroke);
+    canvas.drawLine(
+        const Offset(4.5, 12.5), const Offset(19.5, 12.5), gridStroke);
 
     // Support Stand
-    canvas.drawLine(const Offset(12.0, 18.0), const Offset(12.0, 22.0), panelStroke);
-    canvas.drawLine(const Offset(8.0, 22.0), const Offset(16.0, 22.0), panelStroke);
+    canvas.drawLine(
+        const Offset(12.0, 18.0), const Offset(12.0, 22.0), panelStroke);
+    canvas.drawLine(
+        const Offset(8.0, 22.0), const Offset(16.0, 22.0), panelStroke);
   }
 
   @override
   bool shouldRepaint(covariant _SolarPanelIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

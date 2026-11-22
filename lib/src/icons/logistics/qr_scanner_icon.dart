@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Escáner de Código QR.
 class QrScannerIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class QrScannerIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
     final laserAccent = secondaryColor ?? const Color(0xFF00E676);
 
     return SizedBox(
@@ -70,10 +72,22 @@ class _QrScannerIconPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     // Corner brackets
-    final tl = Path()..moveTo(3.0, 8.0)..lineTo(3.0, 4.0)..lineTo(8.0, 4.0);
-    final tr = Path()..moveTo(16.0, 4.0)..lineTo(21.0, 4.0)..lineTo(21.0, 8.0);
-    final bl = Path()..moveTo(3.0, 16.0)..lineTo(3.0, 20.0)..lineTo(8.0, 20.0);
-    final br = Path()..moveTo(16.0, 20.0)..lineTo(21.0, 20.0)..lineTo(21.0, 16.0);
+    final tl = Path()
+      ..moveTo(3.0, 8.0)
+      ..lineTo(3.0, 4.0)
+      ..lineTo(8.0, 4.0);
+    final tr = Path()
+      ..moveTo(16.0, 4.0)
+      ..lineTo(21.0, 4.0)
+      ..lineTo(21.0, 8.0);
+    final bl = Path()
+      ..moveTo(3.0, 16.0)
+      ..lineTo(3.0, 20.0)
+      ..lineTo(8.0, 20.0);
+    final br = Path()
+      ..moveTo(16.0, 20.0)
+      ..lineTo(21.0, 20.0)
+      ..lineTo(21.0, 16.0);
 
     canvas.drawPath(tl, bracketStroke);
     canvas.drawPath(tr, bracketStroke);
@@ -81,7 +95,8 @@ class _QrScannerIconPainter extends CustomPainter {
     canvas.drawPath(br, bracketStroke);
 
     // Scanning Line in Center (Vibrant Laser Accent)
-    canvas.drawLine(const Offset(5.0, 12.0), const Offset(19.0, 12.0), laserStroke);
+    canvas.drawLine(
+        const Offset(5.0, 12.0), const Offset(19.0, 12.0), laserStroke);
 
     // Inner QR squares
     canvas.drawRect(const Rect.fromLTRB(7.0, 7.0, 9.5, 9.5), qrFill);
@@ -91,5 +106,6 @@ class _QrScannerIconPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _QrScannerIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

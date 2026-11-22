@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de Pin de Mapa Emitiendo Pulso de Radar GPS.
 class NativeRadarPin extends StatefulWidget {
@@ -6,6 +8,7 @@ class NativeRadarPin extends StatefulWidget {
   final Color pinColor;
   final Color pulseColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeRadarPin({
     super.key,
@@ -13,6 +16,7 @@ class NativeRadarPin extends StatefulWidget {
     this.pinColor = const Color(0xFFD32F2F),
     this.pulseColor = const Color(0xFFEF5350),
     this.duration = const Duration(milliseconds: 1600),
+    this.semanticLabel,
   });
 
   @override
@@ -29,7 +33,31 @@ class _NativeRadarPinState extends State<NativeRadarPin>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeRadarPin oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+      );
+    }
   }
 
   @override
@@ -40,40 +68,45 @@ class _NativeRadarPinState extends State<NativeRadarPin>
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _RadarPinPainter(
-                progress: _controller.value,
-                pinColor: widget.pinColor,
-                pulseColor: widget.pulseColor,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _RadarPinPainter(
+            animation: _controller,
+            pinColor: widget.pinColor,
+            pulseColor: widget.pulseColor,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _RadarPinPainter extends CustomPainter {
-  final double progress;
+  static final Path _pinPath = Path()
+    ..moveTo(12.0, 3.0)
+    ..cubicTo(8.5, 3.0, 6.0, 5.5, 6.0, 9.0)
+    ..cubicTo(6.0, 13.5, 12.0, 19.5, 12.0, 19.5)
+    ..cubicTo(12.0, 19.5, 18.0, 13.5, 18.0, 9.0)
+    ..cubicTo(18.0, 5.5, 15.5, 3.0, 12.0, 3.0)
+    ..close();
+
+  final Animation<double> animation;
   final Color pinColor;
   final Color pulseColor;
 
-  const _RadarPinPainter({
-    required this.progress,
+  _RadarPinPainter({
+    required this.animation,
     required this.pinColor,
     required this.pulseColor,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
     final scale = size.width / 24.0;
     canvas.scale(scale, scale);
 
@@ -87,7 +120,10 @@ class _RadarPinPainter extends CustomPainter {
       ..strokeWidth = 1.6
       ..isAntiAlias = true;
 
-    canvas.drawOval(Rect.fromLTRB(12.0 - r, 19.5 - (r * 0.4), 12.0 + r, 19.5 + (r * 0.4)), wavePaint);
+    canvas.drawOval(
+      Rect.fromLTRB(12.0 - r, 19.5 - (r * 0.4), 12.0 + r, 19.5 + (r * 0.4)),
+      wavePaint,
+    );
 
     // Map Pin
     final pinPaint = Paint()
@@ -95,20 +131,19 @@ class _RadarPinPainter extends CustomPainter {
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    final pinPath = Path()
-      ..moveTo(12.0, 3.0)
-      ..cubicTo(8.5, 3.0, 6.0, 5.5, 6.0, 9.0)
-      ..cubicTo(6.0, 13.5, 12.0, 19.5, 12.0, 19.5)
-      ..cubicTo(12.0, 19.5, 18.0, 13.5, 18.0, 9.0)
-      ..cubicTo(18.0, 5.5, 15.5, 3.0, 12.0, 3.0)
-      ..close();
-    canvas.drawPath(pinPath, pinPaint);
+    canvas.drawPath(_pinPath, pinPaint);
 
     // Inner Dot
-    canvas.drawCircle(const Offset(12.0, 9.0), 2.0, Paint()..color = Colors.white);
+    canvas.drawCircle(
+      const Offset(12.0, 9.0),
+      2.0,
+      Paint()..color = const Color(0xFFFFFFFF),
+    );
   }
 
   @override
   bool shouldRepaint(covariant _RadarPinPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.pinColor != pinColor;
+      oldDelegate.animation != animation ||
+      oldDelegate.pinColor != pinColor ||
+      oldDelegate.pulseColor != pulseColor;
 }

@@ -1,6 +1,6 @@
-// ignore_for_file: deprecated_member_use
+import 'package:flutter/widgets.dart';
 
-import 'package:flutter/material.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de gráfica financiera/cripto en crecimiento continuo.
 class NativeCryptoChartUp extends StatefulWidget {
@@ -8,6 +8,7 @@ class NativeCryptoChartUp extends StatefulWidget {
   final double height;
   final Color chartColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeCryptoChartUp({
     super.key,
@@ -15,6 +16,7 @@ class NativeCryptoChartUp extends StatefulWidget {
     this.height = 36.0,
     this.chartColor = const Color(0xFF2E7D32),
     this.duration = const Duration(milliseconds: 1800),
+    this.semanticLabel,
   });
 
   @override
@@ -31,7 +33,33 @@ class _NativeCryptoChartUpState extends State<NativeCryptoChartUp>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+      reducedMotionValue: 1.0,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeCryptoChartUp oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+        reducedMotionValue: 1.0,
+      );
+    }
   }
 
   @override
@@ -42,37 +70,47 @@ class _NativeCryptoChartUpState extends State<NativeCryptoChartUp>
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.width,
-            height: widget.height,
-            child: CustomPaint(
-              painter: _CryptoChartPainter(
-                progress: _controller.value,
-                chartColor: widget.chartColor,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.width, widget.height),
+          willChange: true,
+          painter: _CryptoChartPainter(
+            animation: _controller,
+            chartColor: widget.chartColor,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _CryptoChartPainter extends CustomPainter {
-  final double progress;
+  static final Path _fullPath = Path()
+    ..moveTo(2, 20)
+    ..lineTo(7, 15)
+    ..lineTo(11, 17)
+    ..lineTo(16, 9)
+    ..lineTo(19, 11)
+    ..lineTo(22, 5);
+
+  static final Path _fillPath = Path.from(_fullPath)
+    ..lineTo(22, 22)
+    ..lineTo(2, 22)
+    ..close();
+
+  final Animation<double> animation;
   final Color chartColor;
 
-  const _CryptoChartPainter({
-    required this.progress,
+  _CryptoChartPainter({
+    required this.animation,
     required this.chartColor,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
     final scale = size.width / 24.0;
     canvas.scale(scale, scale);
 
@@ -85,27 +123,12 @@ class _CryptoChartPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     final bgFillPaint = Paint()
-      ..color = chartColor.withOpacity(0.18)
+      ..color = chartColor.withValues(alpha: 0.18)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    // Full Trend Path
-    final fullPath = Path()
-      ..moveTo(2, 20)
-      ..lineTo(7, 15)
-      ..lineTo(11, 17)
-      ..lineTo(16, 9)
-      ..lineTo(19, 11)
-      ..lineTo(22, 5);
-
-    // Closed path for fill
-    final fillPath = Path.from(fullPath)
-      ..lineTo(22, 22)
-      ..lineTo(2, 22)
-      ..close();
-
-    canvas.drawPath(fillPath, bgFillPaint);
-    canvas.drawPath(fullPath, linePaint);
+    canvas.drawPath(_fillPath, bgFillPaint);
+    canvas.drawPath(_fullPath, linePaint);
 
     // Active Pulse Dot on top
     final dotX = 2 + (progress * 20);
@@ -116,5 +139,6 @@ class _CryptoChartPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _CryptoChartPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.chartColor != chartColor;
+      oldDelegate.animation != animation ||
+      oldDelegate.chartColor != chartColor;
 }

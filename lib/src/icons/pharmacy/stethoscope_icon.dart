@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de estetoscopio médico.
 class StethoscopeIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class StethoscopeIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final cyanAccent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFF0288D1));
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final cyanAccent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFF0288D1));
 
     return SizedBox(
       width: size,
@@ -78,5 +83,6 @@ class _StethoscopePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _StethoscopePainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

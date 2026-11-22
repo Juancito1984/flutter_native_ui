@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Microchip CPU / Procesador de IA.
 class CpuChipIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class CpuChipIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : theme.colorScheme.secondary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : palette.secondary);
 
     return SizedBox(
       width: size,
@@ -71,7 +76,8 @@ class _CpuChipIconPainter extends CustomPainter {
 
     // Center Core Rect (Vibrant Accent Fill)
     canvas.drawRRect(
-      RRect.fromRectAndRadius(const Rect.fromLTRB(9.0, 9.0, 15.0, 15.0), const Radius.circular(1.5)),
+      RRect.fromRectAndRadius(const Rect.fromLTRB(9.0, 9.0, 15.0, 15.0),
+          const Radius.circular(1.5)),
       corePaint,
     );
 
@@ -89,8 +95,10 @@ class _CpuChipIconPainter extends CustomPainter {
 
     // Bottom Pins
     canvas.drawLine(const Offset(8.0, 19.0), const Offset(8.0, 22.0), pinPaint);
-    canvas.drawLine(const Offset(12.0, 19.0), const Offset(12.0, 22.0), pinPaint);
-    canvas.drawLine(const Offset(16.0, 19.0), const Offset(16.0, 22.0), pinPaint);
+    canvas.drawLine(
+        const Offset(12.0, 19.0), const Offset(12.0, 22.0), pinPaint);
+    canvas.drawLine(
+        const Offset(16.0, 19.0), const Offset(16.0, 22.0), pinPaint);
 
     // Left Pins
     canvas.drawLine(const Offset(2.0, 8.0), const Offset(5.0, 8.0), pinPaint);
@@ -99,11 +107,14 @@ class _CpuChipIconPainter extends CustomPainter {
 
     // Right Pins
     canvas.drawLine(const Offset(19.0, 8.0), const Offset(22.0, 8.0), pinPaint);
-    canvas.drawLine(const Offset(19.0, 12.0), const Offset(22.0, 12.0), pinPaint);
-    canvas.drawLine(const Offset(19.0, 16.0), const Offset(22.0, 16.0), pinPaint);
+    canvas.drawLine(
+        const Offset(19.0, 12.0), const Offset(22.0, 12.0), pinPaint);
+    canvas.drawLine(
+        const Offset(19.0, 16.0), const Offset(22.0, 16.0), pinPaint);
   }
 
   @override
   bool shouldRepaint(covariant _CpuChipIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

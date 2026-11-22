@@ -11,8 +11,11 @@ Most animation widgets accept the following configurable parameters:
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | **`size`** | `double` | Variable (`48.0` to `64.0`) | Square dimension (width and height) of the animation. |
-| **`duration`** | `Duration` | `Duration(milliseconds: 1500)` | Full cycle loop duration of the animation. |
+| **`duration`** | `Duration` | `Duration(milliseconds: 1500)` | Full cycle loop duration of the animation (dynamically updatable via `didUpdateWidget`). |
 | **`color`** | `Color?` | `null` | Primary animation color (if applicable). |
+| **`semanticLabel`** | `String?` | `null` | Optional descriptive label for screen readers (`Semantics`). |
+
+> **Reduced-motion accessibility:** All animations automatically respect `MediaQuery.disableAnimationsOf(context)`, pausing continuous motion and rendering a clean static frame whenever reduced motion is enabled on the device.
 
 ---
 
@@ -92,7 +95,7 @@ Most animation widgets accept the following configurable parameters:
 
 ### 1. AI Thinking Animation
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart'; // or package:flutter/material.dart / widgets.dart
 import 'package:flutter_native_ui_nyk/flutter_native_ui_nyk.dart';
 
 Widget aiThinking() {

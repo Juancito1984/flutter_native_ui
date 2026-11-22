@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de calendario de cuotas y fechas de cobro programadas.
 class CalendarSchedulePayIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class CalendarSchedulePayIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF0277BD));
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFF00E676));
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF0277BD));
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFF00E676));
 
     return SizedBox(
       width: size,
@@ -73,16 +78,21 @@ class _CalendarSchedulePayPainter extends CustomPainter {
     canvas.drawRRect(calRRect, calPaint);
 
     // Argollas / pines superiores
-    canvas.drawLine(const Offset(7.5, 2.5), const Offset(7.5, 5.5), calPaint..strokeWidth = 1.8);
+    canvas.drawLine(const Offset(7.5, 2.5), const Offset(7.5, 5.5),
+        calPaint..strokeWidth = 1.8);
     canvas.drawLine(const Offset(16.5, 2.5), const Offset(16.5, 5.5), calPaint);
 
     // Línea de cabecera del calendario
-    canvas.drawLine(const Offset(3.5, 9.0), const Offset(20.5, 9.0), calPaint..strokeWidth = 1.4);
+    canvas.drawLine(const Offset(3.5, 9.0), const Offset(20.5, 9.0),
+        calPaint..strokeWidth = 1.4);
 
     // Días de cobro marcados con puntos
-    canvas.drawCircle(const Offset(7.5, 12.5), 1.0, Paint()..color = primaryColor);
-    canvas.drawCircle(const Offset(11.5, 12.5), 1.0, Paint()..color = primaryColor);
-    canvas.drawCircle(const Offset(7.5, 16.5), 1.0, Paint()..color = primaryColor);
+    canvas.drawCircle(
+        const Offset(7.5, 12.5), 1.0, Paint()..color = primaryColor);
+    canvas.drawCircle(
+        const Offset(11.5, 12.5), 1.0, Paint()..color = primaryColor);
+    canvas.drawCircle(
+        const Offset(7.5, 16.5), 1.0, Paint()..color = primaryColor);
 
     // Cuota cobrada / pagada (marca de verificación destacada en la parte inferior derecha)
     final checkPath = Path()
@@ -94,5 +104,6 @@ class _CalendarSchedulePayPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _CalendarSchedulePayPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

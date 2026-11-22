@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Icono vectorial oficial de WhatsApp.
 class WhatsAppIcon extends StatelessWidget {
@@ -38,7 +38,7 @@ class _WhatsAppIconPainter extends CustomPainter {
     canvas.drawCircle(const Offset(12, 12), 11.5, bgPaint);
 
     final phonePaint = Paint()
-      ..color = Colors.white
+      ..color = const Color(0xFFFFFFFF)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 

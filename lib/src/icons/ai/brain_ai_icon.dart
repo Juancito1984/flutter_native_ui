@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Cerebro / IA / Redes Neuronales.
 class BrainAiIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class BrainAiIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : theme.colorScheme.secondary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : palette.secondary);
 
     return SizedBox(
       width: size,
@@ -94,13 +99,18 @@ class _BrainAiIconPainter extends CustomPainter {
     canvas.drawCircle(const Offset(12.0, 15.0), 1.3, accentFill);
 
     // Neural connections
-    canvas.drawLine(const Offset(12.0, 7.0), const Offset(8.0, 11.0), accentStroke);
-    canvas.drawLine(const Offset(12.0, 7.0), const Offset(16.0, 11.0), accentStroke);
-    canvas.drawLine(const Offset(8.0, 11.0), const Offset(12.0, 15.0), accentStroke);
-    canvas.drawLine(const Offset(16.0, 11.0), const Offset(12.0, 15.0), accentStroke);
+    canvas.drawLine(
+        const Offset(12.0, 7.0), const Offset(8.0, 11.0), accentStroke);
+    canvas.drawLine(
+        const Offset(12.0, 7.0), const Offset(16.0, 11.0), accentStroke);
+    canvas.drawLine(
+        const Offset(8.0, 11.0), const Offset(12.0, 15.0), accentStroke);
+    canvas.drawLine(
+        const Offset(16.0, 11.0), const Offset(12.0, 15.0), accentStroke);
   }
 
   @override
   bool shouldRepaint(covariant _BrainAiIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Termostato Digital / Inteligente.
 class ThermometerSmartIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class ThermometerSmartIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
     final coralAccent = secondaryColor ?? const Color(0xFFE53935);
 
     return SizedBox(
@@ -74,10 +76,17 @@ class _ThermometerSmartIconPainter extends CustomPainter {
 
     // Liquid bulb & column (Vibrant Coral Red Accent)
     canvas.drawCircle(const Offset(12.0, 17.5), 2.2, liquidPaint);
-    canvas.drawLine(const Offset(12.0, 17.5), const Offset(12.0, 9.0), Paint()..color = accentColor..strokeWidth = 2.0..strokeCap = StrokeCap.round);
+    canvas.drawLine(
+        const Offset(12.0, 17.5),
+        const Offset(12.0, 9.0),
+        Paint()
+          ..color = accentColor
+          ..strokeWidth = 2.0
+          ..strokeCap = StrokeCap.round);
   }
 
   @override
   bool shouldRepaint(covariant _ThermometerSmartIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

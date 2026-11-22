@@ -1,5 +1,8 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de sincronización en la nube (Cloud Sync).
 class NativeCloudSync extends StatefulWidget {
@@ -7,6 +10,7 @@ class NativeCloudSync extends StatefulWidget {
   final Color? cloudColor;
   final Color? syncColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeCloudSync({
     super.key,
@@ -14,6 +18,7 @@ class NativeCloudSync extends StatefulWidget {
     this.cloudColor,
     this.syncColor,
     this.duration = const Duration(milliseconds: 1500),
+    this.semanticLabel,
   });
 
   @override
@@ -30,7 +35,31 @@ class _NativeCloudSyncState extends State<NativeCloudSync>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeCloudSync oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+      );
+    }
   }
 
   @override
@@ -41,43 +70,53 @@ class _NativeCloudSyncState extends State<NativeCloudSync>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (widget.cloudColor == null || widget.syncColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primaryCloud = widget.cloudColor ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF0288D1));
-    final activeSync = widget.syncColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFFFCA28));
+    final primaryCloud = widget.cloudColor ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF0288D1));
+    final activeSync = widget.syncColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFFFCA28));
 
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _CloudSyncPainter(
-                angle: _controller.value * 2 * math.pi,
-                cloudColor: primaryCloud,
-                syncColor: activeSync,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          willChange: true,
+          painter: _CloudSyncPainter(
+            animation: _controller,
+            cloudColor: primaryCloud,
+            syncColor: activeSync,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _CloudSyncPainter extends CustomPainter {
-  final double angle;
+  static final Path _cloudPath = Path()
+    ..moveTo(19.35, 10.04)
+    ..cubicTo(18.67, 6.59, 15.64, 4.0, 12.0, 4.0)
+    ..cubicTo(9.11, 4.0, 6.6, 5.64, 5.35, 8.04)
+    ..cubicTo(2.34, 8.36, 0.0, 10.91, 0.0, 14.0)
+    ..cubicTo(0.0, 17.31, 2.69, 20.0, 6.0, 20.0)
+    ..lineTo(19.0, 20.0)
+    ..cubicTo(21.76, 20.0, 24.0, 17.76, 24.0, 15.0)
+    ..cubicTo(24.0, 12.36, 21.95, 10.22, 19.35, 10.04)
+    ..close();
+
+  final Animation<double> animation;
   final Color cloudColor;
   final Color syncColor;
 
-  const _CloudSyncPainter({
-    required this.angle,
+  _CloudSyncPainter({
+    required this.animation,
     required this.cloudColor,
     required this.syncColor,
-  });
+  }) : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -89,23 +128,12 @@ class _CloudSyncPainter extends CustomPainter {
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    final cloudPath = Path()
-      ..moveTo(19.35, 10.04)
-      ..cubicTo(18.67, 6.59, 15.64, 4.0, 12.0, 4.0)
-      ..cubicTo(9.11, 4.0, 6.6, 5.64, 5.35, 8.04)
-      ..cubicTo(2.34, 8.36, 0.0, 10.91, 0.0, 14.0)
-      ..cubicTo(0.0, 17.31, 2.69, 20.0, 6.0, 20.0)
-      ..lineTo(19.0, 20.0)
-      ..cubicTo(21.76, 20.0, 24.0, 17.76, 24.0, 15.0)
-      ..cubicTo(24.0, 12.36, 21.95, 10.22, 19.35, 10.04)
-      ..close();
-
-    canvas.drawPath(cloudPath, cloudPaint);
+    canvas.drawPath(_cloudPath, cloudPaint);
 
     // Rotating Sync Arrows in Center
     canvas.save();
     canvas.translate(12, 13);
-    canvas.rotate(angle);
+    canvas.rotate(animation.value * 2 * math.pi);
 
     final syncPaint = Paint()
       ..color = syncColor
@@ -123,5 +151,7 @@ class _CloudSyncPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _CloudSyncPainter oldDelegate) =>
-      oldDelegate.angle != angle || oldDelegate.cloudColor != cloudColor || oldDelegate.syncColor != syncColor;
+      oldDelegate.animation != animation ||
+      oldDelegate.cloudColor != cloudColor ||
+      oldDelegate.syncColor != syncColor;
 }

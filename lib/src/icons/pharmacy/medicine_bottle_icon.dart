@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de frasco de medicina.
 class MedicineBottleIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class MedicineBottleIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final redAccent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFE53935));
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final redAccent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFE53935));
 
     return SizedBox(
       width: size,
@@ -62,7 +67,8 @@ class _MedicineBottlePainter extends CustomPainter {
 
     // Cap
     canvas.drawRRect(
-      RRect.fromRectAndRadius(const Rect.fromLTWH(7, 3, 10, 3), const Radius.circular(1)),
+      RRect.fromRectAndRadius(
+          const Rect.fromLTWH(7, 3, 10, 3), const Radius.circular(1)),
       crossFill,
     );
 
@@ -80,5 +86,6 @@ class _MedicineBottlePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _MedicineBottlePainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

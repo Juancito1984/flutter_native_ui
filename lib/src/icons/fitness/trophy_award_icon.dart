@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Trofeo / Copa de Victoria.
 class TrophyAwardIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class TrophyAwardIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFFFB703));
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : theme.colorScheme.secondary);
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFFFB703));
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : palette.secondary);
 
     return SizedBox(
       width: size,
@@ -73,17 +78,23 @@ class _TrophyAwardIconPainter extends CustomPainter {
     canvas.drawPath(cupPath, cupStroke);
 
     // Left & Right Handles
-    final leftHandle = Path()..moveTo(6.0, 6.0)..cubicTo(3.0, 6.0, 3.0, 11.0, 7.0, 11.0);
-    final rightHandle = Path()..moveTo(18.0, 6.0)..cubicTo(21.0, 6.0, 21.0, 11.0, 17.0, 11.0);
+    final leftHandle = Path()
+      ..moveTo(6.0, 6.0)
+      ..cubicTo(3.0, 6.0, 3.0, 11.0, 7.0, 11.0);
+    final rightHandle = Path()
+      ..moveTo(18.0, 6.0)
+      ..cubicTo(21.0, 6.0, 21.0, 11.0, 17.0, 11.0);
     canvas.drawPath(leftHandle, cupStroke);
     canvas.drawPath(rightHandle, cupStroke);
 
     // Stem & Base (Vibrant Accent Base)
-    canvas.drawLine(const Offset(12.0, 15.5), const Offset(12.0, 19.0), cupStroke);
+    canvas.drawLine(
+        const Offset(12.0, 15.5), const Offset(12.0, 19.0), cupStroke);
     canvas.drawRect(const Rect.fromLTRB(7.0, 19.0, 17.0, 21.0), basePaint);
   }
 
   @override
   bool shouldRepaint(covariant _TrophyAwardIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

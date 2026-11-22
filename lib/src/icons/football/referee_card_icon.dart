@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de tarjetas de árbitro (amarilla y roja cruzadas).
 class RefereeCardIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class RefereeCardIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final yellowColor = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFFFCA28));
-    final redColor = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFD32F2F));
+    final yellowColor = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFFFCA28));
+    final redColor = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFD32F2F));
 
     return SizedBox(
       width: size,
@@ -61,18 +66,25 @@ class _RefereeCardPainter extends CustomPainter {
     canvas.save();
     canvas.translate(8, 12);
     canvas.rotate(-0.25);
-    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(-5, -8, 10, 16), const Radius.circular(2)), yellowPaint);
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            const Rect.fromLTWH(-5, -8, 10, 16), const Radius.circular(2)),
+        yellowPaint);
     canvas.restore();
 
     // Red Card Front
     canvas.save();
     canvas.translate(15, 12);
     canvas.rotate(0.25);
-    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(-5, -8, 10, 16), const Radius.circular(2)), redPaint);
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            const Rect.fromLTWH(-5, -8, 10, 16), const Radius.circular(2)),
+        redPaint);
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _RefereeCardPainter oldDelegate) =>
-      oldDelegate.yellowColor != yellowColor || oldDelegate.redColor != redColor;
+      oldDelegate.yellowColor != yellowColor ||
+      oldDelegate.redColor != redColor;
 }

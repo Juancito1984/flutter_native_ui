@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de billetera digital/física.
 class WalletIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class WalletIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF8D6E63));
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF8D6E63));
     final goldAccent = secondaryColor ?? const Color(0xFFFFCA28);
 
     return SizedBox(
@@ -69,15 +71,18 @@ class _WalletPainter extends CustomPainter {
 
     // Flap Clasp (Vibrant Gold Accent)
     canvas.drawRRect(
-      RRect.fromRectAndRadius(const Rect.fromLTWH(14, 10, 7, 6), const Radius.circular(2)),
+      RRect.fromRectAndRadius(
+          const Rect.fromLTWH(14, 10, 7, 6), const Radius.circular(2)),
       claspFill,
     );
 
     // Clasp Button
-    canvas.drawCircle(const Offset(16.5, 13), 1.0, Paint()..color = Colors.white);
+    canvas.drawCircle(
+        const Offset(16.5, 13), 1.0, Paint()..color = const Color(0xFFFFFFFF));
   }
 
   @override
   bool shouldRepaint(covariant _WalletPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

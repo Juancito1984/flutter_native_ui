@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Animación nativa de pulso de electrocardiograma (ECG / Latido).
 class NativeHeartbeatPulse extends StatefulWidget {
@@ -6,6 +9,7 @@ class NativeHeartbeatPulse extends StatefulWidget {
   final double height;
   final Color? lineColor;
   final Duration duration;
+  final String? semanticLabel;
 
   const NativeHeartbeatPulse({
     super.key,
@@ -13,6 +17,7 @@ class NativeHeartbeatPulse extends StatefulWidget {
     this.height = 36.0,
     this.lineColor,
     this.duration = const Duration(milliseconds: 1500),
+    this.semanticLabel,
   });
 
   @override
@@ -29,7 +34,33 @@ class _NativeHeartbeatPulseState extends State<NativeHeartbeatPulse>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+      reducedMotionValue: 1.0,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeHeartbeatPulse oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+        reducedMotionValue: 1.0,
+      );
+    }
   }
 
   @override
@@ -40,39 +71,58 @@ class _NativeHeartbeatPulseState extends State<NativeHeartbeatPulse>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette =
+        widget.lineColor == null ? NativeUiTheme.resolve(context) : null;
+    final activeColor = widget.lineColor ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFFE53935));
 
-    final activeColor = widget.lineColor ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFFE53935));
-
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return SizedBox(
-            width: widget.width,
-            height: widget.height,
-            child: CustomPaint(
-              painter: _HeartbeatPulsePainter(
-                progress: _controller.value,
-                lineColor: activeColor,
-              ),
-            ),
-          );
-        },
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.width, widget.height),
+          willChange: true,
+          painter: _HeartbeatPulsePainter(
+            animation: _controller,
+            lineColor: activeColor,
+          ),
+        ),
       ),
     );
   }
 }
 
 class _HeartbeatPulsePainter extends CustomPainter {
-  final double progress;
+  final Animation<double> animation;
   final Color lineColor;
 
-  const _HeartbeatPulsePainter({
-    required this.progress,
+  Size? _cachedSize;
+  Path? _cachedPath;
+
+  _HeartbeatPulsePainter({
+    required this.animation,
     required this.lineColor,
-  });
+  }) : super(repaint: animation);
+
+  Path _ecgPathFor(Size size) {
+    if (_cachedSize == size && _cachedPath != null) {
+      return _cachedPath!;
+    }
+    final midY = size.height / 2;
+    final w = size.width;
+    final path = Path()
+      ..moveTo(0, midY)
+      ..lineTo(w * 0.25, midY)
+      ..lineTo(w * 0.35, midY - size.height * 0.35)
+      ..lineTo(w * 0.45, midY + size.height * 0.4)
+      ..lineTo(w * 0.55, midY - size.height * 0.45)
+      ..lineTo(w * 0.65, midY + size.height * 0.2)
+      ..lineTo(w * 0.75, midY)
+      ..lineTo(w, midY);
+    _cachedSize = size;
+    _cachedPath = path;
+    return path;
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -84,26 +134,14 @@ class _HeartbeatPulsePainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..isAntiAlias = true;
 
-    final path = Path();
     final midY = size.height / 2;
-    final w = size.width;
+    final dotX = animation.value * size.width;
 
-    path.moveTo(0, midY);
-    path.lineTo(w * 0.25, midY);
-    path.lineTo(w * 0.35, midY - size.height * 0.35);
-    path.lineTo(w * 0.45, midY + size.height * 0.4);
-    path.lineTo(w * 0.55, midY - size.height * 0.45);
-    path.lineTo(w * 0.65, midY + size.height * 0.2);
-    path.lineTo(w * 0.75, midY);
-    path.lineTo(w, midY);
-
-    // Glowing Pulse Head Dot
-    final dotX = progress * w;
-    canvas.drawPath(path, linePaint);
+    canvas.drawPath(_ecgPathFor(size), linePaint);
     canvas.drawCircle(Offset(dotX, midY), 3.0, Paint()..color = lineColor);
   }
 
   @override
   bool shouldRepaint(covariant _HeartbeatPulsePainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.lineColor != lineColor;
+      oldDelegate.animation != animation || oldDelegate.lineColor != lineColor;
 }

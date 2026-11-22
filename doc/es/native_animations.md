@@ -11,8 +11,11 @@ La mayoría de los widgets de animación aceptan los siguientes parámetros conf
 | Parámetro | Tipo | Valor por Defecto | Descripción |
 | :--- | :--- | :--- | :--- |
 | **`size`** | `double` | Variables (`48.0` a `64.0`) | Dimensión cuadrada (ancho y alto) de la animación. |
-| **`duration`** | `Duration` | `Duration(milliseconds: 1500)` | Tiempo de ciclo completo de la animación. |
+| **`duration`** | `Duration` | `Duration(milliseconds: 1500)` | Tiempo de ciclo completo de la animación (actualizable dinámicamente vía `didUpdateWidget`). |
 | **`color`** | `Color?` | `null` | Color primario de la animación (si aplica). |
+| **`semanticLabel`** | `String?` | `null` | Etiqueta descriptiva opcional para lectores de pantalla (`Semantics`). |
+
+> **Accesibilidad de movimiento reducido:** Todas las animaciones respetan automáticamente `MediaQuery.disableAnimationsOf(context)`, pausando el movimiento continuo y mostrando un fotograma estático limpio cuando el usuario tiene activada la reducción de animaciones en el sistema.
 
 ---
 
@@ -92,7 +95,7 @@ La mayoría de los widgets de animación aceptan los siguientes parámetros conf
 
 ### 1. Indicador de IA Pensando
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart'; // o package:flutter/material.dart / widgets.dart
 import 'package:flutter_native_ui_nyk/flutter_native_ui_nyk.dart';
 
 Widget aiThinking() {

@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Varita Mágica / Prompt de IA.
 class WandMagicIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class WandMagicIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
     final goldAccent = secondaryColor ?? const Color(0xFFFFB703);
 
     return SizedBox(
@@ -62,7 +64,8 @@ class _WandMagicIconPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     // Wand Stick
-    canvas.drawLine(const Offset(4.0, 20.0), const Offset(15.0, 9.0), wandPaint);
+    canvas.drawLine(
+        const Offset(4.0, 20.0), const Offset(15.0, 9.0), wandPaint);
 
     // Sparkle 1 (Top Right Star)
     final p1 = Path()
@@ -87,5 +90,6 @@ class _WandMagicIconPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _WandMagicIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de brújula de navegación.
 class CompassIcon extends StatelessWidget {
@@ -15,10 +17,10 @@ class CompassIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = color == null ? NativeUiTheme.resolve(context) : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
     final needleNorth = secondaryColor ?? const Color(0xFFE53935);
 
     return SizedBox(
@@ -66,18 +68,28 @@ class _CompassPainter extends CustomPainter {
     canvas.drawCircle(const Offset(12, 12), 9, circlePaint);
 
     // North Needle (Vibrant Crimson Accent)
-    final n1 = Path()..moveTo(12, 4)..lineTo(15, 12)..lineTo(12, 12)..close();
+    final n1 = Path()
+      ..moveTo(12, 4)
+      ..lineTo(15, 12)
+      ..lineTo(12, 12)
+      ..close();
     canvas.drawPath(n1, needleNorthPaint);
 
     // South Needle
-    final n2 = Path()..moveTo(12, 20)..lineTo(9, 12)..lineTo(12, 12)..close();
+    final n2 = Path()
+      ..moveTo(12, 20)
+      ..lineTo(9, 12)
+      ..lineTo(12, 12)
+      ..close();
     canvas.drawPath(n2, needleSouthPaint);
 
     // Center pivot
-    canvas.drawCircle(const Offset(12, 12), 1.5, Paint()..color = Colors.white);
+    canvas.drawCircle(
+        const Offset(12, 12), 1.5, Paint()..color = const Color(0xFFFFFFFF));
   }
 
   @override
   bool shouldRepaint(covariant _CompassPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

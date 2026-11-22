@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de calculadora de cuotas e intereses de préstamos.
 class LoanCalculatorIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class LoanCalculatorIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : const Color(0xFF303F9F));
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFFF7043));
+    final primary = color ??
+        (palette!.isDark ? palette.onSurface : const Color(0xFF303F9F));
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFFF7043));
 
     return SizedBox(
       width: size,
@@ -92,10 +97,12 @@ class _LoanCalculatorPainter extends CustomPainter {
     canvas.drawCircle(const Offset(15.5, 15.0), 1.1, btnPaint);
 
     // Botón de igual / cálculo
-    canvas.drawLine(const Offset(8.5, 18.0), const Offset(15.5, 18.0), bodyPaint..strokeWidth = 1.4);
+    canvas.drawLine(const Offset(8.5, 18.0), const Offset(15.5, 18.0),
+        bodyPaint..strokeWidth = 1.4);
   }
 
   @override
   bool shouldRepaint(covariant _LoanCalculatorPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

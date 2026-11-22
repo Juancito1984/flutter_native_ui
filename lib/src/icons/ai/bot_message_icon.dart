@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Cabeza de Bot / Chatbot IA.
 class BotMessageIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class BotMessageIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : theme.colorScheme.secondary);
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : palette.secondary);
 
     return SizedBox(
       width: size,
@@ -70,7 +75,8 @@ class _BotMessageIconPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     // Antenna
-    canvas.drawLine(const Offset(12.0, 2.0), const Offset(12.0, 5.0), mainStroke);
+    canvas.drawLine(
+        const Offset(12.0, 2.0), const Offset(12.0, 5.0), mainStroke);
     canvas.drawCircle(const Offset(12.0, 2.0), 1.5, accentFill);
 
     // Head RRect Body
@@ -97,5 +103,6 @@ class _BotMessageIconPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _BotMessageIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

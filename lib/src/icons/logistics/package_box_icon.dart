@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de Paquete / Caja de Envío.
 class PackageBoxIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class PackageBoxIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final accent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFFFB703));
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final accent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFFFB703));
 
     return SizedBox(
       width: size,
@@ -76,13 +81,18 @@ class _PackageBoxIconPainter extends CustomPainter {
     canvas.drawPath(outerPath, boxStroke);
 
     // Inner Cube Seams (Vibrant Amber Accent)
-    canvas.drawLine(const Offset(12.0, 3.0), const Offset(12.0, 12.0), seamStroke);
-    canvas.drawLine(const Offset(12.0, 12.0), const Offset(21.0, 7.5), seamStroke);
-    canvas.drawLine(const Offset(12.0, 12.0), const Offset(3.0, 7.5), seamStroke);
-    canvas.drawLine(const Offset(12.0, 12.0), const Offset(12.0, 21.0), seamStroke);
+    canvas.drawLine(
+        const Offset(12.0, 3.0), const Offset(12.0, 12.0), seamStroke);
+    canvas.drawLine(
+        const Offset(12.0, 12.0), const Offset(21.0, 7.5), seamStroke);
+    canvas.drawLine(
+        const Offset(12.0, 12.0), const Offset(3.0, 7.5), seamStroke);
+    canvas.drawLine(
+        const Offset(12.0, 12.0), const Offset(12.0, 21.0), seamStroke);
   }
 
   @override
   bool shouldRepaint(covariant _PackageBoxIconPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

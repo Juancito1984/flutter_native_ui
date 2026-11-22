@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de cápsula / pastilla médica.
 class PillIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class PillIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final redAccent = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFE53935));
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final redAccent = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFE53935));
 
     return SizedBox(
       width: size,
@@ -71,10 +76,9 @@ class _PillPainter extends CustomPainter {
     canvas.drawRRect(pillRRect, strokePaint);
 
     // Half Fill (Vibrant Crimson Accent)
-    final halfPath = Path()
-      ..addRect(const Rect.fromLTWH(-5, 0, 10, 10));
+    final halfPath = Path()..addRect(const Rect.fromLTWH(-5, 0, 10, 10));
     canvas.save();
-    canvas.clipPath(Path()..addRRect(pillRRect));
+    canvas.clipRRect(pillRRect);
     canvas.drawPath(halfPath, fillPaint);
     canvas.restore();
 
@@ -83,5 +87,6 @@ class _PillPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _PillPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }

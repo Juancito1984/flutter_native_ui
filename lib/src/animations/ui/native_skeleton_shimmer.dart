@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Carga de esqueleto con animación Shimmer (brillo barrido).
 class NativeSkeletonShimmer extends StatefulWidget {
@@ -7,6 +10,8 @@ class NativeSkeletonShimmer extends StatefulWidget {
   final double borderRadius;
   final Color? baseColor;
   final Color? highlightColor;
+  final Duration duration;
+  final String? semanticLabel;
 
   const NativeSkeletonShimmer({
     super.key,
@@ -15,6 +20,8 @@ class NativeSkeletonShimmer extends StatefulWidget {
     this.borderRadius = 8.0,
     this.baseColor,
     this.highlightColor,
+    this.duration = const Duration(milliseconds: 1400),
+    this.semanticLabel,
   });
 
   @override
@@ -30,8 +37,34 @@ class _NativeSkeletonShimmerState extends State<NativeSkeletonShimmer>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1400),
-    )..repeat();
+      duration: widget.duration,
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    syncNativeAnimationController(
+      controller: _controller,
+      duration: widget.duration,
+      disableAnimations: MediaQuery.disableAnimationsOf(context),
+      mode: NativeAnimationMode.repeat,
+      reducedMotionValue: 0.0,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant NativeSkeletonShimmer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      syncNativeAnimationController(
+        controller: _controller,
+        duration: widget.duration,
+        disableAnimations: MediaQuery.disableAnimationsOf(context),
+        mode: NativeAnimationMode.repeat,
+        reducedMotionValue: 0.0,
+      );
+    }
   }
 
   @override
@@ -42,42 +75,81 @@ class _NativeSkeletonShimmerState extends State<NativeSkeletonShimmer>
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final base = widget.baseColor ?? (isDark ? const Color(0xFF2C2C2C) : const Color(0xFFE0E0E0));
-    final highlight = widget.highlightColor ?? (isDark ? const Color(0xFF3D3D3D) : const Color(0xFFF5F5F5));
+    final isDark = (widget.baseColor == null || widget.highlightColor == null)
+        ? NativeUiTheme.resolve(context).isDark
+        : false;
+    final base = widget.baseColor ??
+        (isDark ? const Color(0xFF2C2C2C) : const Color(0xFFE0E0E0));
+    final highlight = widget.highlightColor ??
+        (isDark ? const Color(0xFF3D3D3D) : const Color(0xFFF5F5F5));
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final effectiveWidth = widget.width.isInfinite
-            ? (constraints.hasBoundedWidth ? constraints.maxWidth : 200.0)
-            : widget.width;
+    return wrapWithSemantics(
+      semanticLabel: widget.semanticLabel,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final effectiveWidth = widget.width.isInfinite
+              ? (constraints.hasBoundedWidth ? constraints.maxWidth : 200.0)
+              : widget.width;
 
-        return RepaintBoundary(
-          child: AnimatedBuilder(
-            animation: _controller,
-            builder: (context, child) {
-              final t = _controller.value;
-              final startStop = (t - 0.3).clamp(0.0, 1.0);
-              final midStop = t.clamp(0.0, 1.0);
-              final endStop = (t + 0.3).clamp(0.0, 1.0);
-
-              return Container(
-                width: effectiveWidth,
-                height: widget.height,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(widget.borderRadius),
-                  gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    colors: [base, highlight, base],
-                    stops: [startStop, midStop, endStop],
-                  ),
-                ),
-              );
-            },
-          ),
-        );
-      },
+          return RepaintBoundary(
+            child: CustomPaint(
+              size: Size(effectiveWidth, widget.height),
+              willChange: true,
+              painter: _SkeletonShimmerPainter(
+                animation: _controller,
+                borderRadius: widget.borderRadius,
+                baseColor: base,
+                highlightColor: highlight,
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
+}
+
+class _SkeletonShimmerPainter extends CustomPainter {
+  final Animation<double> animation;
+  final double borderRadius;
+  final Color baseColor;
+  final Color highlightColor;
+
+  _SkeletonShimmerPainter({
+    required this.animation,
+    required this.borderRadius,
+    required this.baseColor,
+    required this.highlightColor,
+  }) : super(repaint: animation);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final rrect = RRect.fromRectAndRadius(rect, Radius.circular(borderRadius));
+
+    final t = animation.value;
+    final startStop = (t - 0.3).clamp(0.0, 1.0);
+    final midStop = t.clamp(0.0, 1.0);
+    final endStop = (t + 0.3).clamp(0.0, 1.0);
+
+    final gradient = LinearGradient(
+      begin: Alignment.centerLeft,
+      end: Alignment.centerRight,
+      colors: [baseColor, highlightColor, baseColor],
+      stops: [startStop, midStop, endStop],
+    );
+
+    final paint = Paint()
+      ..shader = gradient.createShader(rect)
+      ..isAntiAlias = true;
+
+    canvas.drawRRect(rrect, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _SkeletonShimmerPainter oldDelegate) =>
+      oldDelegate.animation != animation ||
+      oldDelegate.borderRadius != borderRadius ||
+      oldDelegate.baseColor != baseColor ||
+      oldDelegate.highlightColor != highlightColor;
 }

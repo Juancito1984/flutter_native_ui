@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../theme/native_ui_theme.dart';
 
 /// Icono vectorial bi-tonal de birrete de graduación.
 class GraduationCapIcon extends StatelessWidget {
@@ -15,11 +17,14 @@ class GraduationCapIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final palette = (color == null || secondaryColor == null)
+        ? NativeUiTheme.resolve(context)
+        : null;
 
-    final primary = color ?? (isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary);
-    final goldTassel = secondaryColor ?? (isDark ? theme.colorScheme.primary : const Color(0xFFFFB703));
+    final primary =
+        color ?? (palette!.isDark ? palette.onSurface : palette.primary);
+    final goldTassel = secondaryColor ??
+        (palette!.isDark ? palette.primary : const Color(0xFFFFB703));
 
     return SizedBox(
       width: size,
@@ -95,5 +100,6 @@ class _GraduationCapPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _GraduationCapPainter oldDelegate) =>
-      oldDelegate.primaryColor != primaryColor || oldDelegate.accentColor != accentColor;
+      oldDelegate.primaryColor != primaryColor ||
+      oldDelegate.accentColor != accentColor;
 }
