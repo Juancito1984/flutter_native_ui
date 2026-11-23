@@ -20,7 +20,7 @@ La mayoría de librerías de iconos y animaciones dependen de parseadores XML/SV
 
 En Flutter, reconstruir widgets con `AnimatedBuilder` o `setState` a 60–120 FPS genera presión innecesaria en el árbol de elementos y el recolector de basura.
 
-Para evitarlo, **todas las 35 animaciones nativas** están envueltas en un `RepaintBoundary` y delegan la animación directamente a la capa de pintura o composición (**0 reconstrucciones de widgets por frame**):
+Para evitarlo, **todas las 48 animaciones nativas** están envueltas en un `RepaintBoundary` y delegan la animación directamente a la capa de pintura o composición (**0 reconstrucciones de widgets por frame**):
 
 ```dart
 @override

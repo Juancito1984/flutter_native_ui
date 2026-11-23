@@ -14,10 +14,10 @@ A comprehensive, high-performance Material 3 **Native Vector Icons & 60–120 FP
 
 - 🚀 **Zero External Dependencies & Pure `flutter/widgets.dart`**: Built 100% on `package:flutter/widgets.dart` (`CustomPainter` & `AnimationController`) — natively compatible with Flutter 3.50+ (`material_ui` & `cupertino_ui`), legacy `flutter/material.dart`, and `WidgetsApp` **with no `MaterialUiCompatibilityBridge` required**.
 - 💡 **IDE Autocompletion (`NativeIcons` & `NativeAnimations`)**: Access all components via `NativeIcons.name(...)` and `NativeAnimations.name(...)` with instant IntelliSense code completion.
-- 🎯 **101 Native Vector Icons**: Geometrically drawn and scalable without quality loss across 21 industry categories with optional `color`, `secondaryColor` bi-tone parameters, and `semanticLabel` accessibility.
-- ⚡ **35 Ultra-Smooth Native Animations (60–120 FPS)**: Isolated rendering layers using `RepaintBoundary`, dynamic `duration` updates, `semanticLabel` support, and automatic reduced-motion handling (`MediaQuery.disableAnimationsOf`).
+- 🎯 **141 Native Vector Icons**: Geometrically drawn and scalable without quality loss across 22 industry categories with optional `color`, `secondaryColor` bi-tone parameters, and `semanticLabel` accessibility.
+- ⚡ **48 Ultra-Smooth Native Animations (60–120 FPS)**: Isolated rendering layers using `RepaintBoundary` and **0 widget rebuilds per frame**, dynamic `duration` updates, `semanticLabel` support, and automatic reduced-motion handling (`MediaQuery.disableAnimationsOf`).
 - 🌓 **Universal Theme Adaptability (`NativeUiTheme`)**: Automatic light/dark mode detection across any design system plus optional `NativeUiTheme` / `NativeUiThemeData` for global palette overrides.
-- 📦 **21 Industry Categories**: Business & Clients, Loans & Microfinance, AI & GenAI, Biometrics & Security, Smart Home, Fitness & Sports, Logistics & GPS, Cloud, Social/Auth, Payments, Engineering, Music, Football, Pharmacy, E-Commerce, Food/Gastronomy, Finance, Travel, Education, Automotive, and System.
+- 📦 **22 Industry Categories**: Repair & Microsoldering, Business & POS/QR Payments, Loans & Microfinance, AI & GenAI, Biometrics & Passkeys, Smart Home, Fitness & Sports, Logistics & GPS, Cloud & Offline Sync, Social/Auth, Payments, Engineering, Music & Worship Chords, Football Championships, Pharmacy, E-Commerce, Food/Gastronomy, Finance, Travel, Education, Automotive, and System.
 
 ---
 
@@ -27,8 +27,8 @@ Explore the dedicated technical documentation, property tables, and copy-paste c
 
 | Module | Source File | Full Documentation | Summary of Functionality |
 | :--- | :--- | :--- | :--- |
-| **`NativeIcons`** | [`src/icons/`](../../lib/src/icons/) | [📖 Vector Icons Guide](vector_icons.md) | Catalog of 101 native vector icons categorized into 21 industry groups with IDE autocompletion, `size`, `color`, `secondaryColor`, and `semanticLabel` parameters. |
-| **`NativeAnimations`** | [`src/animations/`](../../lib/src/animations/) | [📖 Native Animations Guide](native_animations.md) | Catalog of 35 ultra-smooth 60–120 FPS native canvas animations isolated with `RepaintBoundary`, `AnimationController`, `color`, and `duration`. |
+| **`NativeIcons`** | [`src/icons/`](../../lib/src/icons/) | [📖 Vector Icons Guide](vector_icons.md) | Catalog of 141 native vector icons categorized into 22 industry groups with IDE autocompletion, `size`, `color`, `secondaryColor`, and `semanticLabel` parameters. |
+| **`NativeAnimations`** | [`src/animations/`](../../lib/src/animations/) | [📖 Native Animations Guide](native_animations.md) | Catalog of 48 ultra-smooth 60–120 FPS native canvas animations isolated with `RepaintBoundary`, `AnimationController`, `color`, and `duration`. |
 | **`Performance & Architecture`** | [`lib/src/`](../../lib/src/) | [📖 Architecture Guide](performance_and_architecture.md) | GPU layer composition, zero dependencies, matrix vector scaling, and memory lifecycle management. |
 
 ---
@@ -39,7 +39,7 @@ Add the dependency to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_native_ui_nyk: ^1.3.0
+  flutter_native_ui_nyk: ^1.4.0
 ```
 
 Run:

@@ -1,6 +1,6 @@
 # 📚 Documentación en Español - flutter_native_ui_nyk
 
-Una suite completa de **101 iconos vectoriales nativos** y **35 animaciones en Flutter de alto rendimiento (60–120 FPS)**, desarrollada 100% en Dart nativo con `CustomPainter` y `AnimationController`, **sin dependencias externas pesadas**, acceso centralizado por autocompletado con **`NativeIcons`** y **`NativeAnimations`**, y adaptable a temas claros y oscuros.
+Una suite completa de **141 iconos vectoriales nativos** y **48 animaciones en Flutter de alto rendimiento (60–120 FPS)**, desarrollada 100% en Dart nativo con `CustomPainter` y `AnimationController`, **sin dependencias externas pesadas**, acceso centralizado por autocompletado con **`NativeIcons`** y **`NativeAnimations`**, y adaptable a temas claros y oscuros.
 
 [![pub package](https://img.shields.io/pub/v/flutter_native_ui_nyk.svg)](https://pub.dev/packages/flutter_native_ui_nyk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -14,10 +14,10 @@ Una suite completa de **101 iconos vectoriales nativos** y **35 animaciones en F
 
 - 🚀 **0 Dependencias Externas y `flutter/widgets.dart` Puro**: Construido 100 % sobre `package:flutter/widgets.dart` (`CustomPainter` y `AnimationController`) — compatible de forma nativa con Flutter 3.50+ (`material_ui` y `cupertino_ui`), `flutter/material.dart` y `WidgetsApp` **sin requerir `MaterialUiCompatibilityBridge`**.
 - 💡 **Autocompletado IDE (`NativeIcons` & `NativeAnimations`)**: Accede a todos los componentes mediante `NativeIcons.nombre(...)` y `NativeAnimations.nombre(...)` con autocompletado en tu IDE.
-- 🎯 **101 Iconos Vectoriales Nativos**: Diseñados geométricamente y escalables sin pérdida de nitidez a cualquier resolución con soporte para `color`, `secondaryColor` y `semanticLabel` opcionales.
-- ⚡ **35 Animaciones Nativas Ultra Fluidas (60–120 FPS)**: Renderizado optimizado con `RepaintBoundary`, soporte dinámico de `duration`, accesibilidad `semanticLabel` y respeto automático a movimiento reducido (`MediaQuery.disableAnimationsOf`).
+- 🎯 **141 Iconos Vectoriales Nativos**: Diseñados geométricamente y escalables sin pérdida de nitidez a cualquier resolución con soporte para `color`, `secondaryColor` y `semanticLabel` opcionales.
+- ⚡ **48 Animaciones Nativas Ultra Fluidas (60–120 FPS)**: Renderizado optimizado con `RepaintBoundary` y **0 rebuilds por frame**, soporte dinámico de `duration`, accesibilidad `semanticLabel` y respeto automático a movimiento reducido (`MediaQuery.disableAnimationsOf`).
 - 🌓 **Adaptación Universal de Tema (`NativeUiTheme`)**: Detección automática de modo claro/oscuro en cualquier sistema de diseño y soporte opcional mediante `NativeUiTheme` / `NativeUiThemeData` para sobrescribir la paleta global.
-- 📦 **21 Categorías de Industria**: Negocios & Clientes, Control de Préstamos, IA & GenAI, Biometría & Seguridad, Smart Home, Fitness & Deportes, Logística & GPS, Cloud, Social/Auth, Pagos, Ingeniería, Música, Fútbol, Farmacia, E-Commerce, Gastronomía, Finanzas, Viajes, Educación, Automotriz y Sistema.
+- 📦 **22 Categorías de Industria**: Taller de Microsoldadura & Electrónica (`repair`), Negocios, Sucursales & Pagos QR/Efectivo, Control de Préstamos & Cobranzas, IA & GenAI, Biometría & Passkeys, Smart Home, Fitness & Deportes, Logística & GPS, Cloud & Offline, Social/Auth, Pagos, Ingeniería, Música & Alabanzas, Campeonatos de Fútbol, Farmacia, E-Commerce, Gastronomía, Finanzas, Viajes, Educación, Automotriz y Sistema.
 
 ---
 
@@ -27,8 +27,8 @@ A continuación tienes acceso a la guía técnica detallada de cada sección con
 
 | Módulo | Archivo Fuente | Documentación Completa | Resumen de Funcionalidad |
 | :--- | :--- | :--- | :--- |
-| **`NativeIcons`** | [`src/icons/`](../../lib/src/icons/) | [📖 Guía de Iconos Vectoriales](vector_icons.md) | Catálogo de 101 iconos vectoriales nativos organizados en 21 categorías industriales con autocompletado en IDE, `size`, `color`, `secondaryColor` y `semanticLabel`. |
-| **`NativeAnimations`** | [`src/animations/`](../../lib/src/animations/) | [📖 Guía de Animaciones Nativas](native_animations.md) | Catálogo de 35 animaciones nativas a 60–120 FPS aisladas con `RepaintBoundary`, `AnimationController`, `color` y `duration`. |
+| **`NativeIcons`** | [`src/icons/`](../../lib/src/icons/) | [📖 Guía de Iconos Vectoriales](vector_icons.md) | Catálogo de 141 iconos vectoriales nativos organizados en 22 categorías industriales con autocompletado en IDE, `size`, `color`, `secondaryColor` y `semanticLabel`. |
+| **`NativeAnimations`** | [`src/animations/`](../../lib/src/animations/) | [📖 Guía de Animaciones Nativas](native_animations.md) | Catálogo de 48 animaciones nativas a 60–120 FPS aisladas con `RepaintBoundary`, `AnimationController`, `color` y `duration`. |
 | **`Performance & Architecture`** | [`lib/src/`](../../lib/src/) | [📖 Guía de Arquitectura](performance_and_architecture.md) | Explicación técnica de renderizado en GPU, cero dependencias y matriz de escalado. |
 
 ---
@@ -39,7 +39,7 @@ Agrega la dependencia en tu archivo `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_native_ui_nyk: ^1.3.0
+  flutter_native_ui_nyk: ^1.4.0
 ```
 
 Ejecuta en la terminal:

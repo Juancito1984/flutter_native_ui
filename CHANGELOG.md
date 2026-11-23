@@ -1,3 +1,29 @@
+## 1.4.0
+
+* **Gran Expansión de Catálogo (+40 Iconos Vectoriales y +13 Animaciones 60–120 FPS)**:
+  - El catálogo total alcanza **141 iconos vectoriales nativos** en **22 categorías de industria** y **48 animaciones nativas** con arquitectura **0 rebuilds por frame**, 100 % basadas en `package:flutter/widgets.dart`, soporte automático Claro/Oscuro vía `NativeUiTheme`, `semanticLabel` y respeto por `MediaQuery.disableAnimationsOf`.
+* **Bloque Transversal de Sucursales, Caja y Pagos en Efectivo / QR (`business`)**:
+  - **7 nuevos iconos**: `StoreBranchIcon` (`storeBranch`), `CashRegisterIcon` (`cashRegister`), `QrPaymentIcon` (`qrPayment`), `CashPaymentIcon` (`cashPayment`), `ThermalPrinterIcon` (`thermalPrinter`), `RoleUserShieldIcon` (`roleUserShield`) y `ExportReportPdfIcon` (`exportReportPdf`).
+  - **2 nuevas animaciones**: `NativeQrPaymentScan` (`qrPaymentScan`) y `NativeReceiptPrint` (`receiptPrint`).
+* **Nueva Categoría `repair` — Taller de Microsoldadura y Electrónica**:
+  - **7 nuevos iconos**: `SolderingIronIcon` (`solderingIron`), `MicroscopeLabIcon` (`microscopeLab`), `CircuitBoardPcbIcon` (`circuitBoardPcb`), `SmartphoneRepairIcon` (`smartphoneRepair`), `DiagnosticChecklistIcon` (`diagnosticChecklist`), `WarrantySealIcon` (`warrantySeal`) y `SparePartsBoxIcon` (`sparePartsBox`).
+  - **2 nuevas animaciones**: `NativeSolderingHeat` (`solderingHeat`) y `NativeDiagnosticScan` (`diagnosticScan`).
+* **Expansión de Campeonatos de Fútbol (`football`) y Celebración / En Vivo (`ui`, `feedback`)**:
+  - **8 nuevos iconos**: `TournamentBracketIcon` (`tournamentBracket`), `StandingsPodiumIcon` (`standingsPodium`), `ScoreboardLiveIcon` (`scoreboardLive`), `SoccerFieldIcon` (`soccerField`), `GoalNetIcon` (`goalNet`), `PlayerSubstitutionIcon` (`playerSubstitution`), `MatchStopwatchIcon` (`matchStopwatch`) y `ClubCrestIcon` (`clubCrest`).
+  - **3 nuevas animaciones**: `NativeMatchTimerPulse` (`matchTimerPulse`), `NativeLiveBroadcastDot` (`liveBroadcastDot`) y `NativeConfettiBurst` (`confettiBurst`).
+* **Expansión de Alabanzas con Acordes y Sincronización Firebase (`music`, `cloud`)**:
+  - **9 nuevos iconos**: `GuitarAcousticIcon` (`guitarAcoustic`), `PianoKeysIcon` (`pianoKeys`), `MicrophoneStageIcon` (`microphoneStage`), `MetronomeBeatIcon` (`metronomeBeat`), `TransposePitchIcon` (`transposePitch`), `SetlistQueueIcon` (`setlistQueue`), `CapoClipIcon` (`capoClip`), `MusicStandPresentationIcon` (`musicStandPresentation`) y `CloudOfflineSavedIcon` (`cloudOfflineSaved`).
+  - **3 nuevas animaciones**: `NativeMetronomeSwing` (`metronomeSwing`), `NativeAutoScrollIndicator` (`autoScrollIndicator`) y `NativeCloudSyncSuccess` (`cloudSyncSuccess`).
+* **Expansión de Préstamos, Microfinanzas y Cobranzas (`loans`)**:
+  - **6 nuevos iconos**: `OverdueClockAlertIcon` (`overdueClockAlert`), `InterestRateBadgeIcon` (`interestRateBadge`), `CreditScoreGaugeIcon` (`creditScoreGauge`), `IdCardKycIcon` (`idCardKyc`), `CollectorRouteIcon` (`collectorRoute`) y `VaultCapitalIcon` (`vaultCapital`).
+  - **2 nuevas animaciones**: `NativeOverdueAlertPulse` (`overdueAlertPulse`) y `NativeCapitalGrowth` (`capitalGrowth`).
+* **Componentes Modernos de Alta Demanda (`security`, `ai`, `ui`)**:
+  - **3 nuevos iconos**: `PasskeyIcon` (`passkey`), `AiVoiceMicIcon` (`aiVoiceMic`) y `AiSearchSparkleIcon` (`aiSearchSparkle`).
+  - **1 nueva animación**: `NativeEmptyStateFloat` (`emptyStateFloat`).
+* **Tests, App de Ejemplo (`material_ui`) y Documentación**:
+  - Cobertura de pruebas ampliada a los **141 iconos** (Claro/Oscuro y modo puro `widgets.dart`) y las **48 animaciones** (verificando 0 `AnimatedBuilder`).
+  - App de ejemplo `example/` y documentación bilingüe (`README.md`, `doc/es/`, `doc/en/`) actualizadas con todos los nuevos componentes.
+
 ## 1.3.0
 
 * **Desacoplamiento Total de `material.dart` (`package:flutter/widgets.dart` puro) — Preparado para Flutter 3.50+ (`material_ui` & `cupertino_ui`)**:

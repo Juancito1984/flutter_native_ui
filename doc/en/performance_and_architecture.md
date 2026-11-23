@@ -20,7 +20,7 @@ Most icon and animation libraries rely on runtime XML/SVG parsers (such as `flut
 
 In Flutter, rebuilding widget subtrees with `AnimatedBuilder` or `setState` at 60–120 FPS adds unnecessary overhead to the element tree and garbage collector.
 
-To eliminate this overhead, **all 35 native animations** are wrapped in a `RepaintBoundary` and drive frames directly at the paint or compositor layer (**0 widget rebuilds per frame**):
+To eliminate this overhead, **all 48 native animations** are wrapped in a `RepaintBoundary` and drive frames directly at the paint or compositor layer (**0 widget rebuilds per frame**):
 
 ```dart
 @override

@@ -1,8 +1,16 @@
+export 'club_crest_icon.dart';
+export 'goal_net_icon.dart';
 export 'match_calendar_icon.dart';
+export 'match_stopwatch_icon.dart';
+export 'player_substitution_icon.dart';
 export 'red_card_icon.dart';
 export 'referee_card_icon.dart';
 export 'referee_whistle_icon.dart';
+export 'scoreboard_live_icon.dart';
 export 'soccer_ball_icon.dart';
+export 'soccer_field_icon.dart';
 export 'soccer_player_icon.dart';
 export 'soccer_team_icon.dart';
+export 'standings_podium_icon.dart';
+export 'tournament_bracket_icon.dart';
 export 'yellow_card_icon.dart';

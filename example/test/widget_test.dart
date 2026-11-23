@@ -1,41 +1,93 @@
+import 'package:example/catalog_data.dart';
+import 'package:example/inspector_screen.dart';
 import 'package:example/main.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('Demo app renders and navigates with material_ui', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(const MyApp());
-    expect(find.byType(MyApp), findsOneWidget);
-    expect(find.text('Catálogo de Iconos (NativeIcons)'), findsOneWidget);
-    expect(
-      find.text('Catálogo de Animaciones (NativeAnimations)'),
-      findsOneWidget,
+  test('Catalog contains all 141 icons and 48 animations', () {
+    final totalIcons = iconCatalogSections.fold<int>(
+      0,
+      (sum, section) => sum + section.items.length,
     );
-
-    // Toggle dark mode under material_ui + NativeUiTheme
-    await tester.tap(find.byTooltip('Cambiar tema'));
-    await tester.pump();
-    expect(tester.takeException(), isNull);
-
-    // Navigate to Icons catalog
-    await tester.tap(find.text('Catálogo de Iconos (NativeIcons)'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Catálogo NativeIcons (101 Iconos)'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-
-    // Return home and open Animations catalog
-    await tester.pageBack();
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    await tester.tap(find.text('Catálogo de Animaciones (NativeAnimations)'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(
-      find.text('Catálogo NativeAnimations (35 Animaciones)'),
-      findsOneWidget,
+    final totalAnimations = animationCatalogSections.fold<int>(
+      0,
+      (sum, section) => sum + section.items.length,
     );
-    expect(tester.takeException(), isNull);
+    expect(totalIcons, 141);
+    expect(totalAnimations, 48);
   });
+
+  testWidgets(
+    'Demo app renders, navigates catalogs, and opens interactive inspector',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(const MyApp());
+      expect(find.byType(MyApp), findsOneWidget);
+      expect(find.text('Catálogo de Iconos (NativeIcons)'), findsOneWidget);
+      expect(
+        find.text('Catálogo de Animaciones (NativeAnimations)'),
+        findsOneWidget,
+      );
+
+      // Toggle dark mode under material_ui + NativeUiTheme
+      await tester.tap(find.byTooltip('Cambiar tema'));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+
+      // Navigate to Icons catalog
+      await tester.tap(find.text('Catálogo de Iconos (NativeIcons)'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Catálogo NativeIcons (141 Iconos)'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      // Tap an icon to open ComponentInspectorScreen
+      await tester.tap(find.text('Cautín'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(ComponentInspectorScreen), findsOneWidget);
+      expect(find.text('NativeIcons.solderingIron'), findsOneWidget);
+      expect(find.byType(Slider), findsOneWidget);
+
+      // Modify size slider & surface toggle dynamically
+      await tester.tap(find.text('Oscuro'));
+      await tester.pump();
+      await tester.tap(find.byTooltip('Restablecer propiedades'));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+
+      // Return to Icons catalog -> Home -> Animations catalog
+      await tester.pageBack();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pageBack();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      await tester.tap(find.text('Catálogo de Animaciones (NativeAnimations)'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(
+        find.text('Catálogo NativeAnimations (48 Animaciones)'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+
+      // Tap an animation to open ComponentInspectorScreen
+      await tester.tap(find.text('Soldadura'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(ComponentInspectorScreen), findsOneWidget);
+      expect(find.text('NativeSolderingHeat'), findsOneWidget);
+      expect(find.byTooltip('Reiniciar animación'), findsOneWidget);
+
+      // Toggle reduced motion & replay
+      await tester.tap(find.text('Animando'));
+      await tester.pump();
+      expect(find.text('Pausado'), findsOneWidget);
+      await tester.tap(find.byTooltip('Reiniciar animación'));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

@@ -1,6 +1,6 @@
 # 🎯 Guía de Iconos Vectoriales Nativos
 
-La librería **`flutter_native_ui_nyk`** incluye **101 iconos vectoriales nativos** dibujados con `CustomPainter`. Al no requerir archivos SVG ni fuentes tipográficas de terceros, garantizan **0 sobrecarga en tiempo de ejecución**, peso mínimo y total nitidez a cualquier tamaño de pantalla.
+La librería **`flutter_native_ui_nyk`** incluye **141 iconos vectoriales nativos** dibujados con `CustomPainter`. Al no requerir archivos SVG ni fuentes tipográficas de terceros, garantizan **0 sobrecarga en tiempo de ejecución**, peso mínimo y total nitidez a cualquier tamaño de pantalla.
 
 ---
 
@@ -17,9 +17,9 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 
 ---
 
-## 📂 Catálogo Completo por Categorías (101 Iconos / 21 Categorías)
+## 📂 Catálogo Completo por Categorías (141 Iconos / 22 Categorías)
 
-### 1. 👥 Gestión de Negocios, Clientes & Servicios (`business`)
+### 1. 👥 Gestión de Negocios, Sucursales, Clientes & Pagos (`business`)
 | Icono | Clase Dart | Acceso NativeIcons | Descripción |
 | :--- | :--- | :--- | :--- |
 | 📇 | `ClientDirectoryIcon` | `NativeIcons.clientDirectory(...)` | Ficha o directorio de clientes con avatar y datos. |
@@ -27,8 +27,26 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🛠️ | `WorkOrderToolIcon` | `NativeIcons.workOrderTool(...)` | Carpeta de orden de trabajo con herramienta técnica. |
 | 🧾 | `ReceiptBillIcon` | `NativeIcons.receiptBill(...)` | Recibo o comprobante de pago con borde dentado. |
 | ⚠️ | `DebtAlertBadgeIcon` | `NativeIcons.debtAlertBadge(...)` | Billete con insignia de advertencia de mora/deuda. |
+| 🏪 | `StoreBranchIcon` | `NativeIcons.storeBranch(...)` | Sucursal o tienda física con toldo y vitrina. |
+| 🧮 | `CashRegisterIcon` | `NativeIcons.cashRegister(...)` | Caja registradora / punto de venta (POS). |
+| 📱 | `QrPaymentIcon` | `NativeIcons.qrPayment(...)` | Código QR con emblema monetario de pago (`$`). |
+| 💵 | `CashPaymentIcon` | `NativeIcons.cashPayment(...)` | Billete y moneda apilada de pago en efectivo. |
+| 🖨️ | `ThermalPrinterIcon` | `NativeIcons.thermalPrinter(...)` | Impresora térmica POS para tickets y comprobantes. |
+| 🛡️ | `RoleUserShieldIcon` | `NativeIcons.roleUserShield(...)` | Usuario con escudo de rol y permisos administrativos. |
+| 📄 | `ExportReportPdfIcon` | `NativeIcons.exportReportPdf(...)` | Exportación de reporte o estado de cuenta en PDF. |
 
-### 2. 💰 Control de Préstamos & Microfinanzas (`loans`)
+### 2. 🔧 Taller de Microsoldadura & Electrónica (`repair`)
+| Icono | Clase Dart | Acceso NativeIcons | Descripción |
+| :--- | :--- | :--- | :--- |
+| 🔥 | `SolderingIronIcon` | `NativeIcons.solderingIron(...)` | Cautín de microsoldadura con destello térmico en la punta. |
+| 🔬 | `MicroscopeLabIcon` | `NativeIcons.microscopeLab(...)` | Microscopio óptico de laboratorio con platina para PCB. |
+| 🟩 | `CircuitBoardPcbIcon` | `NativeIcons.circuitBoardPcb(...)` | Placa PCB con pistas de cobre, pads y chip SMD. |
+| 📱 | `SmartphoneRepairIcon` | `NativeIcons.smartphoneRepair(...)` | Reparación de smartphones y dispositivos móviles. |
+| 📋 | `DiagnosticChecklistIcon` | `NativeIcons.diagnosticChecklist(...)` | Orden de diagnóstico técnico y lista de verificación. |
+| 🏅 | `WarrantySealIcon` | `NativeIcons.warrantySeal(...)` | Sello de garantía técnica con cintas y check. |
+| 📦 | `SparePartsBoxIcon` | `NativeIcons.sparePartsBox(...)` | Caja organizadora de repuestos e inventario técnico. |
+
+### 3. 💰 Control de Préstamos & Microfinanzas (`loans`)
 | Icono | Clase Dart | Acceso NativeIcons | Descripción |
 | :--- | :--- | :--- | :--- |
 | 💵 | `LoanHandMoneyIcon` | `NativeIcons.loanHandMoney(...)` | Mano entregando/recibiendo capital en préstamo. |
@@ -36,23 +54,32 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 📝 | `PromissoryNoteIcon` | `NativeIcons.promissoryNote(...)` | Documento de pagaré/contrato con firma del deudor. |
 | 🧮 | `LoanCalculatorIcon` | `NativeIcons.loanCalculator(...)` | Calculadora de intereses, cuotas y amortización. |
 | 🏠 | `CollateralAssetIcon` | `NativeIcons.collateralAsset(...)` | Bien patrimonial / garantía prendaria con candado. |
+| ⏰ | `OverdueClockAlertIcon` | `NativeIcons.overdueClockAlert(...)` | Reloj de cuota vencida con insignia de alerta (`!`). |
+| ％ | `InterestRateBadgeIcon` | `NativeIcons.interestRateBadge(...)` | Insignia de tasa de interés porcentual (`%`). |
+| 🧭 | `CreditScoreGaugeIcon` | `NativeIcons.creditScoreGauge(...)` | Medidor semicircular de puntaje crediticio. |
+| 🪪 | `IdCardKycIcon` | `NativeIcons.idCardKyc(...)` | Documento de identidad con verificación KYC. |
+| 🗺️ | `CollectorRouteIcon` | `NativeIcons.collectorRoute(...)` | Ruta diaria de cobranza con paradas y destino. |
+| 🔐 | `VaultCapitalIcon` | `NativeIcons.vaultCapital(...)` | Bóveda / caja fuerte de capital financiero. |
 
-### 3. 🤖 Inteligencia Artificial & GenAI (`ai`)
+### 4. 🤖 Inteligencia Artificial & GenAI (`ai`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🧠 | `BrainAiIcon` | Cerebro con conexiones de red neuronal. |
 | 🤖 | `BotMessageIcon` | Cabeza de robot chatbot IA. |
 | 🪄 | `WandMagicIcon` | Varita mágica de prompts e IA generativa. |
 | 🔲 | `CpuChipIcon` | Procesador CPU / Chip NPU de IA. |
+| 🎙️ | `AiVoiceMicIcon` | Entrada de voz asistida por IA con destello estelar. |
+| 🔎 | `AiSearchSparkleIcon` | Búsqueda inteligente / semántica asistida por IA. |
 
-### 4. 🔒 Biometría & Seguridad (`security`)
+### 5. 🔒 Biometría & Seguridad (`security`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 👆 | `FingerprintScanIcon` | Escaneo de huella dactilar. |
 | 👤 | `FaceIdIcon` | Reconocimiento facial / Face ID. |
 | 🔑 | `KeyholeLockIcon` | Candado con ojo de cerradura. |
+| 🗝️ | `PasskeyIcon` | Autenticación moderna sin contraseña con Passkey (FIDO2). |
 
-### 5. 🏠 Domótica & Smart Home (`smarthome`)
+### 6. 🏠 Domótica & Smart Home (`smarthome`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🔓 | `SmartLockIcon` | Candado inteligente con señal inalámbrica. |
@@ -60,7 +87,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🌡️ | `ThermometerSmartIcon` | Termostato digital inteligente. |
 | ☀️ | `SolarPanelIcon` | Panel solar de energía limpia. |
 
-### 6. 🏋️ Salud, Fitness & Deportes (`fitness`)
+### 7. 🏋️ Salud, Fitness & Deportes (`fitness`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🏋️ | `DumbbellIcon` | Mancuerna / Pesas de gimnasio. |
@@ -68,14 +95,14 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 💧 | `WaterDropIcon` | Gota de agua / Hidratación. |
 | 🏆 | `TrophyAwardIcon` | Trofeo / Copa de victoria. |
 
-### 7. 📦 Logística, Envíos & GPS (`logistics`)
+### 8. 📦 Logística, Envíos & GPS (`logistics`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 📦 | `PackageBoxIcon` | Caja de paquete / Envío. |
 | 📷 | `QrScannerIcon` | Marco de escáner de código QR. |
 | 📍 | `LocationRadarIcon` | Pin de mapa con radar de ubicación. |
 
-### 8. 🔥 Firebase & Nube (`cloud`)
+### 9. 🔥 Firebase & Nube (`cloud`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🔥 | `FirebaseIcon` | Llama oficial de Firebase de 3 colores. |
@@ -83,8 +110,9 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🔑 | `FirebaseAuthIcon` | Icono de autenticación de Firebase. |
 | ☁️ | `CloudStorageIcon` | Nube de almacenamiento de datos. |
 | 🚫 | `DatabaseDisabledIcon` | Base de datos deshabilitada o fuera de línea. |
+| ✅ | `CloudOfflineSavedIcon` | Nube sincronizada con copia guardada offline. |
 
-### 9. 📱 Redes Sociales & Autenticación (`social`)
+### 10. 📱 Redes Sociales & Autenticación (`social`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🌐 | `GoogleIcon` | G multicolor oficial de Google. |
@@ -98,20 +126,20 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 💬 | `WhatsAppIcon` | Burbuja de chat de WhatsApp. |
 | ▶️ | `YouTubeIcon` | Botón de reproducción oficial de YouTube. |
 
-### 10. 💳 Pasarelas de Pago (`payments`)
+### 11. 💳 Pasarelas de Pago (`payments`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 💳 | `VisaIcon` | Logotipo oficial de Visa. |
 | 💳 | `MastercardIcon` | Esferas entrelazadas de Mastercard. |
 | 🅿️ | `PayPalIcon` | Logotipo oficial de PayPal. |
 
-### 11. ✦ Sistema & UI (`system`)
+### 12. ✦ Sistema & UI (`system`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | ✨ | `SparklesIcon` | Destellos de Inteligencia Artificial / Magia. |
 | 🛡️ | `ShieldCheckIcon` | Escudo de seguridad verificado. |
 
-### 12. 🏗️ Ingeniería & Construcción (`engineering`)
+### 13. 🏗️ Ingeniería & Construcción (`engineering`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 👷 | `HardhatWorkerIcon` | Casco de obrero de construcción. |
@@ -121,7 +149,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🚜 | `TractorIcon` | Tractor agrícola e industrial. |
 | 🛠️ | `EngineeringToolsIcon` | Herramientas cruzadas de ingeniería. |
 
-### 13. 🎵 Música & Controles (`music`)
+### 14. 🎵 Música, Alabanzas & Controles (`music`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🎼 | `MusicSheetIcon` | Partitura musical. |
@@ -129,8 +157,16 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | ▶️ | `PlayControlIcon` | Botón de reproducción. |
 | ⏸️ | `PauseControlIcon` | Botón de pausa. |
 | ⏹️ | `StopControlIcon` | Botón de detención. |
+| 🎸 | `GuitarAcousticIcon` | Guitarra acústica para alabanzas y acordes. |
+| 🎹 | `PianoKeysIcon` | Teclado de piano / sintetizador musical. |
+| 🎤 | `MicrophoneStageIcon` | Micrófono vocal de escenario y alabanza. |
+| ⏱️ | `MetronomeBeatIcon` | Metrónomo musical para tempo (BPM). |
+| ↕️ | `TransposePitchIcon` | Transposición de tonalidad / semitonos para acordes. |
+| 📃 | `SetlistQueueIcon` | Repertorio / setlist de canciones. |
+| 🗜️ | `CapoClipIcon` | Cejilla / capo sujetando el diapasón. |
+| 🎼 | `MusicStandPresentationIcon` | Atril de partituras y modo presentación en vivo. |
 
-### 14. ⚽ Deportes & Fútbol (`football`)
+### 15. ⚽ Deportes & Campeonatos de Fútbol (`football`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | ⚽ | `SoccerBallIcon` | Balón de fútbol clásico. |
@@ -141,8 +177,16 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🟨🟥 | `RefereeCardIcon` | Tarjetas de árbitro. |
 | 📢 | `RefereeWhistleIcon` | Silbato de árbitro. |
 | 📅 | `MatchCalendarIcon` | Calendario de partidos. |
+| 🏆 | `TournamentBracketIcon` | Llaves eliminatorias de torneo / campeonato. |
+| 🥇 | `StandingsPodiumIcon` | Podio y tabla de posiciones (1°, 2° y 3°). |
+| 📟 | `ScoreboardLiveIcon` | Marcador deportivo con indicador LIVE. |
+| 🏟️ | `SoccerFieldIcon` | Cancha de fútbol vista cenital con áreas penales. |
+| 🥅 | `GoalNetIcon` | Portería con red y balón en anotación. |
+| 🔄 | `PlayerSubstitutionIcon` | Flechas de cambio / sustitución de jugador. |
+| ⏱️ | `MatchStopwatchIcon` | Cronómetro de tiempo reglamentario y añadido. |
+| 🛡️ | `ClubCrestIcon` | Escudo heráldico de club con estrella de título. |
 
-### 15. 💊 Farmacia & Salud (`pharmacy`)
+### 16. 💊 Farmacia & Salud (`pharmacy`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 💊 | `PillIcon` | Cápsula / Pastilla médica. |
@@ -152,7 +196,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🏥 | `HospitalBuildingIcon` | Edificio de hospital. |
 | 🍾 | `MedicineBottleIcon` | Frasco de medicina. |
 
-### 16. 🛒 E-Commerce (`ecommerce`)
+### 17. 🛒 E-Commerce (`ecommerce`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🛍️ | `ShoppingBagIcon` | Bolsa de compras. |
@@ -161,7 +205,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🚚 | `DeliveryTruckIcon` | Camión de envíos. |
 | 📊 | `BarcodeQrIcon` | Código de barras y QR. |
 
-### 17. 🍔 Gastronomía (`food`)
+### 18. 🍔 Gastronomía (`food`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🍽️ | `RestaurantPlateIcon` | Plato de restaurante con cubiertos. |
@@ -170,7 +214,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🛵 | `DeliveryMotorcycleIcon` | Motocicleta de reparto gastronómico. |
 | 👨‍🍳 | `ChefHatIcon` | Gorro de chef. |
 
-### 18. 💼 Finanzas (`finance`)
+### 19. 💼 Finanzas (`finance`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 👛 | `WalletIcon` | Billetera digital/física. |
@@ -179,7 +223,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 📈 | `TrendingChartIcon` | Gráfico financiero ascendente. |
 | 🏦 | `BankBuildingIcon` | Edificio bancario. |
 
-### 19. ✈️ Viajes & Turismo (`travel`)
+### 20. ✈️ Viajes & Turismo (`travel`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | ✈️ | `AirplaneIcon` | Avión comercial. |
@@ -188,7 +232,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 🧭 | `CompassIcon` | Brújula de navegación. |
 | 🏨 | `HotelBedIcon` | Cama de hotel. |
 
-### 20. 🎓 Educación (`education`)
+### 21. 🎓 Educación (`education`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🎓 | `GraduationCapIcon` | Birrete de graduación. |
@@ -196,7 +240,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | 📜 | `CertificateAwardIcon` | Certificado / Diploma. |
 | 💡 | `IdeaBulbIcon` | Bombilla de idea / conocimiento. |
 
-### 21. 🚗 Automotriz (`automotive`)
+### 22. 🚗 Automotriz (`automotive`)
 | Icono | Clase Dart | Descripción |
 | :--- | :--- | :--- |
 | 🚗 | `CarIcon` | Vehículo automóvil. |

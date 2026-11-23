@@ -1,5 +1,12 @@
+export 'cash_payment_icon.dart';
+export 'cash_register_icon.dart';
 export 'client_directory_icon.dart';
 export 'debt_alert_badge_icon.dart';
+export 'export_report_pdf_icon.dart';
 export 'phone_call_contact_icon.dart';
+export 'qr_payment_icon.dart';
 export 'receipt_bill_icon.dart';
+export 'role_user_shield_icon.dart';
+export 'store_branch_icon.dart';
+export 'thermal_printer_icon.dart';
 export 'work_order_tool_icon.dart';

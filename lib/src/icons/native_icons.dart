@@ -17,13 +17,14 @@ import 'logistics/logistics.dart';
 import 'music/music.dart';
 import 'payments/payments.dart';
 import 'pharmacy/pharmacy.dart';
+import 'repair/repair.dart';
 import 'security/security.dart';
 import 'smarthome/smarthome.dart';
 import 'social/social.dart';
 import 'system/system.dart';
 import 'travel/travel.dart';
 
-/// Catálogo centralizado de acceso a los 101 iconos vectoriales nativos.
+/// Catálogo centralizado de acceso a los 141 iconos vectoriales nativos.
 ///
 /// Permite autocompletado nativo en el IDE mediante `NativeIcons.nombre(...)`,
 /// personalización de tamaño, color principal (`color`), secundario (`secondaryColor`),
@@ -87,6 +88,34 @@ abstract class NativeIcons {
               color: color,
               secondaryColor: secondaryColor));
 
+  static Widget aiVoiceMic(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: AiVoiceMicIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget aiSearchSparkle(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: AiSearchSparkleIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
   // 🔒 Biometría & Seguridad
   static Widget fingerprintScan(
           {double size = 24.0,
@@ -139,6 +168,20 @@ abstract class NativeIcons {
       wrapWithSemantics(
           semanticLabel: semanticLabel,
           child: ShieldCheckIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget passkey(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: PasskeyIcon(
               key: key,
               size: size,
               color: color,
@@ -350,6 +393,20 @@ abstract class NativeIcons {
           disabledColor: disabledColor,
         ),
       );
+
+  static Widget cloudOfflineSaved(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: CloudOfflineSavedIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
 
   // 📱 Redes Sociales & Autenticación
   static Widget google({double size = 24.0, String? semanticLabel, Key? key}) =>
@@ -606,6 +663,118 @@ abstract class NativeIcons {
               color: color,
               secondaryColor: secondaryColor));
 
+  static Widget guitarAcoustic(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: GuitarAcousticIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget pianoKeys(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: PianoKeysIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget microphoneStage(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: MicrophoneStageIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget metronomeBeat(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: MetronomeBeatIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget transposePitch(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: TransposePitchIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget setlistQueue(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: SetlistQueueIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget capoClip(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: CapoClipIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget musicStandPresentation(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: MusicStandPresentationIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
   // ⚽ Deportes & Fútbol
   static Widget soccerBall(
           {double size = 24.0,
@@ -714,6 +883,118 @@ abstract class NativeIcons {
       wrapWithSemantics(
           semanticLabel: semanticLabel,
           child: MatchCalendarIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget tournamentBracket(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: TournamentBracketIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget standingsPodium(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: StandingsPodiumIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget scoreboardLive(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: ScoreboardLiveIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget soccerField(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: SoccerFieldIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget goalNet(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: GoalNetIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget playerSubstitution(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: PlayerSubstitutionIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget matchStopwatch(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: MatchStopwatchIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget clubCrest(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: ClubCrestIcon(
               key: key,
               size: size,
               color: color,
@@ -1273,6 +1554,104 @@ abstract class NativeIcons {
               color: color,
               secondaryColor: secondaryColor));
 
+  static Widget storeBranch(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: StoreBranchIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget cashRegister(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: CashRegisterIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget qrPayment(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: QrPaymentIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget cashPayment(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: CashPaymentIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget thermalPrinter(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: ThermalPrinterIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget roleUserShield(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: RoleUserShieldIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget exportReportPdf(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: ExportReportPdfIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
   // 💰 Control de Préstamos & Microfinanzas
   static Widget loanHandMoney(
           {double size = 24.0,
@@ -1339,6 +1718,189 @@ abstract class NativeIcons {
       wrapWithSemantics(
           semanticLabel: semanticLabel,
           child: CollateralAssetIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget overdueClockAlert(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: OverdueClockAlertIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget interestRateBadge(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: InterestRateBadgeIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget creditScoreGauge(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: CreditScoreGaugeIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget idCardKyc(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: IdCardKycIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget collectorRoute(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: CollectorRouteIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget vaultCapital(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: VaultCapitalIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  // 🔧 Taller de Microsoldadura & Electrónica
+  static Widget solderingIron(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: SolderingIronIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget microscopeLab(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: MicroscopeLabIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget circuitBoardPcb(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: CircuitBoardPcbIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget smartphoneRepair(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: SmartphoneRepairIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget diagnosticChecklist(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: DiagnosticChecklistIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget warrantySeal(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: WarrantySealIcon(
+              key: key,
+              size: size,
+              color: color,
+              secondaryColor: secondaryColor));
+
+  static Widget sparePartsBox(
+          {double size = 24.0,
+          Color? color,
+          Color? secondaryColor,
+          String? semanticLabel,
+          Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: SparePartsBoxIcon(
               key: key,
               size: size,
               color: color,

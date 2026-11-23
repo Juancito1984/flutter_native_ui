@@ -335,16 +335,19 @@ void main() {
     });
   });
 
-  group('Cobertura Exhaustiva, Accesibilidad y Ciclo de Vida (v1.3.0)', () {
-    List<Widget> buildAll101Icons() => [
+  group('Cobertura Exhaustiva, Accesibilidad y Ciclo de Vida (v1.4.0)', () {
+    List<Widget> buildAll141Icons() => [
           NativeIcons.brainAi(),
           NativeIcons.botMessage(),
           NativeIcons.wandMagic(),
           NativeIcons.cpuChip(),
+          NativeIcons.aiVoiceMic(),
+          NativeIcons.aiSearchSparkle(),
           NativeIcons.fingerprintScan(),
           NativeIcons.faceId(),
           NativeIcons.keyholeLock(),
           NativeIcons.shieldCheck(),
+          NativeIcons.passkey(),
           NativeIcons.smartLock(),
           NativeIcons.lightBulbSmart(),
           NativeIcons.thermometerSmart(),
@@ -361,6 +364,7 @@ void main() {
           NativeIcons.firebaseAuth(),
           NativeIcons.cloudStorage(),
           NativeIcons.databaseDisabled(),
+          NativeIcons.cloudOfflineSaved(),
           NativeIcons.google(),
           NativeIcons.facebook(),
           NativeIcons.apple(),
@@ -386,6 +390,14 @@ void main() {
           NativeIcons.playControl(),
           NativeIcons.pauseControl(),
           NativeIcons.stopControl(),
+          NativeIcons.guitarAcoustic(),
+          NativeIcons.pianoKeys(),
+          NativeIcons.microphoneStage(),
+          NativeIcons.metronomeBeat(),
+          NativeIcons.transposePitch(),
+          NativeIcons.setlistQueue(),
+          NativeIcons.capoClip(),
+          NativeIcons.musicStandPresentation(),
           NativeIcons.soccerBall(),
           NativeIcons.soccerPlayer(),
           NativeIcons.soccerTeam(),
@@ -394,6 +406,14 @@ void main() {
           NativeIcons.refereeCard(),
           NativeIcons.refereeWhistle(),
           NativeIcons.matchCalendar(),
+          NativeIcons.tournamentBracket(),
+          NativeIcons.standingsPodium(),
+          NativeIcons.scoreboardLive(),
+          NativeIcons.soccerField(),
+          NativeIcons.goalNet(),
+          NativeIcons.playerSubstitution(),
+          NativeIcons.matchStopwatch(),
+          NativeIcons.clubCrest(),
           NativeIcons.pill(),
           NativeIcons.syringe(),
           NativeIcons.stethoscope(),
@@ -433,14 +453,34 @@ void main() {
           NativeIcons.workOrderTool(),
           NativeIcons.receiptBill(),
           NativeIcons.debtAlertBadge(),
+          NativeIcons.storeBranch(),
+          NativeIcons.cashRegister(),
+          NativeIcons.qrPayment(),
+          NativeIcons.cashPayment(),
+          NativeIcons.thermalPrinter(),
+          NativeIcons.roleUserShield(),
+          NativeIcons.exportReportPdf(),
           NativeIcons.loanHandMoney(),
           NativeIcons.calendarSchedulePay(),
           NativeIcons.promissoryNote(),
           NativeIcons.loanCalculator(),
           NativeIcons.collateralAsset(),
+          NativeIcons.overdueClockAlert(),
+          NativeIcons.interestRateBadge(),
+          NativeIcons.creditScoreGauge(),
+          NativeIcons.idCardKyc(),
+          NativeIcons.collectorRoute(),
+          NativeIcons.vaultCapital(),
+          NativeIcons.solderingIron(),
+          NativeIcons.microscopeLab(),
+          NativeIcons.circuitBoardPcb(),
+          NativeIcons.smartphoneRepair(),
+          NativeIcons.diagnosticChecklist(),
+          NativeIcons.warrantySeal(),
+          NativeIcons.sparePartsBox(),
         ];
 
-    List<Widget> buildAll35Animations() => [
+    List<Widget> buildAll48Animations() => [
           NativeAnimations.aiThinkingOrbit(),
           NativeAnimations.typingIndicator(),
           NativeAnimations.fingerprintScan(),
@@ -453,6 +493,7 @@ void main() {
           NativeAnimations.dataUpload(),
           NativeAnimations.dataDownload(),
           NativeAnimations.databaseOffline(),
+          NativeAnimations.cloudSyncSuccess(),
           NativeAnimations.loadingSpinner(),
           NativeAnimations.pulsingHeart(),
           NativeAnimations.pulseRipple(),
@@ -460,6 +501,7 @@ void main() {
           NativeAnimations.successCheckmark(),
           NativeAnimations.errorCross(),
           NativeAnimations.waveBars(),
+          NativeAnimations.confettiBurst(),
           NativeAnimations.shimmerButton(text: 'Pagar', onPressed: () {}),
           NativeAnimations.pulseBadge(
             count: '5',
@@ -467,24 +509,35 @@ void main() {
           ),
           NativeAnimations.skeletonShimmer(width: 120, height: 16),
           NativeAnimations.ringProgress(),
+          NativeAnimations.liveBroadcastDot(),
+          NativeAnimations.emptyStateFloat(),
           NativeAnimations.cartBadgePulse(),
           NativeAnimations.ideaBulbGlow(),
           NativeAnimations.excavatorDigging(),
           NativeAnimations.coffeeSteam(),
           NativeAnimations.soccerBallBounce(),
+          NativeAnimations.matchTimerPulse(),
           NativeAnimations.audioEqualizer(),
+          NativeAnimations.metronomeSwing(),
+          NativeAnimations.autoScrollIndicator(),
           NativeAnimations.heartbeatPulse(),
           NativeAnimations.pillDrip(),
           NativeAnimations.flightTakeoff(),
           NativeAnimations.cashPaymentFlow(),
+          NativeAnimations.qrPaymentScan(),
+          NativeAnimations.receiptPrint(),
           NativeAnimations.loanProgressArc(),
           NativeAnimations.paidStamp(),
+          NativeAnimations.overdueAlertPulse(),
+          NativeAnimations.capitalGrowth(),
+          NativeAnimations.solderingHeat(),
+          NativeAnimations.diagnosticScan(),
         ];
 
-    testWidgets('Los 101 iconos renderizan en modo claro y modo oscuro',
+    testWidgets('Los 141 iconos renderizan en modo claro y modo oscuro',
         (WidgetTester tester) async {
-      final icons = buildAll101Icons();
-      expect(icons.length, 101);
+      final icons = buildAll141Icons();
+      expect(icons.length, 141);
 
       for (final theme in [ThemeData.light(), ThemeData.dark()]) {
         await tester.pumpWidget(
@@ -501,10 +554,10 @@ void main() {
       }
     });
 
-    testWidgets('Las 35 animaciones renderizan y avanzan frames sin errores',
+    testWidgets('Las 48 animaciones renderizan y avanzan frames sin errores',
         (WidgetTester tester) async {
-      final animations = buildAll35Animations();
-      expect(animations.length, 35);
+      final animations = buildAll48Animations();
+      expect(animations.length, 48);
 
       await tester.pumpWidget(
         MaterialApp(
@@ -638,7 +691,7 @@ void main() {
         'Funciona 100% sin MaterialApp usando únicamente flutter/widgets.dart',
         (WidgetTester tester) async {
       var tapped = false;
-      final icons = buildAll101Icons();
+      final icons = buildAll141Icons();
 
       await tester.pumpWidget(
         Directionality(

@@ -1,5 +1,11 @@
 export 'calendar_schedule_pay_icon.dart';
 export 'collateral_asset_icon.dart';
+export 'collector_route_icon.dart';
+export 'credit_score_gauge_icon.dart';
+export 'id_card_kyc_icon.dart';
+export 'interest_rate_badge_icon.dart';
 export 'loan_calculator_icon.dart';
 export 'loan_hand_money_icon.dart';
+export 'overdue_clock_alert_icon.dart';
 export 'promissory_note_icon.dart';
+export 'vault_capital_icon.dart';

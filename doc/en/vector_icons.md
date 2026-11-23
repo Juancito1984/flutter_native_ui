@@ -1,6 +1,6 @@
 # 🎯 Native Vector Icons Guide
 
-The **`flutter_native_ui_nyk`** package features **101 native vector icons** drawn programmatically via `CustomPainter`. By eliminating external SVG files and custom icon fonts, they deliver **zero runtime parsing overhead**, minimal app footprint, and perfect clarity at any display scale.
+The **`flutter_native_ui_nyk`** package features **141 native vector icons** drawn programmatically via `CustomPainter`. By eliminating external SVG files and custom icon fonts, they deliver **zero runtime parsing overhead**, minimal app footprint, and perfect clarity at any display scale.
 
 ---
 
@@ -17,9 +17,9 @@ All vector icons accept the following standard parameters:
 
 ---
 
-## 📂 Complete Category Catalog (101 Icons / 21 Categories)
+## 📂 Complete Category Catalog (141 Icons / 22 Categories)
 
-### 1. 👥 Business, Clients & Work Orders (`business`)
+### 1. 👥 Business, Branches, Clients & POS/QR Payments (`business`)
 | Icon | Dart Class | NativeIcons Method | Description |
 | :--- | :--- | :--- | :--- |
 | 📇 | `ClientDirectoryIcon` | `NativeIcons.clientDirectory(...)` | Client card directory with avatar and info lines. |
@@ -27,8 +27,26 @@ All vector icons accept the following standard parameters:
 | 🛠️ | `WorkOrderToolIcon` | `NativeIcons.workOrderTool(...)` | Work order clipboard with technician wrench. |
 | 🧾 | `ReceiptBillIcon` | `NativeIcons.receiptBill(...)` | Receipt or billing slip with jagged bottom edge. |
 | ⚠️ | `DebtAlertBadgeIcon` | `NativeIcons.debtAlertBadge(...)` | Banknote with overdue debt warning badge. |
+| 🏪 | `StoreBranchIcon` | `NativeIcons.storeBranch(...)` | Physical store or branch with striped awning. |
+| 🧮 | `CashRegisterIcon` | `NativeIcons.cashRegister(...)` | Point-of-sale (POS) cash register terminal. |
+| 📱 | `QrPaymentIcon` | `NativeIcons.qrPayment(...)` | QR code with currency payment badge (`$`). |
+| 💵 | `CashPaymentIcon` | `NativeIcons.cashPayment(...)` | Banknote and stacked coin cash payment icon. |
+| 🖨️ | `ThermalPrinterIcon` | `NativeIcons.thermalPrinter(...)` | POS thermal receipt printer with emerging ticket. |
+| 🛡️ | `RoleUserShieldIcon` | `NativeIcons.roleUserShield(...)` | User profile with admin role & permissions shield. |
+| 📄 | `ExportReportPdfIcon` | `NativeIcons.exportReportPdf(...)` | Report document with bar chart and export arrow. |
 
-### 2. 💰 Loans Control & Microfinance (`loans`)
+### 2. 🔧 Microsoldering & Electronics Repair (`repair`)
+| Icon | Dart Class | NativeIcons Method | Description |
+| :--- | :--- | :--- | :--- |
+| 🔥 | `SolderingIronIcon` | `NativeIcons.solderingIron(...)` | Precision soldering iron with glowing thermal tip. |
+| 🔬 | `MicroscopeLabIcon` | `NativeIcons.microscopeLab(...)` | Lab optical microscope with PCB inspection stage. |
+| 🟩 | `CircuitBoardPcbIcon` | `NativeIcons.circuitBoardPcb(...)` | Printed circuit board (PCB) with traces, pads & SMD chip. |
+| 📱 | `SmartphoneRepairIcon` | `NativeIcons.smartphoneRepair(...)` | Smartphone device with technician repair wrench. |
+| 📋 | `DiagnosticChecklistIcon` | `NativeIcons.diagnosticChecklist(...)` | Technical diagnostic checklist clipboard. |
+| 🏅 | `WarrantySealIcon` | `NativeIcons.warrantySeal(...)` | Technical warranty rosette seal with ribbons & check. |
+| 📦 | `SparePartsBoxIcon` | `NativeIcons.sparePartsBox(...)` | Spare parts organizer box with replacement gear. |
+
+### 3. 💰 Loans Control & Microfinance (`loans`)
 | Icon | Dart Class | NativeIcons Method | Description |
 | :--- | :--- | :--- | :--- |
 | 💵 | `LoanHandMoneyIcon` | `NativeIcons.loanHandMoney(...)` | Hand giving/receiving loan cash capital. |
@@ -36,23 +54,32 @@ All vector icons accept the following standard parameters:
 | 📝 | `PromissoryNoteIcon` | `NativeIcons.promissoryNote(...)` | Promissory note contract paper with borrower signature. |
 | 🧮 | `LoanCalculatorIcon` | `NativeIcons.loanCalculator(...)` | Interest, installment, and amortization calculator. |
 | 🏠 | `CollateralAssetIcon` | `NativeIcons.collateralAsset(...)` | Property asset / pledge collateral with lock badge. |
+| ⏰ | `OverdueClockAlertIcon` | `NativeIcons.overdueClockAlert(...)` | Overdue installment clock with alert badge (`!`). |
+| ％ | `InterestRateBadgeIcon` | `NativeIcons.interestRateBadge(...)` | Octagonal interest percentage rate (`%`) badge. |
+| 🧭 | `CreditScoreGaugeIcon` | `NativeIcons.creditScoreGauge(...)` | Semicircular credit score rating gauge. |
+| 🪪 | `IdCardKycIcon` | `NativeIcons.idCardKyc(...)` | Client identity card with verified KYC badge. |
+| 🗺️ | `CollectorRouteIcon` | `NativeIcons.collectorRoute(...)` | Daily debt collector route connecting stops & destination. |
+| 🔐 | `VaultCapitalIcon` | `NativeIcons.vaultCapital(...)` | Capital safe / financial vault with combination dial. |
 
-### 3. 🤖 AI & GenAI (`ai`)
+### 4. 🤖 AI & GenAI (`ai`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🧠 | `BrainAiIcon` | Brain with neural network node connections. |
 | 🤖 | `BotMessageIcon` | AI chatbot robot head icon. |
 | 🪄 | `WandMagicIcon` | AI prompt & generative magic wand. |
 | 🔲 | `CpuChipIcon` | CPU processor / AI NPU chip icon. |
+| 🎙️ | `AiVoiceMicIcon` | AI voice input microphone with sparkle accent. |
+| 🔎 | `AiSearchSparkleIcon` | AI semantic search magnifying glass with sparkle. |
 
-### 4. 🔒 Biometrics & Security (`security`)
+### 5. 🔒 Biometrics & Security (`security`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 👆 | `FingerprintScanIcon` | Fingerprint scan icon. |
 | 👤 | `FaceIdIcon` | Facial recognition / Face ID icon. |
 | 🔑 | `KeyholeLockIcon` | Lock with keyhole icon. |
+| 🗝️ | `PasskeyIcon` | Passwordless FIDO2 / WebAuthn Passkey authentication. |
 
-### 5. 🏠 Smart Home & IoT (`smarthome`)
+### 6. 🏠 Smart Home & IoT (`smarthome`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🔓 | `SmartLockIcon` | Smart lock with wireless signal. |
@@ -60,7 +87,7 @@ All vector icons accept the following standard parameters:
 | 🌡️ | `ThermometerSmartIcon` | Smart digital thermostat icon. |
 | ☀️ | `SolarPanelIcon` | Solar panel clean energy icon. |
 
-### 6. 🏋️ Health, Fitness & Sports (`fitness`)
+### 7. 🏋️ Health, Fitness & Sports (`fitness`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🏋️ | `DumbbellIcon` | Gym dumbbell weights icon. |
@@ -68,14 +95,14 @@ All vector icons accept the following standard parameters:
 | 💧 | `WaterDropIcon` | Water hydration drop icon. |
 | 🏆 | `TrophyAwardIcon` | Victory trophy cup icon. |
 
-### 7. 📦 Logistics, Shipping & GPS (`logistics`)
+### 8. 📦 Logistics, Shipping & GPS (`logistics`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 📦 | `PackageBoxIcon` | Package shipping box icon. |
 | 📷 | `QrScannerIcon` | QR code scanner frame icon. |
 | 📍 | `LocationRadarIcon` | Map pin location radar icon. |
 
-### 8. 🔥 Firebase & Cloud (`cloud`)
+### 9. 🔥 Firebase & Cloud (`cloud`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🔥 | `FirebaseIcon` | Official 3-color Firebase flame. |
@@ -83,8 +110,9 @@ All vector icons accept the following standard parameters:
 | 🔑 | `FirebaseAuthIcon` | Firebase User Authentication icon. |
 | ☁️ | `CloudStorageIcon` | Cloud Storage icon. |
 | 🚫 | `DatabaseDisabledIcon` | Disabled / Offline database icon. |
+| ✅ | `CloudOfflineSavedIcon` | Cloud synced with local offline-ready copy badge. |
 
-### 9. 📱 Social Media & Auth (`social`)
+### 10. 📱 Social Media & Auth (`social`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🌐 | `GoogleIcon` | Official multicolor Google 'G' logo. |
@@ -98,20 +126,20 @@ All vector icons accept the following standard parameters:
 | 💬 | `WhatsAppIcon` | Official WhatsApp chat bubble icon. |
 | ▶️ | `YouTubeIcon` | Official YouTube play button logo. |
 
-### 10. 💳 Payment Gateways (`payments`)
+### 11. 💳 Payment Gateways (`payments`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 💳 | `VisaIcon` | Official Visa logo. |
 | 💳 | `MastercardIcon` | Official Mastercard intersecting spheres logo. |
 | 🅿️ | `PayPalIcon` | Official PayPal logo. |
 
-### 11. ✦ System & UI (`system`)
+### 12. ✦ System & UI (`system`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | ✨ | `SparklesIcon` | AI / Magic Sparkles icon. |
 | 🛡️ | `ShieldCheckIcon` | Verified security shield icon. |
 
-### 12. 🏗️ Engineering & Construction (`engineering`)
+### 13. 🏗️ Engineering & Construction (`engineering`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 👷 | `HardhatWorkerIcon` | Construction hardhat icon. |
@@ -121,7 +149,7 @@ All vector icons accept the following standard parameters:
 | 🚜 | `TractorIcon` | Agricultural / industrial tractor icon. |
 | 🛠️ | `EngineeringToolsIcon` | Crossed engineering tools icon. |
 
-### 13. 🎵 Music & Media Controls (`music`)
+### 14. 🎵 Music, Worship Chords & Controls (`music`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🎼 | `MusicSheetIcon` | Music sheet notation icon. |
@@ -129,8 +157,16 @@ All vector icons accept the following standard parameters:
 | ▶️ | `PlayControlIcon` | Media play button icon. |
 | ⏸️ | `PauseControlIcon` | Media pause button icon. |
 | ⏹️ | `StopControlIcon` | Media stop button icon. |
+| 🎸 | `GuitarAcousticIcon` | Acoustic guitar for worship and chord sheets. |
+| 🎹 | `PianoKeysIcon` | Piano / synthesizer keyboard icon. |
+| 🎤 | `MicrophoneStageIcon` | Vocal stage microphone icon. |
+| ⏱️ | `MetronomeBeatIcon` | Musical tempo (BPM) metronome icon. |
+| ↕️ | `TransposePitchIcon` | Musical key / semitone pitch transpose icon. |
+| 📃 | `SetlistQueueIcon` | Song setlist / worship queue icon. |
+| 🗜️ | `CapoClipIcon` | Guitar capo clip on fretboard icon. |
+| 🎼 | `MusicStandPresentationIcon` | Sheet music stand & live stage presentation mode. |
 
-### 14. ⚽ Sports & Football (`football`)
+### 15. ⚽ Sports & Football Championships (`football`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | ⚽ | `SoccerBallIcon` | Classic soccer ball icon. |
@@ -141,8 +177,16 @@ All vector icons accept the following standard parameters:
 | 🟨🟥 | `RefereeCardIcon` | Referee cards icon. |
 | 📢 | `RefereeWhistleIcon` | Referee whistle icon. |
 | 📅 | `MatchCalendarIcon` | Match schedule calendar icon. |
+| 🏆 | `TournamentBracketIcon` | Knockout tournament bracket tree icon. |
+| 🥇 | `StandingsPodiumIcon` | Standings podium (1st, 2nd & 3rd place) with star. |
+| 📟 | `ScoreboardLiveIcon` | Live sports scoreboard with LIVE header. |
+| 🏟️ | `SoccerFieldIcon` | Top-down football pitch with penalty areas. |
+| 🥅 | `GoalNetIcon` | Football goal net with ball scoring. |
+| 🔄 | `PlayerSubstitutionIcon` | Player substitution in/out arrows icon. |
+| ⏱️ | `MatchStopwatchIcon` | Match regulation & stoppage time stopwatch. |
+| 🛡️ | `ClubCrestIcon` | Heraldic football club crest with championship star. |
 
-### 15. 💊 Pharmacy & Healthcare (`pharmacy`)
+### 16. 💊 Pharmacy & Healthcare (`pharmacy`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 💊 | `PillIcon` | Medical capsule / pill icon. |
@@ -152,7 +196,7 @@ All vector icons accept the following standard parameters:
 | 🏥 | `HospitalBuildingIcon` | Hospital building icon. |
 | 🍾 | `MedicineBottleIcon` | Medicine bottle icon. |
 
-### 16. 🛒 E-Commerce (`ecommerce`)
+### 17. 🛒 E-Commerce (`ecommerce`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🛍️ | `ShoppingBagIcon` | Shopping bag icon. |
@@ -161,7 +205,7 @@ All vector icons accept the following standard parameters:
 | 🚚 | `DeliveryTruckIcon` | Delivery shipping truck icon. |
 | 📊 | `BarcodeQrIcon` | Barcode & QR code icon. |
 
-### 17. 🍔 Gastronomy & Food (`food`)
+### 18. 🍔 Gastronomy & Food (`food`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🍽️ | `RestaurantPlateIcon` | Restaurant plate & cutlery icon. |
@@ -170,7 +214,7 @@ All vector icons accept the following standard parameters:
 | 🛵 | `DeliveryMotorcycleIcon` | Food delivery motorcycle icon. |
 | 👨‍🍳 | `ChefHatIcon` | Chef hat icon. |
 
-### 18. 💼 Finance (`finance`)
+### 19. 💼 Finance (`finance`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 👛 | `WalletIcon` | Digital/physical wallet icon. |
@@ -179,7 +223,7 @@ All vector icons accept the following standard parameters:
 | 📈 | `TrendingChartIcon` | Trending upward financial chart icon. |
 | 🏦 | `BankBuildingIcon` | Bank building icon. |
 
-### 19. ✈️ Travel & Tourism (`travel`)
+### 20. ✈️ Travel & Tourism (`travel`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | ✈️ | `AirplaneIcon` | Commercial airplane icon. |
@@ -188,7 +232,7 @@ All vector icons accept the following standard parameters:
 | 🧭 | `CompassIcon` | Navigation compass icon. |
 | 🏨 | `HotelBedIcon` | Hotel bed icon. |
 
-### 20. 🎓 Education (`education`)
+### 21. 🎓 Education (`education`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🎓 | `GraduationCapIcon` | Graduation cap icon. |
@@ -196,7 +240,7 @@ All vector icons accept the following standard parameters:
 | 📜 | `CertificateAwardIcon` | Award certificate / diploma icon. |
 | 💡 | `IdeaBulbIcon` | Idea / knowledge light bulb icon. |
 
-### 21. 🚗 Automotive (`automotive`)
+### 22. 🚗 Automotive (`automotive`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | 🚗 | `CarIcon` | Passenger car icon. |

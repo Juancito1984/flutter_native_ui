@@ -15,6 +15,7 @@ export 'music/music.dart';
 export 'native_icons.dart';
 export 'payments/payments.dart';
 export 'pharmacy/pharmacy.dart';
+export 'repair/repair.dart';
 export 'security/security.dart';
 export 'smarthome/smarthome.dart';
 export 'social/social.dart';

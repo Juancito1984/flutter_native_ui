@@ -1,5 +1,13 @@
+export 'capo_clip_icon.dart';
+export 'guitar_acoustic_icon.dart';
+export 'metronome_beat_icon.dart';
+export 'microphone_stage_icon.dart';
 export 'music_chords_icon.dart';
 export 'music_sheet_icon.dart';
+export 'music_stand_presentation_icon.dart';
 export 'pause_control_icon.dart';
+export 'piano_keys_icon.dart';
 export 'play_control_icon.dart';
+export 'setlist_queue_icon.dart';
 export 'stop_control_icon.dart';
+export 'transpose_pitch_icon.dart';
