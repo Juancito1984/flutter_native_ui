@@ -336,7 +336,7 @@ void main() {
   });
 
   group('Cobertura Exhaustiva, Accesibilidad y Ciclo de Vida (v1.4.0)', () {
-    List<Widget> buildAll141Icons() => [
+    List<Widget> buildAll160Icons() => [
           NativeIcons.brainAi(),
           NativeIcons.botMessage(),
           NativeIcons.wandMagic(),
@@ -478,6 +478,25 @@ void main() {
           NativeIcons.diagnosticChecklist(),
           NativeIcons.warrantySeal(),
           NativeIcons.sparePartsBox(),
+          NativeIcons.bitcoin(),
+          NativeIcons.tetherUsdt(),
+          NativeIcons.usdc(),
+          NativeIcons.ethereum(),
+          NativeIcons.solana(),
+          NativeIcons.binance(),
+          NativeIcons.tronTrx(),
+          NativeIcons.litecoin(),
+          NativeIcons.yapeBolivia(),
+          NativeIcons.tigoMoney(),
+          NativeIcons.yoloPago(),
+          NativeIcons.altoke(),
+          NativeIcons.yasta(),
+          NativeIcons.billeBnb(),
+          NativeIcons.koinBmsc(),
+          NativeIcons.movilink(),
+          NativeIcons.takenos(),
+          NativeIcons.meru(),
+          NativeIcons.redotPay(),
         ];
 
     List<Widget> buildAll48Animations() => [
@@ -534,10 +553,10 @@ void main() {
           NativeAnimations.diagnosticScan(),
         ];
 
-    testWidgets('Los 141 iconos renderizan en modo claro y modo oscuro',
+    testWidgets('Los 160 iconos renderizan en modo claro y modo oscuro',
         (WidgetTester tester) async {
-      final icons = buildAll141Icons();
-      expect(icons.length, 141);
+      final icons = buildAll160Icons();
+      expect(icons.length, 160);
 
       for (final theme in [ThemeData.light(), ThemeData.dark()]) {
         await tester.pumpWidget(
@@ -691,7 +710,7 @@ void main() {
         'Funciona 100% sin MaterialApp usando únicamente flutter/widgets.dart',
         (WidgetTester tester) async {
       var tapped = false;
-      final icons = buildAll141Icons();
+      final icons = buildAll160Icons();
 
       await tester.pumpWidget(
         Directionality(

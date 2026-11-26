@@ -29,6 +29,33 @@ class AppleIcon extends StatelessWidget {
 }
 
 class _ApplePainter extends CustomPainter {
+  // Cuerpo de la manzana (simétrico en lóbulos superiores/inferiores y mordida derecha)
+  static final Path _bodyPath = Path()
+    ..moveTo(12.1, 7.5)
+    // Lóbulo superior derecho hasta esquina superior de la mordida
+    ..cubicTo(13.4, 7.5, 14.6, 6.4, 16.2, 6.4)
+    ..cubicTo(17.7, 6.4, 19.0, 7.3, 19.7, 8.7)
+    // Mordida cóncava característica en el costado derecho
+    ..cubicTo(18.2, 9.6, 17.3, 10.9, 17.3, 12.6)
+    ..cubicTo(17.3, 14.3, 18.5, 15.6, 20.6, 16.0)
+    // Costado inferior derecho hacia lóbulo inferior derecho
+    ..cubicTo(19.8, 18.6, 18.1, 22.3, 16.1, 22.3)
+    // Hendidura inferior hacia lóbulo inferior izquierdo
+    ..cubicTo(14.6, 22.3, 13.7, 21.1, 12.1, 21.1)
+    ..cubicTo(10.5, 21.1, 9.6, 22.3, 8.1, 22.3)
+    // Costado izquierdo completo hacia lóbulo superior izquierdo y hendidura superior
+    ..cubicTo(5.8, 22.3, 3.6, 17.5, 3.6, 12.3)
+    ..cubicTo(3.6, 8.6, 5.4, 6.4, 8.0, 6.4)
+    ..cubicTo(9.6, 6.4, 10.8, 7.5, 12.1, 7.5)
+    ..close();
+
+  // Hoja superior separada limpiamente del cuerpo sin solapamiento
+  static final Path _leafPath = Path()
+    ..moveTo(11.8, 5.9)
+    ..cubicTo(11.6, 3.8, 13.6, 1.6, 16.1, 1.3)
+    ..cubicTo(16.3, 3.4, 14.3, 5.7, 11.8, 5.9)
+    ..close();
+
   final Color color;
 
   const _ApplePainter({required this.color});
@@ -43,34 +70,8 @@ class _ApplePainter extends CustomPainter {
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    // Apple Body
-    final path = Path()
-      ..moveTo(12.0, 5.0)
-      ..cubicTo(10.5, 5.0, 9.0, 6.0, 7.8, 6.0)
-      ..cubicTo(6.2, 6.0, 4.5, 4.8, 3.0, 6.5)
-      ..cubicTo(1.0, 9.0, 1.2, 14.0, 3.5, 18.0)
-      ..cubicTo(4.6, 20.0, 6.0, 22.0, 8.0, 22.0)
-      ..cubicTo(9.8, 22.0, 10.4, 20.8, 12.5, 20.8)
-      ..cubicTo(14.5, 20.8, 15.1, 22.0, 17.0, 22.0)
-      ..cubicTo(19.0, 22.0, 20.3, 20.0, 21.4, 18.0)
-      ..cubicTo(22.7, 15.6, 23.2, 13.5, 23.3, 13.4)
-      ..cubicTo(23.1, 13.3, 19.5, 11.8, 19.5, 7.8)
-      ..cubicTo(19.5, 4.5, 22.1, 3.0, 22.2, 2.9)
-      ..cubicTo(20.6, 0.6, 18.1, 0.4, 17.2, 0.3)
-      ..cubicTo(15.0, 0.1, 13.0, 1.6, 12.0, 1.6)
-      ..close();
-
-    // Leaf
-    final leaf = Path()
-      ..moveTo(12.5, 3.0)
-      ..cubicTo(13.6, 1.6, 15.1, 0.7, 16.5, 0.3)
-      ..cubicTo(16.7, 1.8, 16.1, 3.3, 15.0, 4.5)
-      ..cubicTo(13.9, 5.7, 12.5, 6.6, 11.0, 6.4)
-      ..cubicTo(10.8, 4.9, 11.4, 3.4, 12.5, 3.0)
-      ..close();
-
-    canvas.drawPath(path, applePaint);
-    canvas.drawPath(leaf, applePaint);
+    canvas.drawPath(_bodyPath, applePaint);
+    canvas.drawPath(_leafPath, applePaint);
   }
 
   @override

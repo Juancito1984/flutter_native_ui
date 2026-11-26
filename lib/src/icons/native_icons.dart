@@ -5,6 +5,7 @@ import 'ai/ai.dart';
 import 'automotive/automotive.dart';
 import 'business/business.dart';
 import 'cloud/cloud.dart';
+import 'crypto/crypto.dart';
 import 'ecommerce/ecommerce.dart';
 import 'education/education.dart';
 import 'engineering/engineering.dart';
@@ -23,8 +24,9 @@ import 'smarthome/smarthome.dart';
 import 'social/social.dart';
 import 'system/system.dart';
 import 'travel/travel.dart';
+import 'wallets/wallets.dart';
 
-/// Catálogo centralizado de acceso a los 141 iconos vectoriales nativos.
+/// Catálogo centralizado de acceso a los 160 iconos vectoriales nativos.
 ///
 /// Permite autocompletado nativo en el IDE mediante `NativeIcons.nombre(...)`,
 /// personalización de tamaño, color principal (`color`), secundario (`secondaryColor`),
@@ -1905,4 +1907,112 @@ abstract class NativeIcons {
               size: size,
               color: color,
               secondaryColor: secondaryColor));
+
+  // 🪙 Criptomonedas Populares de Pago
+  static Widget bitcoin(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: BitcoinIcon(key: key, size: size));
+
+  static Widget tetherUsdt(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: TetherUsdtIcon(key: key, size: size));
+
+  static Widget usdc({double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel, child: UsdcIcon(key: key, size: size));
+
+  static Widget ethereum(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: EthereumIcon(key: key, size: size));
+
+  static Widget solana({double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: SolanaIcon(key: key, size: size));
+
+  static Widget binance(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: BinanceIcon(key: key, size: size));
+
+  static Widget tronTrx(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: TronTrxIcon(key: key, size: size));
+
+  static Widget litecoin(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: LitecoinIcon(key: key, size: size));
+
+  // 🇧🇴 Billeteras Virtuales (Bolivia & LatAm)
+  static Widget yapeBolivia(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: YapeBoliviaIcon(key: key, size: size));
+
+  static Widget tigoMoney(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: TigoMoneyIcon(key: key, size: size));
+
+  static Widget yoloPago(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: YoloPagoIcon(key: key, size: size));
+
+  static Widget altoke({double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: AltokeIcon(key: key, size: size));
+
+  static Widget yasta({double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel, child: YastaIcon(key: key, size: size));
+
+  static Widget billeBnb(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: BilleBnbIcon(key: key, size: size));
+
+  static Widget koinBmsc(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: KoinBmscIcon(key: key, size: size));
+
+  static Widget movilink(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: MovilinkIcon(key: key, size: size));
+
+  static Widget takenos(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: TakenosIcon(key: key, size: size));
+
+  static Widget meru({double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel, child: MeruIcon(key: key, size: size));
+
+  static Widget redotPay(
+          {double size = 24.0, String? semanticLabel, Key? key}) =>
+      wrapWithSemantics(
+          semanticLabel: semanticLabel,
+          child: RedotPayIcon(key: key, size: size));
 }

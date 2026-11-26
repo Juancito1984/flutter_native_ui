@@ -1,6 +1,6 @@
 # 🎯 Guía de Iconos Vectoriales Nativos
 
-La librería **`flutter_native_ui_nyk`** incluye **141 iconos vectoriales nativos** dibujados con `CustomPainter`. Al no requerir archivos SVG ni fuentes tipográficas de terceros, garantizan **0 sobrecarga en tiempo de ejecución**, peso mínimo y total nitidez a cualquier tamaño de pantalla.
+La librería **`flutter_native_ui_nyk`** incluye **160 iconos vectoriales nativos** dibujados con `CustomPainter`. Al no requerir archivos SVG ni fuentes tipográficas de terceros, garantizan **0 sobrecarga en tiempo de ejecución**, peso mínimo y total nitidez a cualquier tamaño de pantalla.
 
 ---
 
@@ -17,7 +17,7 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 
 ---
 
-## 📂 Catálogo Completo por Categorías (141 Iconos / 22 Categorías)
+## 📂 Catálogo Completo por Categorías (160 Iconos / 24 Categorías)
 
 ### 1. 👥 Gestión de Negocios, Sucursales, Clientes & Pagos (`business`)
 | Icono | Clase Dart | Acceso NativeIcons | Descripción |
@@ -247,6 +247,33 @@ Todos los iconos vectoriales aceptan los siguientes parámetros estandarizados:
 | ⛽ | `FuelGasIcon` | Surtidor de combustible / Gasolina. |
 | ⏱️ | `SpeedometerIcon` | Velocímetro. |
 | 🔑 | `CarKeyIcon` | Llave de auto. |
+
+### 23. 🪙 Criptomonedas de Pago (`crypto`)
+| Icono | Clase Dart | Acceso NativeIcons | Descripción |
+| :--- | :--- | :--- | :--- |
+| ₿ | `BitcoinIcon` | `NativeIcons.bitcoin(...)` | Icono vectorial oficial de Bitcoin (BTC). |
+| ₮ | `TetherUsdtIcon` | `NativeIcons.tetherUsdt(...)` | Icono vectorial oficial de Tether (USDT). |
+| 💲 | `UsdcIcon` | `NativeIcons.usdc(...)` | Icono vectorial oficial de USD Coin (USDC). |
+| ◆ | `EthereumIcon` | `NativeIcons.ethereum(...)` | Icono vectorial oficial de Ethereum (ETH). |
+| ≋ | `SolanaIcon` | `NativeIcons.solana(...)` | Icono vectorial oficial de Solana (SOL). |
+| ⬡ | `BinanceIcon` | `NativeIcons.binance(...)` | Icono vectorial oficial de BNB (BNB Chain). |
+| ⟁ | `TronTrxIcon` | `NativeIcons.tronTrx(...)` | Icono vectorial oficial de TRON (TRX). |
+| Ł | `LitecoinIcon` | `NativeIcons.litecoin(...)` | Icono vectorial oficial de Litecoin (LTC). |
+
+### 24. 🇧🇴 Billeteras Virtuales — Bolivia & Fintech (`wallets`)
+| Icono | Clase Dart | Acceso NativeIcons | Descripción |
+| :--- | :--- | :--- | :--- |
+| 💜 | `YapeBoliviaIcon` | `NativeIcons.yapeBolivia(...)` | Icono oficial de Yape Bolivia (BCP) con pestaña tricolor y burbuja `Bs`. |
+| 💙 | `TigoMoneyIcon` | `NativeIcons.tigoMoney(...)` | Icono oficial de Tigo Money Bolivia. |
+| 🟣 | `YoloPagoIcon` | `NativeIcons.yoloPago(...)` | Icono oficial de Yolo Pago (Banco Ganadero). |
+| 🟠 | `AltokeIcon` | `NativeIcons.altoke(...)` | Icono oficial de altoke (BancoSol). |
+| 🟢 | `YastaIcon` | `NativeIcons.yasta(...)` | Icono oficial de Yasta (Banco Unión). |
+| 💚 | `BilleBnbIcon` | `NativeIcons.billeBnb(...)` | Icono oficial de Bille BNB (Banco Nacional de Bolivia). |
+| ⚜️ | `KoinBmscIcon` | `NativeIcons.koinBmsc(...)` | Icono oficial de Koin (Banco Mercantil Santa Cruz). |
+| 📡 | `MovilinkIcon` | `NativeIcons.movilink(...)` | Icono oficial de Movilink (Linkser). |
+| 🟪 | `TakenosIcon` | `NativeIcons.takenos(...)` | Icono oficial de Takenos. |
+| 〰️ | `MeruIcon` | `NativeIcons.meru(...)` | Icono oficial de Meru. |
+| 🔴 | `RedotPayIcon` | `NativeIcons.redotPay(...)` | Icono oficial de RedotPay. |
 
 ---
 

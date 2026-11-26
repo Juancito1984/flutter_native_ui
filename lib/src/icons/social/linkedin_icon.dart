@@ -25,6 +25,44 @@ class LinkedInIcon extends StatelessWidget {
 }
 
 class _LinkedInIconPainter extends CustomPainter {
+  static final RRect _bgRRect = RRect.fromRectAndRadius(
+    const Rect.fromLTWH(0.0, 0.0, 24.0, 24.0),
+    const Radius.circular(1.75),
+  );
+
+  // Letra "i" y "n" oficiales de LinkedIn en viewBox 24x24
+  static final Path _glyphPath = Path()
+    // "n"
+    ..moveTo(20.447, 20.452)
+    ..relativeLineTo(-3.554, 0.0)
+    ..relativeLineTo(0.0, -5.569)
+    ..relativeCubicTo(0.0, -1.328, -0.027, -3.037, -1.852, -3.037)
+    ..relativeCubicTo(-1.853, 0.0, -2.136, 1.445, -2.136, 2.939)
+    ..relativeLineTo(0.0, 5.667)
+    ..lineTo(9.351, 20.452)
+    ..lineTo(9.351, 9.0)
+    ..relativeLineTo(3.414, 0.0)
+    ..relativeLineTo(0.0, 1.561)
+    ..relativeLineTo(0.046, 0.0)
+    ..relativeCubicTo(0.477, -0.9, 1.637, -1.85, 3.37, -1.85)
+    ..relativeCubicTo(3.601, 0.0, 4.267, 2.37, 4.267, 5.455)
+    ..relativeLineTo(0.0, 6.286)
+    ..close()
+    // Punto de la "i"
+    ..moveTo(5.337, 7.433)
+    ..relativeCubicTo(-1.144, 0.0, -2.063, -0.926, -2.063, -2.065)
+    ..relativeCubicTo(0.0, -1.138, 0.92, -2.063, 2.063, -2.063)
+    ..relativeCubicTo(1.14, 0.0, 2.064, 0.925, 2.064, 2.063)
+    ..relativeCubicTo(0.0, 1.139, -0.925, 2.065, -2.064, 2.065)
+    ..close()
+    // Tallo de la "i"
+    ..moveTo(7.119, 20.452)
+    ..lineTo(3.555, 20.452)
+    ..lineTo(3.555, 9.0)
+    ..relativeLineTo(3.564, 0.0)
+    ..relativeLineTo(0.0, 11.452)
+    ..close();
+
   final Color bgColor;
 
   const _LinkedInIconPainter({required this.bgColor});
@@ -39,38 +77,14 @@ class _LinkedInIconPainter extends CustomPainter {
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    final bgRRect = RRect.fromRectAndRadius(
-      const Rect.fromLTWH(0, 0, 24, 24),
-      const Radius.circular(4),
-    );
-    canvas.drawRRect(bgRRect, bgPaint);
+    canvas.drawRRect(_bgRRect, bgPaint);
 
     final whitePaint = Paint()
       ..color = const Color(0xFFFFFFFF)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    // "i"
-    canvas.drawRect(const Rect.fromLTWH(3.5, 9.5, 3.4, 10.5), whitePaint);
-    canvas.drawCircle(const Offset(5.2, 5.8), 2.0, whitePaint);
-
-    // "n"
-    final nPath = Path()
-      ..moveTo(10.2, 9.5)
-      ..lineTo(13.4, 9.5)
-      ..lineTo(13.4, 11.0)
-      ..cubicTo(14.0, 9.9, 15.3, 9.2, 17.0, 9.2)
-      ..cubicTo(19.8, 9.2, 20.8, 11.0, 20.8, 14.5)
-      ..lineTo(20.8, 20.0)
-      ..lineTo(17.4, 20.0)
-      ..lineTo(17.4, 15.0)
-      ..cubicTo(17.4, 13.5, 17.0, 12.3, 15.4, 12.3)
-      ..cubicTo(13.8, 12.3, 13.6, 13.5, 13.6, 14.9)
-      ..lineTo(13.6, 20.0)
-      ..lineTo(10.2, 20.0)
-      ..close();
-
-    canvas.drawPath(nPath, whitePaint);
+    canvas.drawPath(_glyphPath, whitePaint);
   }
 
   @override

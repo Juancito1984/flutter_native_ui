@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// Icono vectorial de Cloud Firestore.
+/// Icono vectorial oficial de Cloud Firestore.
 class FirestoreIcon extends StatelessWidget {
   final double size;
 
@@ -25,10 +25,61 @@ class FirestoreIcon extends StatelessWidget {
 class _FirestoreIconPainter extends CustomPainter {
   const _FirestoreIconPainter();
 
+  // Official Cloud Firestore icon geometry (viewBox 0 0 224.984 250).
+  static final Path _redBottomFacet = Path()
+    ..moveTo(154.688, 181.25)
+    ..lineTo(112.5, 200.0)
+    ..lineTo(112.5, 250.0)
+    ..lineTo(210.938, 206.25)
+    ..close();
+
+  static final Path _orangeLowerRight = Path()
+    ..moveTo(112.455, 137.514)
+    ..relativeLineTo(0.03, -0.014)
+    ..relativeLineTo(112.5, 50.0)
+    ..relativeLineTo(0.0, -50.0)
+    ..relativeLineTo(-112.5, -50.0)
+    ..relativeLineTo(-0.03, 0.014)
+    ..close();
+
+  static final Path _yellowLowerLeft = Path()
+    ..moveTo(112.47, 137.514)
+    ..relativeLineTo(0.0, -50.0)
+    ..lineTo(0.0, 137.5)
+    ..relativeLineTo(0.0, 50.0)
+    ..close();
+
+  static final Path _orangeUpperRight = Path()
+    ..moveTo(112.117, 50.014)
+    ..relativeLineTo(0.03, -0.014)
+    ..relativeLineTo(112.5, 50.0)
+    ..lineTo(224.647, 50.0)
+    ..relativeLineTo(-112.5, -50.0)
+    ..relativeLineTo(-0.03, 0.014)
+    ..close();
+
+  static final Path _yellowUpperLeft = Path()
+    ..moveTo(112.47, 50.014)
+    ..relativeLineTo(0.0, -50.0)
+    ..lineTo(0.0, 50.0)
+    ..relativeLineTo(0.0, 50.0)
+    ..close();
+
   @override
   void paint(Canvas canvas, Size size) {
     final scale = size.width / 24.0;
     canvas.scale(scale, scale);
+
+    // Fit 224.984x250 viewBox centered inside 24x24 with clean margin.
+    const fitScale = 22.0 / 250.0;
+    const dx = (24.0 - 224.984 * fitScale) / 2.0;
+    canvas.translate(dx, 1.0);
+    canvas.scale(fitScale, fitScale);
+
+    final redPaint = Paint()
+      ..color = const Color(0xFFDD2C00)
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
 
     final orangePaint = Paint()
       ..color = const Color(0xFFFF9100)
@@ -40,36 +91,11 @@ class _FirestoreIconPainter extends CustomPainter {
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    // Database Layer 1 (Top)
-    final p1 = Path()
-      ..moveTo(12, 3)
-      ..lineTo(21, 7.5)
-      ..lineTo(12, 12)
-      ..lineTo(3, 7.5)
-      ..close();
-    canvas.drawPath(p1, orangePaint);
-
-    // Database Layer 2 (Middle)
-    final p2 = Path()
-      ..moveTo(3, 11)
-      ..lineTo(12, 15.5)
-      ..lineTo(21, 11)
-      ..lineTo(21, 13)
-      ..lineTo(12, 17.5)
-      ..lineTo(3, 13)
-      ..close();
-    canvas.drawPath(p2, yellowPaint);
-
-    // Database Layer 3 (Bottom)
-    final p3 = Path()
-      ..moveTo(3, 16.5)
-      ..lineTo(12, 21)
-      ..lineTo(21, 16.5)
-      ..lineTo(21, 18.5)
-      ..lineTo(12, 23)
-      ..lineTo(3, 18.5)
-      ..close();
-    canvas.drawPath(p3, orangePaint);
+    canvas.drawPath(_redBottomFacet, redPaint);
+    canvas.drawPath(_orangeLowerRight, orangePaint);
+    canvas.drawPath(_yellowLowerLeft, yellowPaint);
+    canvas.drawPath(_orangeUpperRight, orangePaint);
+    canvas.drawPath(_yellowUpperLeft, yellowPaint);
   }
 
   @override

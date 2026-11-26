@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// Icono vectorial de Instagram.
+/// Icono vectorial oficial de Instagram.
 class InstagramIcon extends StatelessWidget {
   final double size;
 
@@ -25,51 +25,51 @@ class InstagramIcon extends StatelessWidget {
 class _InstagramIconPainter extends CustomPainter {
   const _InstagramIconPainter();
 
+  static const Rect _bgRect = Rect.fromLTWH(1.5, 1.5, 21.0, 21.0);
+  static final RRect _bgRRect =
+      RRect.fromRectAndRadius(_bgRect, const Radius.circular(5.6));
+  static final RRect _cameraRRect = RRect.fromRectAndRadius(
+    const Rect.fromLTWH(5.2, 5.2, 13.6, 13.6),
+    const Radius.circular(3.8),
+  );
+
   @override
   void paint(Canvas canvas, Size size) {
     final scale = size.width / 24.0;
     canvas.scale(scale, scale);
 
-    final rect = const Rect.fromLTWH(2, 2, 20, 20);
     final gradientPaint = Paint()
       ..shader = const RadialGradient(
-        center: Alignment(-0.8, 0.9),
-        radius: 1.2,
+        center: Alignment(-0.55, 1.05),
+        radius: 1.48,
+        stops: [0.0, 0.08, 0.45, 0.68, 0.96],
         colors: [
-          Color(0xFFFFE500),
-          Color(0xFFF75274),
-          Color(0xFFB425A6),
+          Color(0xFFFDF497),
+          Color(0xFFFDF497),
+          Color(0xFFFD5949),
+          Color(0xFFD6249F),
+          Color(0xFF285AEB),
         ],
-      ).createShader(rect)
+      ).createShader(_bgRect)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    // Fondo redondeado con degradado de Instagram
-    final bgRRect = RRect.fromRectAndRadius(rect, const Radius.circular(5.5));
-    canvas.drawRRect(bgRRect, gradientPaint);
+    canvas.drawRRect(_bgRRect, gradientPaint);
 
-    // Cámara interior blanca
-    final whitePaint = Paint()
+    final whiteStroke = Paint()
       ..color = const Color(0xFFFFFFFF)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.8
+      ..strokeWidth = 1.85
       ..isAntiAlias = true;
 
-    final camRRect = RRect.fromRectAndRadius(
-      const Rect.fromLTWH(5.5, 5.5, 13, 13),
-      const Radius.circular(3.5),
-    );
-    canvas.drawRRect(camRRect, whitePaint);
+    canvas.drawRRect(_cameraRRect, whiteStroke);
+    canvas.drawCircle(const Offset(12.0, 12.0), 3.35, whiteStroke);
 
-    // Círculo del lente
-    canvas.drawCircle(const Offset(12, 12), 3.2, whitePaint);
-
-    // Punto del flash
     final dotPaint = Paint()
       ..color = const Color(0xFFFFFFFF)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
-    canvas.drawCircle(const Offset(15.5, 8.5), 0.9, dotPaint);
+    canvas.drawCircle(const Offset(15.65, 8.35), 1.0, dotPaint);
   }
 
   @override

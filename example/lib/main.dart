@@ -98,7 +98,7 @@ class DemoHomeScreen extends StatelessWidget {
               _buildMenuCard(
                 context: context,
                 title: 'Catálogo de Iconos (NativeIcons)',
-                subtitle: '141 iconos interactivos — toca cualquiera para probar sus propiedades',
+                subtitle: '160 iconos interactivos — toca cualquiera para probar sus propiedades',
                 leadingWidget: NativeIcons.sparkles(size: 38),
                 onTap: () {
                   Navigator.push(

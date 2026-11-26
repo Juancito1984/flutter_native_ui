@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
 
-/// Icono vectorial oficial de X / Twitter.
+/// Icono vectorial oficial de X (anteriormente Twitter).
 class TwitterXIcon extends StatelessWidget {
   final double size;
   final Color? color;
@@ -29,6 +29,29 @@ class TwitterXIcon extends StatelessWidget {
 }
 
 class _TwitterXPainter extends CustomPainter {
+  // Trazado oficial de X con diagonal hueca interior (Simple Icons viewBox 24x24)
+  static final Path _xPath = Path()
+    ..fillType = PathFillType.evenOdd
+    ..moveTo(18.901, 1.153)
+    ..relativeLineTo(3.68, 0.0)
+    ..relativeLineTo(-8.04, 9.19)
+    ..lineTo(24.0, 22.846)
+    ..relativeLineTo(-7.406, 0.0)
+    ..relativeLineTo(-5.8, -7.584)
+    ..relativeLineTo(-6.638, 7.584)
+    ..lineTo(0.474, 22.846)
+    ..relativeLineTo(8.6, -9.83)
+    ..lineTo(0.0, 1.154)
+    ..relativeLineTo(7.594, 0.0)
+    ..relativeLineTo(5.243, 6.932)
+    ..close()
+    // Recorte interior de la diagonal principal
+    ..moveTo(17.61, 20.644)
+    ..relativeLineTo(2.039, 0.0)
+    ..lineTo(6.486, 3.24)
+    ..lineTo(4.298, 3.24)
+    ..close();
+
   final Color color;
 
   const _TwitterXPainter({required this.color});
@@ -43,22 +66,7 @@ class _TwitterXPainter extends CustomPainter {
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    final path = Path()
-      ..moveTo(18.24, 2.25)
-      ..lineTo(21.55, 2.25)
-      ..lineTo(14.32, 10.51)
-      ..lineTo(22.82, 21.75)
-      ..lineTo(16.16, 21.75)
-      ..lineTo(10.94, 14.93)
-      ..lineTo(4.97, 21.75)
-      ..lineTo(1.66, 21.75)
-      ..lineTo(9.39, 12.91)
-      ..lineTo(1.23, 2.25)
-      ..lineTo(8.06, 2.25)
-      ..lineTo(12.78, 8.49)
-      ..close();
-
-    canvas.drawPath(path, xPaint);
+    canvas.drawPath(_xPath, xPaint);
   }
 
   @override

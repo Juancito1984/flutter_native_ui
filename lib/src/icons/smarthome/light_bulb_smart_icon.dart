@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
@@ -46,6 +48,29 @@ class _LightBulbSmartIconPainter extends CustomPainter {
     required this.accentColor,
   });
 
+  // Perfectly symmetric bulb contour about x = 12.0.
+  static final Path _bulbPath = Path()
+    ..moveTo(9.0, 17.8)
+    ..lineTo(15.0, 17.8)
+    ..lineTo(15.0, 15.8)
+    ..cubicTo(17.8, 13.8, 18.8, 10.2, 17.2, 6.6)
+    ..cubicTo(15.6, 3.0, 8.4, 3.0, 6.8, 6.6)
+    ..cubicTo(5.2, 10.2, 6.2, 13.8, 9.0, 15.8)
+    ..close();
+
+  // Symmetric Wi-Fi signal waves centered at (12.0, 13.4).
+  static final Path _wifiArcsPath = Path()
+    ..addArc(
+      Rect.fromCircle(center: const Offset(12.0, 13.4), radius: 4.1),
+      -3 * math.pi / 4,
+      math.pi / 2,
+    )
+    ..addArc(
+      Rect.fromCircle(center: const Offset(12.0, 13.4), radius: 1.95),
+      -3 * math.pi / 4,
+      math.pi / 2,
+    );
+
   @override
   void paint(Canvas canvas, Size size) {
     final scale = size.width / 24.0;
@@ -62,28 +87,28 @@ class _LightBulbSmartIconPainter extends CustomPainter {
     final accentStroke = Paint()
       ..color = accentColor
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.8
+      ..strokeWidth = 1.45
       ..strokeCap = StrokeCap.round
       ..isAntiAlias = true;
 
-    // Bulb Contour
-    final bulbPath = Path()
-      ..moveTo(9.0, 18.0)
-      ..lineTo(15.0, 18.0)
-      ..lineTo(15.0, 16.0)
-      ..cubicTo(18.0, 14.0, 19.5, 10.0, 17.5, 6.5)
-      ..cubicTo(15.5, 3.0, 10.5, 3.0, 8.5, 6.5)
-      ..cubicTo(6.5, 10.0, 8.0, 14.0, 9.0, 16.0)
-      ..close();
-    canvas.drawPath(bulbPath, mainStroke);
+    final accentFill = Paint()
+      ..color = accentColor
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
 
-    // Base Lines
+    // Symmetric Bulb Contour
+    canvas.drawPath(_bulbPath, mainStroke);
+
+    // Symmetric Base Screw Line
     canvas.drawLine(
-        const Offset(10.0, 20.0), const Offset(14.0, 20.0), mainStroke);
+      const Offset(9.8, 20.4),
+      const Offset(14.2, 20.4),
+      mainStroke,
+    );
 
-    // Glowing Wi-Fi Waves Inside Filament (Golden Accent)
-    canvas.drawArc(const Rect.fromLTRB(10.0, 9.0, 14.0, 13.0), -2.8, 2.4, false,
-        accentStroke);
+    // Centered Smart Wi-Fi Waves & Node Inside Bulb
+    canvas.drawPath(_wifiArcsPath, accentStroke);
+    canvas.drawCircle(const Offset(12.0, 13.5), 0.78, accentFill);
   }
 
   @override

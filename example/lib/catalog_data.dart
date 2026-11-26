@@ -126,7 +126,7 @@ InspectorItem _brandIcon({
   );
 }
 
-/// Catálogo completo de los 141 iconos vectoriales con sus propiedades editables.
+/// Catálogo completo de los 160 iconos vectoriales con sus propiedades editables.
 final List<InspectorSection> iconCatalogSections = [
   InspectorSection(
     title: '🔧 Taller de Microsoldadura & Electrónica',
@@ -637,6 +637,149 @@ final List<InspectorSection> iconCatalogSections = [
     ],
   ),
   InspectorSection(
+    title: '🪙 Criptomonedas',
+    items: [
+      _brandIcon(
+        title: 'Bitcoin (BTC)',
+        method: 'bitcoin',
+        category: 'Criptomonedas',
+        previewSize: 38,
+        factory: NativeIcons.bitcoin,
+      ),
+      _brandIcon(
+        title: 'Tether (USDT)',
+        method: 'tetherUsdt',
+        category: 'Criptomonedas',
+        previewSize: 38,
+        factory: NativeIcons.tetherUsdt,
+      ),
+      _brandIcon(
+        title: 'USD Coin (USDC)',
+        method: 'usdc',
+        category: 'Criptomonedas',
+        previewSize: 38,
+        factory: NativeIcons.usdc,
+      ),
+      _brandIcon(
+        title: 'Ethereum (ETH)',
+        method: 'ethereum',
+        category: 'Criptomonedas',
+        previewSize: 38,
+        factory: NativeIcons.ethereum,
+      ),
+      _brandIcon(
+        title: 'Solana (SOL)',
+        method: 'solana',
+        category: 'Criptomonedas',
+        previewSize: 38,
+        factory: NativeIcons.solana,
+      ),
+      _brandIcon(
+        title: 'Binance (BNB)',
+        method: 'binance',
+        category: 'Criptomonedas',
+        previewSize: 38,
+        factory: NativeIcons.binance,
+      ),
+      _brandIcon(
+        title: 'TRON (TRX)',
+        method: 'tronTrx',
+        category: 'Criptomonedas',
+        previewSize: 38,
+        factory: NativeIcons.tronTrx,
+      ),
+      _brandIcon(
+        title: 'Litecoin (LTC)',
+        method: 'litecoin',
+        category: 'Criptomonedas',
+        previewSize: 38,
+        factory: NativeIcons.litecoin,
+      ),
+    ],
+  ),
+  InspectorSection(
+    title: '🇧🇴 Billeteras Virtuales (Bolivia)',
+    items: [
+      _brandIcon(
+        title: 'Yape Bolivia',
+        method: 'yapeBolivia',
+        category: 'Billeteras Virtuales (Bolivia)',
+        previewSize: 38,
+        factory: NativeIcons.yapeBolivia,
+      ),
+      _brandIcon(
+        title: 'Tigo Money',
+        method: 'tigoMoney',
+        category: 'Billeteras Virtuales (Bolivia)',
+        previewSize: 38,
+        factory: NativeIcons.tigoMoney,
+      ),
+      _brandIcon(
+        title: 'Yolo Pago',
+        method: 'yoloPago',
+        category: 'Billeteras Virtuales (Bolivia)',
+        previewSize: 38,
+        factory: NativeIcons.yoloPago,
+      ),
+      _brandIcon(
+        title: 'altoke',
+        method: 'altoke',
+        category: 'Billeteras Virtuales (Bolivia)',
+        previewSize: 38,
+        factory: NativeIcons.altoke,
+      ),
+      _brandIcon(
+        title: 'Yasta',
+        method: 'yasta',
+        category: 'Billeteras Virtuales (Bolivia)',
+        previewSize: 38,
+        factory: NativeIcons.yasta,
+      ),
+      _brandIcon(
+        title: 'Bille BNB',
+        method: 'billeBnb',
+        category: 'Billeteras Virtuales (Bolivia)',
+        previewSize: 38,
+        factory: NativeIcons.billeBnb,
+      ),
+      _brandIcon(
+        title: 'Koin BMSC',
+        method: 'koinBmsc',
+        category: 'Billeteras Virtuales (Bolivia)',
+        previewSize: 38,
+        factory: NativeIcons.koinBmsc,
+      ),
+      _brandIcon(
+        title: 'Movilink',
+        method: 'movilink',
+        category: 'Billeteras Virtuales (Bolivia)',
+        previewSize: 38,
+        factory: NativeIcons.movilink,
+      ),
+      _brandIcon(
+        title: 'Takenos',
+        method: 'takenos',
+        category: 'Billeteras Virtuales (Bolivia)',
+        previewSize: 38,
+        factory: NativeIcons.takenos,
+      ),
+      _brandIcon(
+        title: 'Meru',
+        method: 'meru',
+        category: 'Billeteras Virtuales (Bolivia)',
+        previewSize: 38,
+        factory: NativeIcons.meru,
+      ),
+      _brandIcon(
+        title: 'RedotPay',
+        method: 'redotPay',
+        category: 'Billeteras Virtuales (Bolivia)',
+        previewSize: 38,
+        factory: NativeIcons.redotPay,
+      ),
+    ],
+  ),
+  InspectorSection(
     title: '🏗️ Ingeniería y Construcción',
     items: [
       _biToneIcon(
@@ -988,7 +1131,7 @@ final List<InspectorSection> iconCatalogSections = [
         factory: NativeIcons.piggyBank,
       ),
       _biToneIcon(
-        title: 'Bitcoin',
+        title: 'Binance',
         method: 'bitcoinCrypto',
         category: 'Finanzas y Cripto',
         factory: NativeIcons.bitcoinCrypto,

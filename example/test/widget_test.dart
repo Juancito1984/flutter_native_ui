@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  test('Catalog contains all 141 icons and 48 animations', () {
+  test('Catalog contains all 160 icons and 48 animations', () {
     final totalIcons = iconCatalogSections.fold<int>(
       0,
       (sum, section) => sum + section.items.length,
@@ -14,7 +14,7 @@ void main() {
       0,
       (sum, section) => sum + section.items.length,
     );
-    expect(totalIcons, 141);
+    expect(totalIcons, 160);
     expect(totalAnimations, 48);
   });
 
@@ -38,7 +38,7 @@ void main() {
       await tester.tap(find.text('Catálogo de Iconos (NativeIcons)'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('Catálogo NativeIcons (141 Iconos)'), findsOneWidget);
+      expect(find.text('Catálogo NativeIcons (160 Iconos)'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       // Tap an icon to open ComponentInspectorScreen

@@ -1,7 +1,14 @@
 ## 1.4.0
 
-* **Gran Expansión de Catálogo (+40 Iconos Vectoriales y +13 Animaciones 60–120 FPS)**:
-  - El catálogo total alcanza **141 iconos vectoriales nativos** en **22 categorías de industria** y **48 animaciones nativas** con arquitectura **0 rebuilds por frame**, 100 % basadas en `package:flutter/widgets.dart`, soporte automático Claro/Oscuro vía `NativeUiTheme`, `semanticLabel` y respeto por `MediaQuery.disableAnimationsOf`.
+* **Gran Expansión de Catálogo (+59 Iconos Vectoriales y +13 Animaciones 60–120 FPS)**:
+  - El catálogo total alcanza **160 iconos vectoriales nativos** en **24 categorías de industria** y **48 animaciones nativas** con arquitectura **0 rebuilds por frame**, 100 % basadas en `package:flutter/widgets.dart`, soporte automático Claro/Oscuro vía `NativeUiTheme`, `semanticLabel` y respeto por `MediaQuery.disableAnimationsOf`.
+* **Nueva Categoría `crypto` — Criptomonedas Populares de Pago (8 Iconos Oficiales)**:
+  - `BitcoinIcon` (`bitcoin`), `TetherUsdtIcon` (`tetherUsdt`), `UsdcIcon` (`usdc`), `EthereumIcon` (`ethereum`), `SolanaIcon` (`solana`), `BinanceIcon` (`binance` — moneda oficial BNB Chain), `TronTrxIcon` (`tronTrx`) y `LitecoinIcon` (`litecoin`).
+* **Nueva Categoría `wallets` — Billeteras Virtuales de Bolivia & Fintech (11 Iconos Oficiales)**:
+  - `YapeBoliviaIcon` (`yapeBolivia`), `TigoMoneyIcon` (`tigoMoney`), `YoloPagoIcon` (`yoloPago`), `AltokeIcon` (`altoke`), `YastaIcon` (`yasta`), `BilleBnbIcon` (`billeBnb`), `KoinBmscIcon` (`koinBmsc`), `MovilinkIcon` (`movilink`), `TakenosIcon` (`takenos`), `MeruIcon` (`meru`) y `RedotPayIcon` (`redotPay`).
+* **Auditoría Visual Completa y Fidelidad de Marcas / Simetría**:
+  - Reconstrucción vectorial fiel al diseño oficial en redes sociales (`AppleIcon`, `FacebookIcon`, `InstagramIcon`, `LinkedinIcon`, `TiktokIcon`, `TwitterXIcon`, `WhatsappIcon`, `YoutubeIcon`), pasarelas de pago (`VisaIcon`, `MastercardIcon`, `PaypalIcon`) y nube (`FirebaseIcon`, `FirestoreIcon`, `FirebaseAuthIcon`).
+  - Corrección de simetría exacta en `LightBulbSmartIcon` y mejoras geométricas en `BitcoinCryptoIcon` (emblema Binance), `PiggyBankIcon`, `BrainAiIcon`, `FlameKcalIcon`, `TractorIcon`, `SoccerPlayerIcon`, `DeliveryMotorcycleIcon` y `NativeFlightTakeoff`.
 * **Bloque Transversal de Sucursales, Caja y Pagos en Efectivo / QR (`business`)**:
   - **7 nuevos iconos**: `StoreBranchIcon` (`storeBranch`), `CashRegisterIcon` (`cashRegister`), `QrPaymentIcon` (`qrPayment`), `CashPaymentIcon` (`cashPayment`), `ThermalPrinterIcon` (`thermalPrinter`), `RoleUserShieldIcon` (`roleUserShield`) y `ExportReportPdfIcon` (`exportReportPdf`).
   - **2 nuevas animaciones**: `NativeQrPaymentScan` (`qrPaymentScan`) y `NativeReceiptPrint` (`receiptPrint`).
@@ -21,7 +28,7 @@
   - **3 nuevos iconos**: `PasskeyIcon` (`passkey`), `AiVoiceMicIcon` (`aiVoiceMic`) y `AiSearchSparkleIcon` (`aiSearchSparkle`).
   - **1 nueva animación**: `NativeEmptyStateFloat` (`emptyStateFloat`).
 * **Tests, App de Ejemplo (`material_ui`) y Documentación**:
-  - Cobertura de pruebas ampliada a los **141 iconos** (Claro/Oscuro y modo puro `widgets.dart`) y las **48 animaciones** (verificando 0 `AnimatedBuilder`).
+  - Cobertura de pruebas ampliada a los **160 iconos** (Claro/Oscuro y modo puro `widgets.dart`) y las **48 animaciones** (verificando 0 `AnimatedBuilder`).
   - App de ejemplo `example/` y documentación bilingüe (`README.md`, `doc/es/`, `doc/en/`) actualizadas con todos los nuevos componentes.
 
 ## 1.3.0

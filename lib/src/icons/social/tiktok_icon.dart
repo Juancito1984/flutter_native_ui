@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// Icono vectorial oficial de TikTok.
+/// Icono vectorial oficial de TikTok (tricolor cian, magenta y blanco).
 class TikTokIcon extends StatelessWidget {
   final double size;
 
@@ -23,6 +23,39 @@ class TikTokIcon extends StatelessWidget {
 }
 
 class _TikTokIconPainter extends CustomPainter {
+  static final RRect _bgRRect = RRect.fromRectAndRadius(
+    const Rect.fromLTWH(0.0, 0.0, 24.0, 24.0),
+    const Radius.circular(5.2),
+  );
+
+  // Nota musical oficial de TikTok en viewBox 24x24
+  static final Path _notePath = Path()
+    ..moveTo(12.525, 0.02)
+    ..relativeCubicTo(1.31, -0.02, 2.61, -0.01, 3.91, -0.02)
+    ..relativeCubicTo(0.08, 1.53, 0.63, 3.09, 1.75, 4.17)
+    ..relativeCubicTo(1.12, 1.11, 2.7, 1.62, 4.24, 1.79)
+    ..relativeLineTo(0.0, 4.03)
+    ..relativeCubicTo(-1.44, -0.05, -2.89, -0.35, -4.2, -0.97)
+    ..relativeCubicTo(-0.57, -0.26, -1.1, -0.59, -1.62, -0.93)
+    ..relativeCubicTo(-0.01, 2.92, 0.01, 5.84, -0.02, 8.75)
+    ..relativeCubicTo(-0.08, 1.4, -0.54, 2.79, -1.35, 3.94)
+    ..relativeCubicTo(-1.31, 1.92, -3.58, 3.17, -5.91, 3.21)
+    ..relativeCubicTo(-1.43, 0.08, -2.86, -0.31, -4.08, -1.03)
+    ..relativeCubicTo(-2.02, -1.19, -3.44, -3.37, -3.65, -5.71)
+    ..relativeCubicTo(-0.02, -0.5, -0.03, -1.0, -0.01, -1.49)
+    ..relativeCubicTo(0.18, -1.9, 1.12, -3.72, 2.58, -4.96)
+    ..relativeCubicTo(1.66, -1.44, 3.98, -2.13, 6.15, -1.72)
+    ..relativeCubicTo(0.02, 1.48, -0.04, 2.96, -0.04, 4.44)
+    ..relativeCubicTo(-0.99, -0.32, -2.15, -0.23, -3.02, 0.37)
+    ..relativeCubicTo(-0.63, 0.41, -1.11, 1.04, -1.36, 1.75)
+    ..relativeCubicTo(-0.21, 0.51, -0.15, 1.07, -0.14, 1.61)
+    ..relativeCubicTo(0.24, 1.64, 1.82, 3.02, 3.5, 2.87)
+    ..relativeCubicTo(1.12, -0.01, 2.19, -0.66, 2.77, -1.61)
+    ..relativeCubicTo(0.19, -0.33, 0.4, -0.67, 0.41, -1.06)
+    ..relativeCubicTo(0.1, -1.79, 0.06, -3.57, 0.07, -5.36)
+    ..relativeCubicTo(0.01, -4.03, -0.01, -8.05, 0.02, -12.07)
+    ..close();
+
   const _TikTokIconPainter();
 
   @override
@@ -35,17 +68,15 @@ class _TikTokIconPainter extends CustomPainter {
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        const Rect.fromLTWH(0, 0, 24, 24),
-        const Radius.circular(5),
-      ),
-      bgPaint,
-    );
+    canvas.drawRRect(_bgRRect, bgPaint);
 
-    // Cyan cyan/blue layer
     final cyanPaint = Paint()
-      ..color = const Color(0xFF00F2FE)
+      ..color = const Color(0xFF25F4EE)
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+
+    final pinkPaint = Paint()
+      ..color = const Color(0xFFFE2C55)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
@@ -54,29 +85,23 @@ class _TikTokIconPainter extends CustomPainter {
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    final path = Path()
-      ..moveTo(12.5, 3.0)
-      ..lineTo(12.5, 13.5)
-      ..cubicTo(12.5, 16.0, 10.5, 18.0, 8.0, 18.0)
-      ..cubicTo(5.5, 18.0, 3.5, 16.0, 3.5, 13.5)
-      ..cubicTo(3.5, 11.0, 5.5, 9.0, 8.0, 9.0)
-      ..lineTo(8.0, 11.5)
-      ..cubicTo(6.9, 11.5, 6.0, 12.4, 6.0, 13.5)
-      ..cubicTo(6.0, 14.6, 6.9, 15.5, 8.0, 15.5)
-      ..cubicTo(9.1, 15.5, 10.0, 14.6, 10.0, 13.5)
-      ..lineTo(10.0, 3.0)
-      ..lineTo(12.5, 3.0)
-      ..cubicTo(12.5, 5.5, 14.5, 7.5, 17.0, 7.5)
-      ..lineTo(17.0, 5.0)
-      ..cubicTo(15.2, 5.0, 13.7, 3.9, 13.1, 2.5)
-      ..close();
+    // Centrar la nota oficial con sus 3 capas desplazadas (cian, magenta, blanco)
+    canvas.save();
+    canvas.translate(3.3, 3.1);
+    canvas.scale(0.73, 0.73);
 
     canvas.save();
-    canvas.translate(-0.6, 0.4);
-    canvas.drawPath(path, cyanPaint);
+    canvas.translate(-1.05, -0.8);
+    canvas.drawPath(_notePath, cyanPaint);
     canvas.restore();
 
-    canvas.drawPath(path, whitePaint);
+    canvas.save();
+    canvas.translate(1.05, 0.8);
+    canvas.drawPath(_notePath, pinkPaint);
+    canvas.restore();
+
+    canvas.drawPath(_notePath, whitePaint);
+    canvas.restore();
   }
 
   @override

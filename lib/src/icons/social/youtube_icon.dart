@@ -25,6 +25,49 @@ class YouTubeIcon extends StatelessWidget {
 class _YouTubeIconPainter extends CustomPainter {
   const _YouTubeIconPainter();
 
+  // Official YouTube logomark geometry (24x24 viewBox).
+  static final Path _bgPath = Path()
+    ..moveTo(23.498, 6.186)
+    ..arcToPoint(
+      const Offset(21.376, 4.05),
+      radius: const Radius.circular(3.016),
+      largeArc: false,
+      clockwise: false,
+    )
+    ..cubicTo(19.505, 3.545, 12.0, 3.545, 12.0, 3.545)
+    ..cubicTo(12.0, 3.545, 4.495, 3.545, 2.623, 4.05)
+    ..arcToPoint(
+      const Offset(0.502, 6.186),
+      radius: const Radius.circular(3.017),
+      largeArc: false,
+      clockwise: false,
+    )
+    ..cubicTo(0.0, 8.07, 0.0, 12.0, 0.0, 12.0)
+    ..cubicTo(0.0, 12.0, 0.0, 15.93, 0.502, 17.814)
+    ..arcToPoint(
+      const Offset(2.624, 19.95),
+      radius: const Radius.circular(3.016),
+      largeArc: false,
+      clockwise: false,
+    )
+    ..cubicTo(4.495, 20.455, 12.0, 20.455, 12.0, 20.455)
+    ..cubicTo(12.0, 20.455, 19.505, 20.455, 21.377, 19.95)
+    ..arcToPoint(
+      const Offset(23.499, 17.814),
+      radius: const Radius.circular(3.015),
+      largeArc: false,
+      clockwise: false,
+    )
+    ..cubicTo(24.0, 15.93, 24.0, 12.0, 24.0, 12.0)
+    ..cubicTo(24.0, 12.0, 24.0, 8.07, 23.498, 6.186)
+    ..close();
+
+  static final Path _playPath = Path()
+    ..moveTo(9.545, 15.568)
+    ..lineTo(9.545, 8.432)
+    ..lineTo(15.818, 12.0)
+    ..close();
+
   @override
   void paint(Canvas canvas, Size size) {
     final scale = size.width / 24.0;
@@ -35,36 +78,13 @@ class _YouTubeIconPainter extends CustomPainter {
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    final bgPath = Path()
-      ..moveTo(23.5, 6.2)
-      ..cubicTo(23.2, 5.1, 22.4, 4.3, 21.3, 4.0)
-      ..cubicTo(19.4, 3.5, 12.0, 3.5, 12.0, 3.5)
-      ..cubicTo(12.0, 3.5, 4.6, 3.5, 2.7, 4.0)
-      ..cubicTo(1.6, 4.3, 0.8, 5.1, 0.5, 6.2)
-      ..cubicTo(0.0, 8.1, 0.0, 12.0, 0.0, 12.0)
-      ..cubicTo(0.0, 12.0, 0.0, 15.9, 0.5, 17.8)
-      ..cubicTo(0.8, 18.9, 1.6, 19.7, 2.7, 20.0)
-      ..cubicTo(4.6, 20.5, 12.0, 20.5, 12.0, 20.5)
-      ..cubicTo(12.0, 20.5, 19.4, 20.5, 21.3, 20.0)
-      ..cubicTo(22.4, 19.7, 23.2, 18.9, 23.5, 17.8)
-      ..cubicTo(24.0, 15.9, 24.0, 12.0, 24.0, 12.0)
-      ..cubicTo(24.0, 12.0, 24.0, 8.1, 23.5, 6.2)
-      ..close();
-
-    canvas.drawPath(bgPath, bgPaint);
-
     final playPaint = Paint()
       ..color = const Color(0xFFFFFFFF)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    final playPath = Path()
-      ..moveTo(9.6, 15.5)
-      ..lineTo(15.8, 12.0)
-      ..lineTo(9.6, 8.5)
-      ..close();
-
-    canvas.drawPath(playPath, playPaint);
+    canvas.drawPath(_bgPath, bgPaint);
+    canvas.drawPath(_playPath, playPaint);
   }
 
   @override

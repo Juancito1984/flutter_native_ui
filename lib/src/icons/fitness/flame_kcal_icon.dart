@@ -46,41 +46,50 @@ class _FlameKcalIconPainter extends CustomPainter {
     required this.accentColor,
   });
 
+  static final Path _outerFlamePath = Path()
+    ..moveTo(12.4, 2.5)
+    ..cubicTo(16.8, 6.5, 19.2, 10.2, 19.2, 14.0)
+    ..cubicTo(19.2, 18.2, 16.0, 21.3, 12.0, 21.3)
+    ..cubicTo(8.0, 21.3, 4.8, 18.2, 4.8, 14.0)
+    ..cubicTo(4.8, 11.2, 6.2, 8.6, 8.2, 6.8)
+    ..cubicTo(8.0, 8.4, 8.8, 9.6, 9.8, 10.0)
+    ..cubicTo(9.4, 7.2, 10.6, 4.5, 12.4, 2.5)
+    ..close();
+
+  static final Path _innerFlamePath = Path()
+    ..moveTo(12.2, 11.0)
+    ..cubicTo(14.3, 13.0, 15.2, 14.8, 15.2, 16.4)
+    ..cubicTo(15.2, 18.4, 13.8, 19.7, 12.0, 19.7)
+    ..cubicTo(10.2, 19.7, 8.8, 18.4, 8.8, 16.4)
+    ..cubicTo(8.8, 14.6, 10.2, 12.8, 12.2, 11.0)
+    ..close();
+
   @override
   void paint(Canvas canvas, Size size) {
     final scale = size.width / 24.0;
     canvas.scale(scale, scale);
 
-    final outerFlamePaint = Paint()
+    final outerFillPaint = Paint()
+      ..color = primaryColor.withValues(alpha: 0.14)
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+
+    final outerStrokePaint = Paint()
       ..color = primaryColor
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.8
+      ..strokeWidth = 1.85
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
       ..isAntiAlias = true;
 
-    final innerFlamePaint = Paint()
+    final innerFillPaint = Paint()
       ..color = accentColor
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    // Outer Flame Contour
-    final flamePath = Path()
-      ..moveTo(12.0, 3.0)
-      ..cubicTo(14.0, 7.0, 18.0, 8.5, 18.0, 13.5)
-      ..cubicTo(18.0, 17.5, 15.5, 20.5, 12.0, 20.5)
-      ..cubicTo(8.5, 20.5, 6.0, 17.5, 6.0, 13.5)
-      ..cubicTo(6.0, 10.0, 9.0, 7.5, 10.0, 5.0)
-      ..cubicTo(10.5, 8.0, 13.0, 9.5, 13.0, 11.5);
-    canvas.drawPath(flamePath, outerFlamePaint);
-
-    // Inner Core Flame (Vibrant Golden Accent)
-    final innerPath = Path()
-      ..moveTo(12.0, 11.5)
-      ..cubicTo(10.0, 12.5, 9.0, 14.5, 10.5, 17.0)
-      ..cubicTo(12.0, 19.0, 14.0, 17.5, 14.0, 15.5)
-      ..close();
-    canvas.drawPath(innerPath, innerFlamePaint);
+    canvas.drawPath(_outerFlamePath, outerFillPaint);
+    canvas.drawPath(_innerFlamePath, innerFillPaint);
+    canvas.drawPath(_outerFlamePath, outerStrokePaint);
   }
 
   @override

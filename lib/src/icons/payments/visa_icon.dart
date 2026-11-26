@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// Icono vectorial de VISA.
+/// Icono vectorial oficial de VISA.
 class VisaIcon extends StatelessWidget {
   final double size;
 
@@ -23,6 +23,82 @@ class VisaIcon extends StatelessWidget {
 }
 
 class _VisaIconPainter extends CustomPainter {
+  static final RRect _cardRRect = RRect.fromRectAndRadius(
+    const Rect.fromLTWH(0.0, 4.0, 24.0, 16.0),
+    const Radius.circular(3.0),
+  );
+
+  // Trazado oficial del logotipo wordmark "VISA" en viewBox 24x24
+  static final Path _visaWordmarkPath = Path()
+    ..fillType = PathFillType.evenOdd
+    // V
+    ..moveTo(9.112, 8.262)
+    ..lineTo(5.97, 15.758)
+    ..lineTo(3.92, 15.758)
+    ..lineTo(2.374, 9.775)
+    ..relativeCubicTo(-0.094, -0.368, -0.175, -0.503, -0.461, -0.658)
+    ..cubicTo(1.447, 8.864, 0.677, 8.627, 0.0, 8.479)
+    ..relativeLineTo(0.046, -0.217)
+    ..relativeLineTo(3.3, 0.0)
+    ..relativeArcToPoint(
+      const Offset(0.894, 0.764),
+      radius: const Radius.circular(0.904),
+      clockwise: true,
+    )
+    ..relativeLineTo(0.817, 4.338)
+    ..relativeLineTo(2.018, -5.102)
+    ..close()
+    // S
+    ..moveTo(17.145, 13.311)
+    ..relativeCubicTo(0.008, -1.979, -2.736, -2.088, -2.717, -2.972)
+    ..relativeCubicTo(0.006, -0.269, 0.262, -0.555, 0.822, -0.628)
+    ..relativeArcToPoint(
+      const Offset(1.913, 0.336),
+      radius: const Radius.circular(3.66),
+      clockwise: true,
+    )
+    ..relativeLineTo(0.34, -1.59)
+    ..relativeArcToPoint(
+      const Offset(-1.814, -0.333),
+      radius: const Radius.circular(5.207),
+      clockwise: false,
+    )
+    ..relativeCubicTo(-1.917, 0.0, -3.266, 1.02, -3.278, 2.479)
+    ..relativeCubicTo(-0.012, 1.079, 0.963, 1.68, 1.698, 2.04)
+    ..relativeCubicTo(0.756, 0.367, 1.01, 0.603, 1.006, 0.931)
+    ..relativeCubicTo(-0.005, 0.504, -0.602, 0.725, -1.16, 0.734)
+    ..relativeCubicTo(-0.975, 0.015, -1.54, -0.263, -1.992, -0.473)
+    ..relativeLineTo(-0.351, 1.642)
+    ..relativeCubicTo(0.453, 0.208, 1.289, 0.39, 2.156, 0.398)
+    ..relativeCubicTo(2.037, 0.0, 3.37, -1.006, 3.377, -2.564)
+    ..close()
+    // A (contorno exterior)
+    ..moveTo(22.206, 15.758)
+    ..lineTo(24.0, 15.758)
+    ..relativeLineTo(-1.565, -7.496)
+    ..relativeLineTo(-1.656, 0.0)
+    ..relativeArcToPoint(
+      const Offset(-0.826, 0.55),
+      radius: const Radius.circular(0.883),
+      clockwise: false,
+    )
+    ..relativeLineTo(-2.909, 6.946)
+    ..relativeLineTo(2.036, 0.0)
+    ..relativeLineTo(0.405, -1.12)
+    ..relativeLineTo(2.488, 0.0)
+    ..close()
+    // A (triángulo interior)
+    ..moveTo(20.043, 13.102)
+    ..relativeLineTo(1.02, -2.815)
+    ..relativeLineTo(0.588, 2.815)
+    ..close()
+    // I
+    ..moveTo(11.883, 8.262)
+    ..relativeLineTo(-1.603, 7.496)
+    ..lineTo(8.34, 15.758)
+    ..relativeLineTo(1.605, -7.496)
+    ..close();
+
   const _VisaIconPainter();
 
   @override
@@ -31,69 +107,23 @@ class _VisaIconPainter extends CustomPainter {
     canvas.scale(scale, scale);
 
     final bgPaint = Paint()
-      ..color = const Color(0xFF1A1F71)
+      ..color = const Color(0xFF1434CB)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        const Rect.fromLTWH(0, 4, 24, 16),
-        const Radius.circular(3),
-      ),
-      bgPaint,
-    );
+    canvas.drawRRect(_cardRRect, bgPaint);
 
     final textPaint = Paint()
       ..color = const Color(0xFFFFFFFF)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    final yellowPaint = Paint()
-      ..color = const Color(0xFFF79E1B)
-      ..style = PaintingStyle.fill
-      ..isAntiAlias = true;
-
-    // V
-    final vPath = Path()
-      ..moveTo(4.2, 8.0)
-      ..lineTo(6.2, 16.0)
-      ..lineTo(8.0, 16.0)
-      ..lineTo(10.5, 8.0)
-      ..lineTo(8.8, 8.0)
-      ..lineTo(7.2, 13.8)
-      ..lineTo(5.6, 8.0)
-      ..close();
-    canvas.drawPath(vPath, textPaint);
-
-    // Accent on V
-    final accPath = Path()
-      ..moveTo(4.2, 8.0)
-      ..lineTo(3.0, 8.0)
-      ..lineTo(4.8, 11.5)
-      ..close();
-    canvas.drawPath(accPath, yellowPaint);
-
-    // I
-    canvas.drawRect(const Rect.fromLTWH(11.0, 8.0, 1.8, 8.0), textPaint);
-
-    // S
-    final sPath = Path()
-      ..moveTo(15.8, 9.8)
-      ..cubicTo(15.2, 9.4, 14.4, 9.2, 13.8, 9.4)
-      ..cubicTo(13.2, 9.6, 13.0, 10.1, 13.2, 10.6)
-      ..cubicTo(13.4, 11.2, 14.2, 11.5, 14.8, 11.8)
-      ..cubicTo(15.8, 12.3, 16.4, 13.0, 16.2, 14.2)
-      ..cubicTo(16.0, 15.4, 14.6, 16.2, 13.2, 16.0)
-      ..cubicTo(12.4, 15.8, 11.8, 15.4, 11.2, 14.8)
-      ..lineTo(12.0, 13.6)
-      ..cubicTo(12.6, 14.2, 13.2, 14.6, 13.8, 14.6)
-      ..cubicTo(14.4, 14.6, 14.8, 14.2, 14.8, 13.7)
-      ..cubicTo(14.8, 13.2, 14.2, 12.8, 13.5, 12.5)
-      ..cubicTo(12.6, 12.0, 12.0, 11.4, 12.0, 10.4)
-      ..cubicTo(12.0, 9.2, 13.2, 8.0, 14.8, 8.0)
-      ..cubicTo(15.5, 8.0, 16.2, 8.3, 16.8, 8.8)
-      ..close();
-    canvas.drawPath(sPath, textPaint);
+    // Centrar wordmark oficial "VISA" con margen limpio dentro de la tarjeta
+    canvas.save();
+    canvas.translate(2.16, 2.16);
+    canvas.scale(0.82, 0.82);
+    canvas.drawPath(_visaWordmarkPath, textPaint);
+    canvas.restore();
   }
 
   @override

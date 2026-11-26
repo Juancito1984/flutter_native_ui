@@ -1,6 +1,6 @@
 # 🎯 Native Vector Icons Guide
 
-The **`flutter_native_ui_nyk`** package features **141 native vector icons** drawn programmatically via `CustomPainter`. By eliminating external SVG files and custom icon fonts, they deliver **zero runtime parsing overhead**, minimal app footprint, and perfect clarity at any display scale.
+The **`flutter_native_ui_nyk`** package features **160 native vector icons** drawn programmatically via `CustomPainter`. By eliminating external SVG files and custom icon fonts, they deliver **zero runtime parsing overhead**, minimal app footprint, and perfect clarity at any display scale.
 
 ---
 
@@ -17,7 +17,7 @@ All vector icons accept the following standard parameters:
 
 ---
 
-## 📂 Complete Category Catalog (141 Icons / 22 Categories)
+## 📂 Complete Category Catalog (160 Icons / 24 Categories)
 
 ### 1. 👥 Business, Branches, Clients & POS/QR Payments (`business`)
 | Icon | Dart Class | NativeIcons Method | Description |
@@ -247,6 +247,33 @@ All vector icons accept the following standard parameters:
 | ⛽ | `FuelGasIcon` | Gas station pump icon. |
 | ⏱️ | `SpeedometerIcon` | Speedometer gauge icon. |
 | 🔑 | `CarKeyIcon` | Car key icon. |
+
+### 23. 🪙 Payment Cryptocurrencies (`crypto`)
+| Icon | Dart Class | NativeIcons Method | Description |
+| :--- | :--- | :--- | :--- |
+| ₿ | `BitcoinIcon` | `NativeIcons.bitcoin(...)` | Official Bitcoin (BTC) circular vector icon. |
+| ₮ | `TetherUsdtIcon` | `NativeIcons.tetherUsdt(...)` | Official Tether (USDT) emerald circular vector icon. |
+| 💲 | `UsdcIcon` | `NativeIcons.usdc(...)` | Official USD Coin (USDC) blue circular vector icon. |
+| ◆ | `EthereumIcon` | `NativeIcons.ethereum(...)` | Official Ethereum (ETH) multi-faceted diamond icon. |
+| ≋ | `SolanaIcon` | `NativeIcons.solana(...)` | Official Solana (SOL) dark circular gradient bars icon. |
+| ⬡ | `BinanceIcon` | `NativeIcons.binance(...)` | Official BNB (BNB Chain) golden circular hexagon icon. |
+| ⟁ | `TronTrxIcon` | `NativeIcons.tronTrx(...)` | Official TRON (TRX) crimson circular vector icon. |
+| Ł | `LitecoinIcon` | `NativeIcons.litecoin(...)` | Official Litecoin (LTC) blue circular vector icon. |
+
+### 24. 🇧🇴 Digital Wallets — Bolivia & Fintech (`wallets`)
+| Icon | Dart Class | NativeIcons Method | Description |
+| :--- | :--- | :--- | :--- |
+| 💜 | `YapeBoliviaIcon` | `NativeIcons.yapeBolivia(...)` | Official Yape Bolivia (BCP) vector icon with tricolor tab & `Bs` bubble. |
+| 💙 | `TigoMoneyIcon` | `NativeIcons.tigoMoney(...)` | Official Tigo Money Bolivia vector icon. |
+| 🟣 | `YoloPagoIcon` | `NativeIcons.yoloPago(...)` | Official Yolo Pago (Banco Ganadero) vector icon. |
+| 🟠 | `AltokeIcon` | `NativeIcons.altoke(...)` | Official altoke (BancoSol) vector icon. |
+| 🟢 | `YastaIcon` | `NativeIcons.yasta(...)` | Official Yasta (Banco Unión) vector icon. |
+| 💚 | `BilleBnbIcon` | `NativeIcons.billeBnb(...)` | Official Bille BNB (Banco Nacional de Bolivia) vector icon. |
+| ⚜️ | `KoinBmscIcon` | `NativeIcons.koinBmsc(...)` | Official Koin (Banco Mercantil Santa Cruz) vector icon. |
+| 📡 | `MovilinkIcon` | `NativeIcons.movilink(...)` | Official Movilink (Linkser) contactless wallet icon. |
+| 🟪 | `TakenosIcon` | `NativeIcons.takenos(...)` | Official Takenos digital wallet icon. |
+| 〰️ | `MeruIcon` | `NativeIcons.meru(...)` | Official Meru digital wallet icon. |
+| 🔴 | `RedotPayIcon` | `NativeIcons.redotPay(...)` | Official RedotPay crypto card & wallet icon. |
 
 ---
 

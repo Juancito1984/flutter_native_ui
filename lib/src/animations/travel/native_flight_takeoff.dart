@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
@@ -89,24 +91,25 @@ class _NativeFlightTakeoffState extends State<NativeFlightTakeoff>
 }
 
 class _FlightTakeoffPainter extends CustomPainter {
+  // Sleek jetliner silhouette pointing straight UP (-y) in local space.
   static final Path _planePath = Path()
-    ..moveTo(0, -6)
-    ..cubicTo(1.5, -6, 2, -4, 2, -1)
-    ..lineTo(7, 2)
-    ..lineTo(7, 4)
-    ..lineTo(2, 3)
-    ..lineTo(2, 5)
-    ..lineTo(4, 7)
-    ..lineTo(4, 8)
-    ..lineTo(0, 7)
-    ..lineTo(-4, 8)
-    ..lineTo(-4, 7)
-    ..lineTo(-2, 5)
-    ..lineTo(-2, 3)
-    ..lineTo(-7, 4)
-    ..lineTo(-7, 2)
-    ..lineTo(-2, -1)
-    ..cubicTo(-2, -4, -1.5, -6, 0, -6)
+    ..moveTo(0.0, -5.6)
+    ..cubicTo(1.0, -5.6, 1.35, -4.0, 1.35, -1.6)
+    ..lineTo(6.2, 1.4)
+    ..lineTo(6.2, 2.7)
+    ..lineTo(1.35, 1.3)
+    ..lineTo(1.2, 3.8)
+    ..lineTo(3.0, 5.1)
+    ..lineTo(3.0, 6.0)
+    ..lineTo(0.0, 5.1)
+    ..lineTo(-3.0, 6.0)
+    ..lineTo(-3.0, 5.1)
+    ..lineTo(-1.2, 3.8)
+    ..lineTo(-1.35, 1.3)
+    ..lineTo(-6.2, 2.7)
+    ..lineTo(-6.2, 1.4)
+    ..lineTo(-1.35, -1.6)
+    ..cubicTo(-1.35, -4.0, -1.0, -5.6, 0.0, -5.6)
     ..close();
 
   final Animation<double> animation;
@@ -123,21 +126,62 @@ class _FlightTakeoffPainter extends CustomPainter {
     final scale = size.width / 24.0;
     canvas.scale(scale, scale);
 
-    final linePaint = Paint()
-      ..color = planeColor.withValues(alpha: 0.3)
+    final runwayPaint = Paint()
+      ..color = planeColor.withValues(alpha: 0.35)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
+      ..strokeWidth = 1.5
+      ..strokeCap = StrokeCap.round
+      ..isAntiAlias = true;
 
-    // Ground Horizon Line
-    canvas.drawLine(const Offset(2, 21), const Offset(22, 21), linePaint);
+    // Ground Runway Horizon Line
+    canvas.drawLine(
+      const Offset(2.0, 21.0),
+      const Offset(22.0, 21.0),
+      runwayPaint,
+    );
 
-    // Airplane Takeoff Translation & Angle
-    final px = 2.0 + progress * 18.0;
-    final py = 19.0 - progress * 13.0;
+    // Smooth takeoff curve: accelerates along runway then lifts off upward-right.
+    const startX = 4.2;
+    const spanX = 15.6;
+    const startY = 18.4;
+    const liftY = 12.6;
+    const curveExp = 1.45;
+
+    final px = startX + progress * spanX;
+    final py = startY - math.pow(progress, curveExp).toDouble() * liftY;
+
+    // Subtle trailing flight path arc behind the plane.
+    if (progress > 0.06) {
+      final trailPaint = Paint()
+        ..color = planeColor.withValues(alpha: 0.25)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.15
+        ..strokeCap = StrokeCap.round
+        ..isAntiAlias = true;
+
+      final trailStart = math.max(0.0, progress - 0.35);
+      final trailMid = (trailStart + progress) / 2.0;
+      final sx = startX + trailStart * spanX;
+      final sy = startY - math.pow(trailStart, curveExp).toDouble() * liftY;
+      final mx = startX + trailMid * spanX;
+      final my = startY - math.pow(trailMid, curveExp).toDouble() * liftY;
+
+      final trailPath = Path()
+        ..moveTo(sx, sy)
+        ..quadraticBezierTo(mx, my, px, py);
+      canvas.drawPath(trailPath, trailPaint);
+    }
+
+    // Exact tangent angle so nose aligns with the climb trajectory.
+    final dy = -liftY *
+        curveExp *
+        math.pow(progress.clamp(0.02, 1.0), curveExp - 1.0).toDouble();
+    final headingAngle = math.pi / 2.0 + math.atan2(dy, spanX);
 
     canvas.save();
     canvas.translate(px, py);
-    canvas.rotate(-0.4); // Takeoff pitch angle
+    canvas.rotate(headingAngle);
+    canvas.scale(0.82, 0.82);
 
     final planePaint = Paint()
       ..color = planeColor

@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// Icono vectorial de Mastercard.
+/// Icono vectorial oficial de Mastercard.
 class MastercardIcon extends StatelessWidget {
   final double size;
 
@@ -23,6 +23,19 @@ class MastercardIcon extends StatelessWidget {
 }
 
 class _MastercardIconPainter extends CustomPainter {
+  static final RRect _cardRRect = RRect.fromRectAndRadius(
+    const Rect.fromLTWH(0.0, 4.0, 24.0, 16.0),
+    const Radius.circular(3.0),
+  );
+
+  // Proporción oficial Mastercard: distancia entre centros / radio ≈ 1.24
+  static const Offset _leftCenter = Offset(8.65, 12.0);
+  static const Offset _rightCenter = Offset(15.35, 12.0);
+  static const double _radius = 5.4;
+
+  static final Path _leftClipPath = Path()
+    ..addOval(Rect.fromCircle(center: _leftCenter, radius: _radius));
+
   const _MastercardIconPainter();
 
   @override
@@ -35,13 +48,7 @@ class _MastercardIconPainter extends CustomPainter {
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        const Rect.fromLTWH(0, 4, 24, 16),
-        const Radius.circular(3),
-      ),
-      bgPaint,
-    );
+    canvas.drawRRect(_cardRRect, bgPaint);
 
     final redPaint = Paint()
       ..color = const Color(0xFFEB001B)
@@ -58,16 +65,16 @@ class _MastercardIconPainter extends CustomPainter {
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    // Red Circle (Left)
-    canvas.drawCircle(const Offset(9, 12), 5.5, redPaint);
+    // Círculo rojo izquierdo
+    canvas.drawCircle(_leftCenter, _radius, redPaint);
 
-    // Yellow Circle (Right)
-    canvas.drawCircle(const Offset(15, 12), 5.5, yellowPaint);
+    // Círculo amarillo derecho
+    canvas.drawCircle(_rightCenter, _radius, yellowPaint);
 
-    // Overlap Area (Orange)
+    // Intersección naranja oficial (#FF5F00)
     canvas.save();
-    canvas.clipPath(Path()..addOval(const Rect.fromLTWH(3.5, 6.5, 11, 11)));
-    canvas.drawCircle(const Offset(15, 12), 5.5, orangePaint);
+    canvas.clipPath(_leftClipPath);
+    canvas.drawCircle(_rightCenter, _radius, orangePaint);
     canvas.restore();
   }
 

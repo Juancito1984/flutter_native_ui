@@ -25,32 +25,74 @@ class FirebaseAuthIcon extends StatelessWidget {
 class _FirebaseAuthIconPainter extends CustomPainter {
   const _FirebaseAuthIconPainter();
 
+  static final Path _shieldLeftPath = Path()
+    ..moveTo(12.0, 2.0)
+    ..lineTo(3.8, 5.2)
+    ..cubicTo(3.8, 12.6, 7.1, 18.4, 12.0, 22.0)
+    ..close();
+
+  static final Path _shieldRightPath = Path()
+    ..moveTo(12.0, 2.0)
+    ..lineTo(20.2, 5.2)
+    ..cubicTo(20.2, 12.6, 16.9, 18.4, 12.0, 22.0)
+    ..close();
+
+  static final Path _keyPath = Path()
+    ..fillType = PathFillType.evenOdd
+    // Outer key bow (ring)
+    ..addOval(Rect.fromCircle(center: const Offset(12.0, 9.2), radius: 3.1))
+    // Inner keyhole cutout
+    ..addOval(Rect.fromCircle(center: const Offset(12.0, 9.2), radius: 1.25));
+
+  static final Path _keyShaftPath = Path()
+    ..moveTo(11.1, 11.7)
+    ..lineTo(12.9, 11.7)
+    ..lineTo(12.9, 17.8)
+    ..arcToPoint(
+      const Offset(11.1, 17.8),
+      radius: const Radius.circular(0.9),
+      clockwise: true,
+    )
+    ..close()
+    // Key teeth
+    ..addRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(12.6, 13.7, 2.4, 1.3),
+        const Radius.circular(0.5),
+      ),
+    )
+    ..addRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(12.6, 15.8, 1.8, 1.3),
+        const Radius.circular(0.5),
+      ),
+    );
+
   @override
   void paint(Canvas canvas, Size size) {
     final scale = size.width / 24.0;
     canvas.scale(scale, scale);
 
-    final bgPaint = Paint()
-      ..color = const Color(0xFF1976D2)
+    final leftShieldPaint = Paint()
+      ..color = const Color(0xFF1E88E5)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    final shieldPath = Path()
-      ..moveTo(12.0, 2.0)
-      ..lineTo(20.0, 5.0)
-      ..cubicTo(20.0, 12.5, 16.5, 18.5, 12.0, 22.0)
-      ..cubicTo(7.5, 18.5, 4.0, 12.5, 4.0, 5.0)
-      ..close();
-    canvas.drawPath(shieldPath, bgPaint);
+    final rightShieldPaint = Paint()
+      ..color = const Color(0xFF1565C0)
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+
+    canvas.drawPath(_shieldLeftPath, leftShieldPaint);
+    canvas.drawPath(_shieldRightPath, rightShieldPaint);
 
     final keyPaint = Paint()
       ..color = const Color(0xFFFFCA28)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
-    canvas.drawCircle(const Offset(12, 10), 3.0, keyPaint);
-    canvas.drawRect(const Rect.fromLTWH(11.0, 10.0, 2.0, 6.0), keyPaint);
-    canvas.drawRect(const Rect.fromLTWH(12.0, 14.0, 2.5, 1.5), keyPaint);
+    canvas.drawPath(_keyShaftPath, keyPaint);
+    canvas.drawPath(_keyPath, keyPaint);
   }
 
   @override
