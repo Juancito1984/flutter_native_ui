@@ -9,6 +9,9 @@ class NativeCryptoChartUp extends StatefulWidget {
   final Color chartColor;
   final Duration duration;
   final String? semanticLabel;
+  final bool animate;
+  final bool repeat;
+  final VoidCallback? onCompleted;
 
   const NativeCryptoChartUp({
     super.key,
@@ -17,6 +20,9 @@ class NativeCryptoChartUp extends StatefulWidget {
     this.chartColor = const Color(0xFF2E7D32),
     this.duration = const Duration(milliseconds: 1800),
     this.semanticLabel,
+    this.animate = true,
+    this.repeat = true,
+    this.onCompleted,
   });
 
   @override
@@ -34,8 +40,17 @@ class _NativeCryptoChartUpState extends State<NativeCryptoChartUp>
       vsync: this,
       duration: widget.duration,
     );
+    _controller.addStatusListener(_handleStatusChange);
   }
 
+  NativeAnimationMode get _effectiveMode =>
+      widget.repeat ? NativeAnimationMode.repeat : NativeAnimationMode.forward;
+
+  void _handleStatusChange(AnimationStatus status) {
+    if (status == AnimationStatus.completed) {
+      widget.onCompleted?.call();
+    }
+  }
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -43,7 +58,8 @@ class _NativeCryptoChartUpState extends State<NativeCryptoChartUp>
       controller: _controller,
       duration: widget.duration,
       disableAnimations: MediaQuery.disableAnimationsOf(context),
-      mode: NativeAnimationMode.repeat,
+      mode: _effectiveMode,
+      animate: widget.animate,
       reducedMotionValue: 1.0,
     );
   }
@@ -51,19 +67,25 @@ class _NativeCryptoChartUpState extends State<NativeCryptoChartUp>
   @override
   void didUpdateWidget(covariant NativeCryptoChartUp oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.duration != widget.duration) {
+    if (oldWidget.duration != widget.duration ||
+        oldWidget.animate != widget.animate ||
+        oldWidget.repeat != widget.repeat) {
       syncNativeAnimationController(
         controller: _controller,
         duration: widget.duration,
         disableAnimations: MediaQuery.disableAnimationsOf(context),
-        mode: NativeAnimationMode.repeat,
+        mode: _effectiveMode,
+        animate: widget.animate,
+        modeChanged: oldWidget.repeat != widget.repeat,
         reducedMotionValue: 1.0,
+      
       );
     }
   }
 
   @override
   void dispose() {
+    _controller.removeStatusListener(_handleStatusChange);
     _controller.dispose();
     super.dispose();
   }

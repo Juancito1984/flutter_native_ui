@@ -1,3 +1,6 @@
+export 'ambulance_icon.dart';
+export 'doctor_video_call_icon.dart';
+export 'ecg_heart_icon.dart';
 export 'first_aid_kit_icon.dart';
 export 'hospital_building_icon.dart';
 export 'medicine_bottle_icon.dart';

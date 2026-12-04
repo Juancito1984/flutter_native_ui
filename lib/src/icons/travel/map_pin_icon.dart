@@ -1,18 +1,21 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de marcador de mapa / ubicación.
 class MapPinIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? secondaryColor;
+  final String? semanticLabel;
 
   const MapPinIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.secondaryColor,
+    this.semanticLabel,
   });
 
   @override
@@ -23,14 +26,17 @@ class MapPinIcon extends StatelessWidget {
         (palette!.isDark ? palette.onSurface : const Color(0xFFD32F2F));
     final dotAccent = secondaryColor ?? const Color(0xFFFFFFFF);
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _MapPinPainter(
-          primaryColor: primary,
-          accentColor: dotAccent,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _MapPinPainter(
+            primaryColor: primary,
+            accentColor: dotAccent,
+          ),
         ),
       ),
     );

@@ -9,6 +9,9 @@ class NativePulsingHeart extends StatefulWidget {
   final Color? color;
   final Duration duration;
   final String? semanticLabel;
+  final bool animate;
+  final bool repeat;
+  final VoidCallback? onCompleted;
 
   const NativePulsingHeart({
     super.key,
@@ -16,6 +19,9 @@ class NativePulsingHeart extends StatefulWidget {
     this.color,
     this.duration = const Duration(milliseconds: 1000),
     this.semanticLabel,
+    this.animate = true,
+    this.repeat = true,
+    this.onCompleted,
   });
 
   @override
@@ -35,6 +41,7 @@ class _NativePulsingHeartState extends State<NativePulsingHeart>
       vsync: this,
       duration: widget.duration,
     );
+    _controller.addStatusListener(_handleStatusChange);
     _curvedAnimation = CurvedAnimation(
       parent: _controller,
       curve: Curves.easeInOut,
@@ -44,6 +51,14 @@ class _NativePulsingHeartState extends State<NativePulsingHeart>
     );
   }
 
+  NativeAnimationMode get _effectiveMode =>
+      widget.repeat ? NativeAnimationMode.repeatReverse : NativeAnimationMode.forward;
+
+  void _handleStatusChange(AnimationStatus status) {
+    if (status == AnimationStatus.completed) {
+      widget.onCompleted?.call();
+    }
+  }
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -51,19 +66,24 @@ class _NativePulsingHeartState extends State<NativePulsingHeart>
       controller: _controller,
       duration: widget.duration,
       disableAnimations: MediaQuery.disableAnimationsOf(context),
-      mode: NativeAnimationMode.repeatReverse,
+      mode: _effectiveMode,
+      animate: widget.animate,
     );
   }
 
   @override
   void didUpdateWidget(covariant NativePulsingHeart oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.duration != widget.duration) {
+    if (oldWidget.duration != widget.duration ||
+        oldWidget.animate != widget.animate ||
+        oldWidget.repeat != widget.repeat) {
       syncNativeAnimationController(
         controller: _controller,
         duration: widget.duration,
         disableAnimations: MediaQuery.disableAnimationsOf(context),
-        mode: NativeAnimationMode.repeatReverse,
+        mode: _effectiveMode,
+        animate: widget.animate,
+        modeChanged: oldWidget.repeat != widget.repeat,
       );
     }
   }
@@ -71,6 +91,7 @@ class _NativePulsingHeartState extends State<NativePulsingHeart>
   @override
   void dispose() {
     _curvedAnimation.dispose();
+    _controller.removeStatusListener(_handleStatusChange);
     _controller.dispose();
     super.dispose();
   }

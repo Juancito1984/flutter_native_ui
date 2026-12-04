@@ -1,18 +1,21 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de transposición de tonalidad / semitonos para acordes.
 class TransposePitchIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? secondaryColor;
+  final String? semanticLabel;
 
   const TransposePitchIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.secondaryColor,
+    this.semanticLabel,
   });
 
   @override
@@ -26,14 +29,17 @@ class TransposePitchIcon extends StatelessWidget {
     final accent = secondaryColor ??
         (palette!.isDark ? palette.primary : const Color(0xFF7B1FA2));
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _TransposePitchPainter(
-          primaryColor: primary,
-          accentColor: accent,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _TransposePitchPainter(
+            primaryColor: primary,
+            accentColor: accent,
+          ),
         ),
       ),
     );

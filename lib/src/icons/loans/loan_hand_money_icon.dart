@@ -1,18 +1,21 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de entrega/solicitud de dinero en préstamo (mano sosteniendo capital).
 class LoanHandMoneyIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? secondaryColor;
+  final String? semanticLabel;
 
   const LoanHandMoneyIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.secondaryColor,
+    this.semanticLabel,
   });
 
   @override
@@ -23,14 +26,17 @@ class LoanHandMoneyIcon extends StatelessWidget {
         (palette!.isDark ? palette.onSurface : const Color(0xFF1565C0));
     final accent = secondaryColor ?? const Color(0xFF00C853);
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _LoanHandMoneyPainter(
-          primaryColor: primary,
-          accentColor: accent,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _LoanHandMoneyPainter(
+            primaryColor: primary,
+            accentColor: accent,
+          ),
         ),
       ),
     );

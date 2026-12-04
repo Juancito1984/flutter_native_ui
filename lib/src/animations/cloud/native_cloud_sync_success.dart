@@ -10,6 +10,9 @@ class NativeCloudSyncSuccess extends StatefulWidget {
   final Color? checkColor;
   final Duration duration;
   final String? semanticLabel;
+  final bool animate;
+  final bool repeat;
+  final VoidCallback? onCompleted;
 
   const NativeCloudSyncSuccess({
     super.key,
@@ -18,6 +21,9 @@ class NativeCloudSyncSuccess extends StatefulWidget {
     this.checkColor,
     this.duration = const Duration(milliseconds: 2000),
     this.semanticLabel,
+    this.animate = true,
+    this.repeat = true,
+    this.onCompleted,
   });
 
   @override
@@ -35,8 +41,17 @@ class _NativeCloudSyncSuccessState extends State<NativeCloudSyncSuccess>
       vsync: this,
       duration: widget.duration,
     );
+    _controller.addStatusListener(_handleStatusChange);
   }
 
+  NativeAnimationMode get _effectiveMode =>
+      widget.repeat ? NativeAnimationMode.repeat : NativeAnimationMode.forward;
+
+  void _handleStatusChange(AnimationStatus status) {
+    if (status == AnimationStatus.completed) {
+      widget.onCompleted?.call();
+    }
+  }
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -44,7 +59,8 @@ class _NativeCloudSyncSuccessState extends State<NativeCloudSyncSuccess>
       controller: _controller,
       duration: widget.duration,
       disableAnimations: MediaQuery.disableAnimationsOf(context),
-      mode: NativeAnimationMode.repeat,
+      mode: _effectiveMode,
+      animate: widget.animate,
       reducedMotionValue: 0.65,
     );
   }
@@ -52,19 +68,25 @@ class _NativeCloudSyncSuccessState extends State<NativeCloudSyncSuccess>
   @override
   void didUpdateWidget(covariant NativeCloudSyncSuccess oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.duration != widget.duration) {
+    if (oldWidget.duration != widget.duration ||
+        oldWidget.animate != widget.animate ||
+        oldWidget.repeat != widget.repeat) {
       syncNativeAnimationController(
         controller: _controller,
         duration: widget.duration,
         disableAnimations: MediaQuery.disableAnimationsOf(context),
-        mode: NativeAnimationMode.repeat,
+        mode: _effectiveMode,
+        animate: widget.animate,
+        modeChanged: oldWidget.repeat != widget.repeat,
         reducedMotionValue: 0.65,
+      
       );
     }
   }
 
   @override
   void dispose() {
+    _controller.removeStatusListener(_handleStatusChange);
     _controller.dispose();
     super.dispose();
   }

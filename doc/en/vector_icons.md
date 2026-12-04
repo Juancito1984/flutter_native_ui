@@ -1,6 +1,6 @@
 # 🎯 Native Vector Icons Guide
 
-The **`flutter_native_ui_nyk`** package features **160 native vector icons** drawn programmatically via `CustomPainter`. By eliminating external SVG files and custom icon fonts, they deliver **zero runtime parsing overhead**, minimal app footprint, and perfect clarity at any display scale.
+The **`flutter_native_ui_nyk`** package features **215 native vector icons** drawn programmatically via `CustomPainter`. By eliminating external SVG files and custom icon fonts, they deliver **zero runtime parsing overhead**, minimal app footprint, and perfect clarity at any display scale.
 
 ---
 
@@ -11,13 +11,13 @@ All vector icons accept the following standard parameters:
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | **`size`** | `double` | `24.0` | Square width and height of the icon container in logical pixels. |
-| **`color`** | `Color?` | `null` | Primary stroke or fill color (for monochromatic icons). Defaults to active theme context if null. |
+| **`color`** | `Color?` | `null` | Primary stroke or fill color (for monochromatic/adaptive icons). Defaults to active theme context if null. |
 | **`secondaryColor`** | `Color?` | `null` | Accent secondary color for bi-tonal finishes. |
-| **`semanticLabel`** | `String?` | `null` | Optional descriptive label on `NativeIcons.name(...)` for screen readers (`Semantics`). |
+| **`semanticLabel`** | `String?` | `null` | Optional descriptive label available on both `NativeIcons.name(...)` and every individual `*Icon` widget for screen readers (`Semantics`). |
 
 ---
 
-## 📂 Complete Category Catalog (160 Icons / 24 Categories)
+## 📂 Complete Category Catalog (215 Icons / 26 Categories)
 
 ### 1. 👥 Business, Branches, Clients & POS/QR Payments (`business`)
 | Icon | Dart Class | NativeIcons Method | Description |
@@ -70,6 +70,14 @@ All vector icons accept the following standard parameters:
 | 🔲 | `CpuChipIcon` | CPU processor / AI NPU chip icon. |
 | 🎙️ | `AiVoiceMicIcon` | AI voice input microphone with sparkle accent. |
 | 🔎 | `AiSearchSparkleIcon` | AI semantic search magnifying glass with sparkle. |
+| ✳️ | `OpenAiIcon` | Official OpenAI interlocking hexagonal blossom icon. |
+| ✴️ | `ClaudeAiIcon` | Official Claude AI terracotta starburst (`#D97757`). |
+| ✦ | `GeminiSparkIcon` | Official Gemini Spark 4-point concave gradient star. |
+| 🤖 | `AiAgentIcon` | Autonomous AI agent core with orbital nodes. |
+| >_ | `PromptTerminalIcon` | AI prompt terminal window with generative sparkle. |
+| 🖼️ | `ImageGenerateAiIcon` | AI image generation frame with mountain & sparkle. |
+| </> | `CodeAssistAiIcon` | AI code assistant brackets (`</>`) with sparkle. |
+| 📄 | `DocumentSummaryAiIcon` | AI document summarization sheet with sparkle. |
 
 ### 5. 🔒 Biometrics & Security (`security`)
 | Icon | Dart Class | Description |
@@ -94,6 +102,9 @@ All vector icons accept the following standard parameters:
 | 🔥 | `FlameKcalIcon` | Burned calories flame icon. |
 | 💧 | `WaterDropIcon` | Water hydration drop icon. |
 | 🏆 | `TrophyAwardIcon` | Victory trophy cup icon. |
+| 🌙 | `SleepMoonIcon` | Crescent moon and stars sleep tracking icon. |
+| 👟 | `StepsWalkIcon` | Walking steps and daily activity footprints. |
+| 🍎 | `NutritionAppleIcon` | Healthy nutrition apple with leaf. |
 
 ### 8. 📦 Logistics, Shipping & GPS (`logistics`)
 | Icon | Dart Class | Description |
@@ -132,12 +143,28 @@ All vector icons accept the following standard parameters:
 | 💳 | `VisaIcon` | Official Visa logo. |
 | 💳 | `MastercardIcon` | Official Mastercard intersecting spheres logo. |
 | 🅿️ | `PayPalIcon` | Official PayPal logo. |
+|  | `ApplePayIcon` | Theme-adaptive Apple Pay pill badge. |
+| 🇬 | `GooglePayIcon` | Official 4-color Google Pay pill badge. |
+| 🟣 | `StripeIcon` | Official Stripe rounded emblem. |
+| 🟢 | `WiseIcon` | Official Wise bright green fast-flag badge. |
+| Ⓡ | `RevolutIcon` | Theme-adaptive official Revolut geometric R emblem. |
+| 🟪 | `ZelleIcon` | Official Zelle purple payment badge. |
 
 ### 12. ✦ System & UI (`system`)
 | Icon | Dart Class | Description |
 | :--- | :--- | :--- |
 | ✨ | `SparklesIcon` | AI / Magic Sparkles icon. |
 | 🛡️ | `ShieldCheckIcon` | Verified security shield icon. |
+| 🌓 | `ThemeSunMoonIcon` | Light / Dark theme toggle sun & moon icon. |
+| 🌐 | `LanguageGlobeIcon` | Internationalization / language globe icon. |
+| 📵 | `WifiOfflineIcon` | Slashed Wi-Fi offline indicator icon. |
+| 🔔 | `BellNotificationIcon` | Notification bell with active dot badge. |
+| 🎛️ | `FilterSlidersIcon` | Horizontal filter slider bars icon. |
+| ✅ | `VerifiedBadgeIcon` | Scalloped rosette verified account badge. |
+| 👑 | `CrownProIcon` | Pro / Premium subscription crown icon. |
+| 📋 | `CopyClipboardIcon` | Overlapping sheets copy-to-clipboard icon. |
+| 🔗 | `ShareNodesIcon` | Connected share network nodes icon. |
+| 📊 | `ExportExcelCsvIcon` | Spreadsheet grid with export arrow for CSV/Excel. |
 
 ### 13. 🏗️ Engineering & Construction (`engineering`)
 | Icon | Dart Class | Description |
@@ -195,6 +222,9 @@ All vector icons accept the following standard parameters:
 | 🧰 | `FirstAidKitIcon` | First aid kit box icon. |
 | 🏥 | `HospitalBuildingIcon` | Hospital building icon. |
 | 🍾 | `MedicineBottleIcon` | Medicine bottle icon. |
+| 💓 | `EcgHeartIcon` | Heart with ECG electrocardiogram pulse waveform. |
+| 📹 | `DoctorVideoCallIcon` | Telemedicine doctor video consultation icon. |
+| 🚑 | `AmbulanceIcon` | Emergency medical ambulance icon. |
 
 ### 17. 🛒 E-Commerce (`ecommerce`)
 | Icon | Dart Class | Description |
@@ -260,7 +290,7 @@ All vector icons accept the following standard parameters:
 | ⟁ | `TronTrxIcon` | `NativeIcons.tronTrx(...)` | Official TRON (TRX) crimson circular vector icon. |
 | Ł | `LitecoinIcon` | `NativeIcons.litecoin(...)` | Official Litecoin (LTC) blue circular vector icon. |
 
-### 24. 🇧🇴 Digital Wallets — Bolivia & Fintech (`wallets`)
+### 24. 🌎 Digital Wallets — Bolivia & LatAm (`wallets`)
 | Icon | Dart Class | NativeIcons Method | Description |
 | :--- | :--- | :--- | :--- |
 | 💜 | `YapeBoliviaIcon` | `NativeIcons.yapeBolivia(...)` | Official Yape Bolivia (BCP) vector icon with tricolor tab & `Bs` bubble. |
@@ -274,6 +304,39 @@ All vector icons accept the following standard parameters:
 | 🟪 | `TakenosIcon` | `NativeIcons.takenos(...)` | Official Takenos digital wallet icon. |
 | 〰️ | `MeruIcon` | `NativeIcons.meru(...)` | Official Meru digital wallet icon. |
 | 🔴 | `RedotPayIcon` | `NativeIcons.redotPay(...)` | Official RedotPay crypto card & wallet icon. |
+| 💠 | `PixIcon` | `NativeIcons.pix(...)` | Official Pix Brazil instant payment diamond emblem. |
+| 🤝 | `MercadoPagoIcon` | `NativeIcons.mercadoPago(...)` | Official Mercado Pago wallet icon. |
+| 💜 | `NubankIcon` | `NativeIcons.nubank(...)` | Official Nubank violet badge icon. |
+| 🟪 | `NequiIcon` | `NativeIcons.nequi(...)` | Official Nequi Colombia digital wallet icon. |
+| 🔵 | `PseIcon` | `NativeIcons.pse(...)` | Official PSE Colombia payment icon. |
+| 🩵 | `PlinIcon` | `NativeIcons.plin(...)` | Official Plin Peru instant transfer icon. |
+| 💜 | `YapePeruIcon` | `NativeIcons.yapePeru(...)` | Official Yape Peru (BCP) icon with `S/` bubble. |
+| 💚 | `ModoIcon` | `NativeIcons.modo(...)` | Official MODO Argentina wallet icon. |
+| 🔷 | `UalaIcon` | `NativeIcons.uala(...)` | Official Ualá digital banking icon. |
+| 🔴 | `OxxoPayIcon` | `NativeIcons.oxxoPay(...)` | Official OXXO Pay Mexico cash-to-digital payment icon. |
+
+### 25. 💻 Development, Backend & DevOps (`dev`)
+| Icon | Dart Class | NativeIcons Method | Description |
+| :--- | :--- | :--- | :--- |
+| ⚡ | `SupabaseIcon` | `NativeIcons.supabase(...)` | Official dual-tone emerald Supabase bolt logo. |
+| ☁️ | `AwsIcon` | `NativeIcons.aws(...)` | Official AWS cloud & `#FF9900` smile arrow icon. |
+| 🌈 | `GoogleCloudIcon` | `NativeIcons.googleCloud(...)` | Official 4-color Google Cloud Platform icon. |
+| 🐳 | `DockerIcon` | `NativeIcons.docker(...)` | Official Docker whale with stacked containers. |
+| 🌿 | `GitBranchIcon` | `NativeIcons.gitBranch(...)` | Git version control branch & commit nodes icon. |
+| 🔌 | `ApiWebhookIcon` | `NativeIcons.apiWebhook(...)` | Interlocking 3-node API / webhook icon. |
+| 🐘 | `PostgresDbIcon` | `NativeIcons.postgresDb(...)` | PostgreSQL relational database icon. |
+| 🪶 | `SqliteDbIcon` | `NativeIcons.sqliteDb(...)` | Embedded local SQLite database with quill icon. |
+| 📲 | `PushNotificationIcon` | `NativeIcons.pushNotification(...)` | Mobile push notification alert badge icon. |
+| 💙 | `FlutterLogoIcon` | `NativeIcons.flutterLogo(...)` | Official 3-facet Flutter chevron logo. |
+
+### 26. 🏠 Real Estate & Services (`realestate`)
+| Icon | Dart Class | NativeIcons Method | Description |
+| :--- | :--- | :--- | :--- |
+| 🔑 | `HouseKeyIcon` | `NativeIcons.houseKey(...)` | Pitched-roof house with handover key inside. |
+| 🏢 | `ApartmentBuildingIcon` | `NativeIcons.apartmentBuilding(...)` | Residential apartment tower / condominium icon. |
+| 📐 | `BlueprintPlanIcon` | `NativeIcons.blueprintPlan(...)` | Architectural floor plan blueprint icon. |
+| ⭐ | `StarRatingIcon` | `NativeIcons.starRating(...)` | 5-point rating & review star icon. |
+| 🎧 | `SupportHeadsetIcon` | `NativeIcons.supportHeadset(...)` | Customer support headset with microphone boom. |
 
 ---
 

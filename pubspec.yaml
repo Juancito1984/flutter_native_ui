@@ -1,7 +1,7 @@
 name: flutter_native_ui_nyk
-description: "Paquete de UI nativa para Flutter con iconos vectoriales y animaciones de alto rendimiento (60-120 FPS)."
+description: "215 pure Dart vector icons and 63 60-120 FPS CustomPainter animations for Flutter. Zero dependencies, Material 3 & material_ui ready."
 
-version: 1.4.0
+version: 1.5.0
 
 homepage: https://github.com/Juancito1984/flutter_native_ui/blob/master/README.md
 repository: https://github.com/Juancito1984/flutter_native_ui
@@ -18,6 +18,14 @@ topics:
   - animations
   - widgets
   - custom-painter
+
+screenshots:
+  - description: '215 pure Dart vector icons across 26 categories in light and dark themes.'
+    path: doc/screenshots/icons_showcase.png
+  - description: 'Live 60-120 FPS CustomPainter animations with 0 widget rebuilds per frame.'
+    path: doc/screenshots/animations_showcase.gif
+  - description: 'Interactive component catalog and live property inspector in Material 3.'
+    path: doc/screenshots/inspector_demo.gif
 
 environment:
   sdk: ">=3.6.0 <4.0.0"

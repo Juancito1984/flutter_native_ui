@@ -1,3 +1,9 @@
+export 'apple_pay_icon.dart';
+export 'google_pay_icon.dart';
 export 'mastercard_icon.dart';
 export 'paypal_icon.dart';
+export 'revolut_icon.dart';
+export 'stripe_icon.dart';
 export 'visa_icon.dart';
+export 'wise_icon.dart';
+export 'zelle_icon.dart';

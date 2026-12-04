@@ -1,18 +1,21 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de tarjetas de árbitro (amarilla y roja cruzadas).
 class RefereeCardIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? secondaryColor;
+  final String? semanticLabel;
 
   const RefereeCardIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.secondaryColor,
+    this.semanticLabel,
   });
 
   @override
@@ -26,14 +29,17 @@ class RefereeCardIcon extends StatelessWidget {
     final redColor = secondaryColor ??
         (palette!.isDark ? palette.primary : const Color(0xFFD32F2F));
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _RefereeCardPainter(
-          yellowColor: yellowColor,
-          redColor: redColor,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _RefereeCardPainter(
+            yellowColor: yellowColor,
+            redColor: redColor,
+          ),
         ),
       ),
     );

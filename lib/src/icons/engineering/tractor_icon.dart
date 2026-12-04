@@ -1,18 +1,21 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de tractor agrícola e industrial.
 class TractorIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? secondaryColor;
+  final String? semanticLabel;
 
   const TractorIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.secondaryColor,
+    this.semanticLabel,
   });
 
   @override
@@ -26,14 +29,17 @@ class TractorIcon extends StatelessWidget {
     final yellowAccent = secondaryColor ??
         (palette!.isDark ? palette.primary : const Color(0xFFFFB300));
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _TractorPainter(
-          primaryColor: primary,
-          accentColor: yellowAccent,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _TractorPainter(
+            primaryColor: primary,
+            accentColor: yellowAccent,
+          ),
         ),
       ),
     );

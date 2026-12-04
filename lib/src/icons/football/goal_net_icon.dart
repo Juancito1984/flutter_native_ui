@@ -1,18 +1,21 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de portería de fútbol con red y balón en anotación.
 class GoalNetIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? secondaryColor;
+  final String? semanticLabel;
 
   const GoalNetIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.secondaryColor,
+    this.semanticLabel,
   });
 
   @override
@@ -26,14 +29,17 @@ class GoalNetIcon extends StatelessWidget {
     final accent = secondaryColor ??
         (palette!.isDark ? palette.primary : const Color(0xFF2E7D32));
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _GoalNetPainter(
-          primaryColor: primary,
-          accentColor: accent,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _GoalNetPainter(
+            primaryColor: primary,
+            accentColor: accent,
+          ),
         ),
       ),
     );

@@ -1,6 +1,6 @@
 # ⚡ Native Animations Guide (60–120 FPS)
 
-The **48 native animations** in **`flutter_native_ui_nyk`** are powered by `AnimationController` and `CustomPainter` with **0 widget rebuilds per frame**. Every animation is wrapped in a `RepaintBoundary` widget to guarantee smooth 60–120 FPS rendering.
+The **63 native animations** in **`flutter_native_ui_nyk`** are powered by `AnimationController` and `CustomPainter` with **0 widget rebuilds per frame**. Every animation is wrapped in a `RepaintBoundary` widget to guarantee smooth 60–120 FPS rendering.
 
 ---
 
@@ -12,6 +12,10 @@ Most animation widgets accept the following configurable parameters:
 | :--- | :--- | :--- | :--- |
 | **`size`** | `double` | Variable (`48.0` to `64.0`) | Square dimension (width and height) of the animation. |
 | **`duration`** | `Duration` | `Duration(milliseconds: 1500)` | Full cycle loop duration of the animation (dynamically updatable via `didUpdateWidget`). |
+| **`animate`** | `bool` | `true` | Dynamically pause or resume playback (ideal for saving battery/GPU when off-screen). |
+| **`repeat`** | `bool` | `true` (`false` on one-shot) | Loops continuously when `true`, or plays once and stops when `false`. |
+| **`onCompleted`** | `VoidCallback?` | `null` | Callback invoked when a one-shot playback (`repeat: false`) finishes. |
+| **`progress`** | `double?` | `null` | Determinate progress (`0.0`–`1.0`) supported on `NativeRingProgress`, `NativeWaterWaveFill`, and `NativeLoanProgressArc`. |
 | **`color`** | `Color?` | `null` | Primary animation color (if applicable). |
 | **`semanticLabel`** | `String?` | `null` | Optional descriptive label for screen readers (`Semantics`). |
 
@@ -19,7 +23,7 @@ Most animation widgets accept the following configurable parameters:
 
 ---
 
-## 🎭 Catalog of All 48 Native Animations
+## 🎭 Catalog of All 63 Native Animations
 
 ### 1. 💼 Business, Collections, QR Payments & Loans (`business` / `loans`)
 
@@ -40,15 +44,21 @@ Most animation widgets accept the following configurable parameters:
 
 - **`NativeAiThinkingOrbit`**: Central sphere with electron particles orbiting while AI generates a response.
 - **`NativeTypingIndicator`**: Three dots bouncing vertically ("Typing...").
+- **`NativeVoiceWaveform`** (`NativeAnimations.voiceWaveform`): Smooth 7-bar voice waveform accepting optional `amplitude` (`0.0`–`1.0`) for live mic input.
+- **`NativeAiSparkleReveal`** (`NativeAnimations.aiSparkleReveal`): Breathing generative AI star with orbiting twinkling micro-sparkles.
 
 ### 4. 🔒 Security & Biometrics (`security`)
 
 - **`NativeFingerprintScan`**: Fingerprint with animated laser beam scanning up and down.
+- **`NativeFaceIdScan`** (`NativeAnimations.faceIdScan`): Face ID biometric corner brackets with sweeping vertical laser beam.
+- **`NativeShieldVerify`** (`NativeAnimations.shieldVerify`): Security/KYC shield drawing its outline and checkmark (`repeat: false` by default).
+- **`NativeOtpPulse`** (`NativeAnimations.otpPulse`): 4 OTP/2FA input boxes activating sequentially with blinking cursor.
 
 ### 5. 💳 Finance & Payments (`finance`)
 
 - **`NativeCreditCardNfc`**: Credit card transmitting contactless (NFC) signal waves.
 - **`NativeCryptoChartUp`**: Real-time drawing crypto candlestick / trend chart.
+- **`NativeTransferArrows`** (`NativeAnimations.transferArrows`): Dual opposite horizontal P2P arrows with moving transfer particles.
 
 ### 6. 🏋️ Health & Fitness (`fitness`)
 
@@ -66,6 +76,7 @@ Most animation widgets accept the following configurable parameters:
 - **`NativeDataDownload`**: Cloud with animated downward download arrow.
 - **`NativeDatabaseOffline`**: Database with pulsing offline alert state.
 - **`NativeCloudSyncSuccess`** (`NativeAnimations.cloudSyncSuccess`): Cloud with live checkmark stroke drawing and completion ripple.
+- **`NativeNoInternetPulse`** (`NativeAnimations.noInternetPulse`): Slashed Wi-Fi offline signal with subtle pulsing alert dot.
 
 ### 9. 🌀 Loaders & Spinners (`loaders`)
 
@@ -80,15 +91,23 @@ Most animation widgets accept the following configurable parameters:
 - **`NativeErrorCross`**: Error cross with corner-to-corner stroke drawing.
 - **`NativeWaveBars`**: Oscillating audio / voice wave bars.
 - **`NativeConfettiBurst`** (`NativeAnimations.confettiBurst`): Multicolor confetti explosion for goals, championships, completed payments, and achievements.
+- **`NativeStarBurst`** (`NativeAnimations.starBurst`): Elastic star pop with expanding ring and 8 radial sparkles (`repeat: false` by default).
+- **`NativeBookmarkPop`** (`NativeAnimations.bookmarkPop`): Bookmark ribbon filling with elastic bounce and sparkle burst (`repeat: false` by default).
+- **`NativeWarningPulse`** (`NativeAnimations.warningPulse`): Rounded warning triangle with pulsing outer alert halo.
 
 ### 11. ✨ Advanced UI (`ui`)
 
 - **`NativeShimmerButton`**: Interactive button with continuous metallic light shimmer.
 - **`NativePulseBadge`**: Notification badge with radiant halo glow.
 - **`NativeSkeletonShimmer`**: Skeleton loading block with moving gradient.
-- **`NativeRingProgress`**: Circular progress ring with gradient.
+- **`NativeRingProgress`**: Circular progress ring with gradient (supports determinate `progress` mode).
 - **`NativeLiveBroadcastDot`** (`NativeAnimations.liveBroadcastDot`): Live status indicator with expanding concentric broadcast waves.
 - **`NativeEmptyStateFloat`** (`NativeAnimations.emptyStateFloat`): Gently floating open box with reactive shadow and sparkles for empty lists and searches.
+- **`NativeBellRing`** (`NativeAnimations.bellRing`): Swinging notification bell with lagged clapper and pulsing badge dot.
+- **`NativeLockUnlock`** (`NativeAnimations.lockUnlock`): Lock shackle lifting and swinging open (`repeat: false` by default).
+- **`NativeCopyCheck`** (`NativeAnimations.copyCheck`): Clipboard morphing into a drawn checkmark confirmation (`repeat: false` by default).
+- **`NativeThemeSunMoon`** (`NativeAnimations.themeSunMoon`): Smooth morph between rotating sun with rays and crescent moon with stars.
+- **`NativeMaintenanceGears`** (`NativeAnimations.maintenanceGears`): Two interlocking toothed gears rotating in opposite directions.
 
 ### 12. 🎭 Industry Thematic Animations
 

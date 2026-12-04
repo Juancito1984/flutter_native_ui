@@ -1,28 +1,34 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial oficial de X (anteriormente Twitter).
 class TwitterXIcon extends StatelessWidget {
   final double size;
   final Color? color;
+  final String? semanticLabel;
 
   const TwitterXIcon({
     super.key,
     this.size = 24.0,
     this.color,
+    this.semanticLabel,
   });
 
   @override
   Widget build(BuildContext context) {
     final activeColor = color ?? NativeUiTheme.resolve(context).onSurface;
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _TwitterXPainter(color: activeColor),
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _TwitterXPainter(color: activeColor),
+        ),
       ),
     );
   }

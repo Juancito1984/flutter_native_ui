@@ -10,6 +10,9 @@ class NativeQrPaymentScan extends StatefulWidget {
   final Color? laserColor;
   final Duration duration;
   final String? semanticLabel;
+  final bool animate;
+  final bool repeat;
+  final VoidCallback? onCompleted;
 
   const NativeQrPaymentScan({
     super.key,
@@ -18,6 +21,9 @@ class NativeQrPaymentScan extends StatefulWidget {
     this.laserColor,
     this.duration = const Duration(milliseconds: 1800),
     this.semanticLabel,
+    this.animate = true,
+    this.repeat = true,
+    this.onCompleted,
   });
 
   @override
@@ -35,8 +41,17 @@ class _NativeQrPaymentScanState extends State<NativeQrPaymentScan>
       vsync: this,
       duration: widget.duration,
     );
+    _controller.addStatusListener(_handleStatusChange);
   }
 
+  NativeAnimationMode get _effectiveMode =>
+      widget.repeat ? NativeAnimationMode.repeatReverse : NativeAnimationMode.forward;
+
+  void _handleStatusChange(AnimationStatus status) {
+    if (status == AnimationStatus.completed) {
+      widget.onCompleted?.call();
+    }
+  }
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -44,25 +59,31 @@ class _NativeQrPaymentScanState extends State<NativeQrPaymentScan>
       controller: _controller,
       duration: widget.duration,
       disableAnimations: MediaQuery.disableAnimationsOf(context),
-      mode: NativeAnimationMode.repeatReverse,
+      mode: _effectiveMode,
+      animate: widget.animate,
     );
   }
 
   @override
   void didUpdateWidget(covariant NativeQrPaymentScan oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.duration != widget.duration) {
+    if (oldWidget.duration != widget.duration ||
+        oldWidget.animate != widget.animate ||
+        oldWidget.repeat != widget.repeat) {
       syncNativeAnimationController(
         controller: _controller,
         duration: widget.duration,
         disableAnimations: MediaQuery.disableAnimationsOf(context),
-        mode: NativeAnimationMode.repeatReverse,
+        mode: _effectiveMode,
+        animate: widget.animate,
+        modeChanged: oldWidget.repeat != widget.repeat,
       );
     }
   }
 
   @override
   void dispose() {
+    _controller.removeStatusListener(_handleStatusChange);
     _controller.dispose();
     super.dispose();
   }

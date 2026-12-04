@@ -1,18 +1,21 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de Termostato Digital / Inteligente.
 class ThermometerSmartIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? secondaryColor;
+  final String? semanticLabel;
 
   const ThermometerSmartIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.secondaryColor,
+    this.semanticLabel,
   });
 
   @override
@@ -23,14 +26,17 @@ class ThermometerSmartIcon extends StatelessWidget {
         color ?? (palette!.isDark ? palette.onSurface : palette.primary);
     final coralAccent = secondaryColor ?? const Color(0xFFE53935);
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _ThermometerSmartIconPainter(
-          primaryColor: primary,
-          accentColor: coralAccent,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _ThermometerSmartIconPainter(
+            primaryColor: primary,
+            accentColor: coralAccent,
+          ),
         ),
       ),
     );

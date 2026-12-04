@@ -1,18 +1,21 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de Llama de Calorías / Fuego Fitness.
 class FlameKcalIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? secondaryColor;
+  final String? semanticLabel;
 
   const FlameKcalIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.secondaryColor,
+    this.semanticLabel,
   });
 
   @override
@@ -23,14 +26,17 @@ class FlameKcalIcon extends StatelessWidget {
         (palette!.isDark ? palette.onSurface : const Color(0xFFFF5722));
     final goldAccent = secondaryColor ?? const Color(0xFFFFCA28);
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _FlameKcalIconPainter(
-          primaryColor: primary,
-          accentColor: goldAccent,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _FlameKcalIconPainter(
+            primaryColor: primary,
+            accentColor: goldAccent,
+          ),
         ),
       ),
     );

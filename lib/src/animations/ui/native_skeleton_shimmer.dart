@@ -12,6 +12,9 @@ class NativeSkeletonShimmer extends StatefulWidget {
   final Color? highlightColor;
   final Duration duration;
   final String? semanticLabel;
+  final bool animate;
+  final bool repeat;
+  final VoidCallback? onCompleted;
 
   const NativeSkeletonShimmer({
     super.key,
@@ -22,6 +25,9 @@ class NativeSkeletonShimmer extends StatefulWidget {
     this.highlightColor,
     this.duration = const Duration(milliseconds: 1400),
     this.semanticLabel,
+    this.animate = true,
+    this.repeat = true,
+    this.onCompleted,
   });
 
   @override
@@ -39,8 +45,17 @@ class _NativeSkeletonShimmerState extends State<NativeSkeletonShimmer>
       vsync: this,
       duration: widget.duration,
     );
+    _controller.addStatusListener(_handleStatusChange);
   }
 
+  NativeAnimationMode get _effectiveMode =>
+      widget.repeat ? NativeAnimationMode.repeat : NativeAnimationMode.forward;
+
+  void _handleStatusChange(AnimationStatus status) {
+    if (status == AnimationStatus.completed) {
+      widget.onCompleted?.call();
+    }
+  }
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -48,7 +63,8 @@ class _NativeSkeletonShimmerState extends State<NativeSkeletonShimmer>
       controller: _controller,
       duration: widget.duration,
       disableAnimations: MediaQuery.disableAnimationsOf(context),
-      mode: NativeAnimationMode.repeat,
+      mode: _effectiveMode,
+      animate: widget.animate,
       reducedMotionValue: 0.0,
     );
   }
@@ -56,19 +72,25 @@ class _NativeSkeletonShimmerState extends State<NativeSkeletonShimmer>
   @override
   void didUpdateWidget(covariant NativeSkeletonShimmer oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.duration != widget.duration) {
+    if (oldWidget.duration != widget.duration ||
+        oldWidget.animate != widget.animate ||
+        oldWidget.repeat != widget.repeat) {
       syncNativeAnimationController(
         controller: _controller,
         duration: widget.duration,
         disableAnimations: MediaQuery.disableAnimationsOf(context),
-        mode: NativeAnimationMode.repeat,
+        mode: _effectiveMode,
+        animate: widget.animate,
+        modeChanged: oldWidget.repeat != widget.repeat,
         reducedMotionValue: 0.0,
+      
       );
     }
   }
 
   @override
   void dispose() {
+    _controller.removeStatusListener(_handleStatusChange);
     _controller.dispose();
     super.dispose();
   }

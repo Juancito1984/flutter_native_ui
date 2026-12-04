@@ -1,22 +1,29 @@
 import 'package:flutter/widgets.dart';
 
+import '../../utils/native_ui_helpers.dart';
+
 /// Icono vectorial oficial de PayPal (monograma de 3 tonos).
 class PayPalIcon extends StatelessWidget {
   final double size;
+  final String? semanticLabel;
 
   const PayPalIcon({
     super.key,
     this.size = 24.0,
+    this.semanticLabel,
   });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: const _PayPalIconPainter(),
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: const _PayPalIconPainter(),
+        ),
       ),
     );
   }

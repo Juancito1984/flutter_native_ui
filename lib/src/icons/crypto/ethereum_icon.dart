@@ -1,22 +1,29 @@
 import 'package:flutter/widgets.dart';
 
+import '../../utils/native_ui_helpers.dart';
+
 /// Icono vectorial oficial de Ethereum (ETH).
 class EthereumIcon extends StatelessWidget {
   final double size;
+  final String? semanticLabel;
 
   const EthereumIcon({
     super.key,
     this.size = 24.0,
+    this.semanticLabel,
   });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: const _EthereumIconPainter(),
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: const _EthereumIconPainter(),
+        ),
       ),
     );
   }

@@ -1,3 +1,31 @@
+## 1.5.0
+
+* **Expansión Masiva a 215 Iconos Vectoriales (26 Categorías) y 63 Animaciones (60–120 FPS)**:
+  - Se agregan **55 nuevos iconos vectoriales nativos** y **15 nuevas animaciones de alto rendimiento**, manteniendo **0 dependencias externas**, **0 `AnimatedBuilder`** y **0 importaciones de `material.dart`** en `lib/`.
+* **Control Completo del Ciclo de Vida de Animaciones y Modo Determinado**:
+  - Las **63 animaciones** ahora soportan `animate` (`true` por defecto, permite pausar fuera de vista), `repeat` (con `false` por defecto en animaciones one-shot como `successCheckmark`, `errorCross`, `shieldVerify`, `lockUnlock`, `copyCheck`, `starBurst`, `bookmarkPop`), y `onCompleted` (`VoidCallback?`).
+  - Soporte de progreso determinado (`progress` entre `0.0` y `1.0`) en `NativeRingProgress`, `NativeWaterWaveFill` y `NativeLoanProgressArc`.
+  - Soporte de amplitud de micrófono en tiempo real (`amplitude` entre `0.0` y `1.0`) en `NativeVoiceWaveform`.
+* **Paridad de Accesibilidad en Iconos (`semanticLabel`) y Dartdoc Completo**:
+  - Todos los **215 widgets individuales de iconos** ahora exponen `semanticLabel` directamente (además de `NativeIcons.*`).
+  - Documentación Dartdoc (`///`) añadida en los **215 métodos** de `NativeIcons` y los **63 métodos** de `NativeAnimations`.
+* **Nuevos Iconos (+55 en 8 Categorías)**:
+  - **Pasarelas de Pago (`payments`, +6)**: `ApplePayIcon`, `GooglePayIcon`, `StripeIcon`, `WiseIcon`, `RevolutIcon`, `ZelleIcon`.
+  - **Billeteras LatAm & Fintech (`wallets`, +10)**: `PixIcon`, `MercadoPagoIcon`, `NubankIcon`, `NequiIcon`, `PseIcon`, `PlinIcon`, `YapePeruIcon`, `ModoIcon`, `UalaIcon`, `OxxoPayIcon`.
+  - **IA, Agentes & LLMs (`ai`, +8)**: `OpenAiIcon`, `ClaudeAiIcon`, `GeminiSparkIcon`, `AiAgentIcon`, `PromptTerminalIcon`, `ImageGenerateAiIcon`, `CodeAssistAiIcon`, `DocumentSummaryAiIcon`.
+  - **Nueva Categoría `dev` — Desarrollo, Backend & DevOps (+10)**: `SupabaseIcon`, `AwsIcon`, `GoogleCloudIcon`, `DockerIcon`, `GitBranchIcon`, `ApiWebhookIcon`, `PostgresDbIcon`, `SqliteDbIcon`, `PushNotificationIcon`, `FlutterLogoIcon`.
+  - **Sistema & UI (`system`, +10)**: `ThemeSunMoonIcon`, `LanguageGlobeIcon`, `WifiOfflineIcon`, `BellNotificationIcon`, `FilterSlidersIcon`, `VerifiedBadgeIcon`, `CrownProIcon`, `CopyClipboardIcon`, `ShareNodesIcon`, `ExportExcelCsvIcon`.
+  - **Telemedicina y Bienestar (`pharmacy` +3, `fitness` +3)**: `EcgHeartIcon`, `DoctorVideoCallIcon`, `AmbulanceIcon`, `SleepMoonIcon`, `StepsWalkIcon`, `NutritionAppleIcon`.
+  - **Nueva Categoría `realestate` — Inmobiliaria & Servicios (+5)**: `HouseKeyIcon`, `ApartmentBuildingIcon`, `BlueprintPlanIcon`, `StarRatingIcon`, `SupportHeadsetIcon`.
+* **Nuevas Animaciones (+15 en 6 Categorías)**:
+  - **UI (`ui`, +5)**: `NativeBellRing`, `NativeLockUnlock`, `NativeCopyCheck`, `NativeThemeSunMoon`, `NativeMaintenanceGears`.
+  - **Feedback (`feedback`, +3)**: `NativeStarBurst`, `NativeBookmarkPop`, `NativeWarningPulse`.
+  - **IA & Voz (`ai`, +2)**: `NativeVoiceWaveform`, `NativeAiSparkleReveal`.
+  - **Seguridad & Biometría (`security`, +3)**: `NativeFaceIdScan`, `NativeShieldVerify`, `NativeOtpPulse`.
+  - **Finanzas & Nube (`finance` +1, `cloud` +1)**: `NativeTransferArrows`, `NativeNoInternetPulse`.
+* **Calidad en pub.dev, CI/CD, Screenshots y Suite de Pruebas Modular**:
+  - Descripción en inglés en `pubspec.yaml`, galería visual con captura y GIFs animados en vivo (`icons_showcase.png`, `animations_showcase.gif`, `inspector_demo.gif`) declarados en `screenshots:` y enlazados en los READMEs, aviso de marcas registradas en `README.md`, workflows de GitHub Actions (`ci.yml` y `deploy_web_demo.yml`), limpieza de `analysis_options.yaml`, tests modulares y actualización completa de `example/` y la documentación bilingüe.
+
 ## 1.4.0
 
 * **Gran Expansión de Catálogo (+59 Iconos Vectoriales y +13 Animaciones 60–120 FPS)**:

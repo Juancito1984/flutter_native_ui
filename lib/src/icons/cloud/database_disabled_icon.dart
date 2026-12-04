@@ -1,18 +1,21 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial moderno de Base de Datos Desactivada / Desconectada (Material 3).
 class DatabaseDisabledIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? disabledColor;
+  final String? semanticLabel;
 
   const DatabaseDisabledIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.disabledColor,
+    this.semanticLabel,
   });
 
   @override
@@ -23,14 +26,17 @@ class DatabaseDisabledIcon extends StatelessWidget {
     final primaryColor = color ?? palette!.onSurfaceVariant;
     final alertColor = disabledColor ?? palette!.error;
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _DatabaseDisabledIconPainter(
-          color: primaryColor,
-          disabledColor: alertColor,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _DatabaseDisabledIconPainter(
+            color: primaryColor,
+            disabledColor: alertColor,
+          ),
         ),
       ),
     );

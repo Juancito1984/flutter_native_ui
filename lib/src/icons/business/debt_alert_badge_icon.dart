@@ -1,18 +1,21 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de alerta de deuda vencida o mora de pago.
 class DebtAlertBadgeIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? secondaryColor;
+  final String? semanticLabel;
 
   const DebtAlertBadgeIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.secondaryColor,
+    this.semanticLabel,
   });
 
   @override
@@ -23,14 +26,17 @@ class DebtAlertBadgeIcon extends StatelessWidget {
         (palette!.isDark ? palette.onSurface : const Color(0xFFC62828));
     final accent = secondaryColor ?? const Color(0xFFFFB300);
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _DebtAlertBadgePainter(
-          primaryColor: primary,
-          accentColor: accent,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _DebtAlertBadgePainter(
+            primaryColor: primary,
+            accentColor: accent,
+          ),
         ),
       ),
     );

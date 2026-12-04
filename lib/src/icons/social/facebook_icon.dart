@@ -1,24 +1,31 @@
 import 'package:flutter/widgets.dart';
 
+import '../../utils/native_ui_helpers.dart';
+
 /// Icono vectorial oficial de Facebook.
 class FacebookIcon extends StatelessWidget {
   final double size;
   final Color backgroundColor;
+  final String? semanticLabel;
 
   const FacebookIcon({
     super.key,
     this.size = 24.0,
     this.backgroundColor = const Color(0xFF0866FF),
+    this.semanticLabel,
   });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _FacebookIconPainter(bgColor: backgroundColor),
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _FacebookIconPainter(bgColor: backgroundColor),
+        ),
       ),
     );
   }

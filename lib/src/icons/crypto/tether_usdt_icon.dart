@@ -1,22 +1,29 @@
 import 'package:flutter/widgets.dart';
 
+import '../../utils/native_ui_helpers.dart';
+
 /// Icono vectorial oficial de Tether (USDT).
 class TetherUsdtIcon extends StatelessWidget {
   final double size;
+  final String? semanticLabel;
 
   const TetherUsdtIcon({
     super.key,
     this.size = 24.0,
+    this.semanticLabel,
   });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: const _TetherUsdtIconPainter(),
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: const _TetherUsdtIconPainter(),
+        ),
       ),
     );
   }

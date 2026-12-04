@@ -9,6 +9,9 @@ class NativeIdeaBulbGlow extends StatefulWidget {
   final Color? bulbColor;
   final Duration duration;
   final String? semanticLabel;
+  final bool animate;
+  final bool repeat;
+  final VoidCallback? onCompleted;
 
   const NativeIdeaBulbGlow({
     super.key,
@@ -16,6 +19,9 @@ class NativeIdeaBulbGlow extends StatefulWidget {
     this.bulbColor,
     this.duration = const Duration(milliseconds: 1500),
     this.semanticLabel,
+    this.animate = true,
+    this.repeat = true,
+    this.onCompleted,
   });
 
   @override
@@ -33,8 +39,17 @@ class _NativeIdeaBulbGlowState extends State<NativeIdeaBulbGlow>
       vsync: this,
       duration: widget.duration,
     );
+    _controller.addStatusListener(_handleStatusChange);
   }
 
+  NativeAnimationMode get _effectiveMode =>
+      widget.repeat ? NativeAnimationMode.repeatReverse : NativeAnimationMode.forward;
+
+  void _handleStatusChange(AnimationStatus status) {
+    if (status == AnimationStatus.completed) {
+      widget.onCompleted?.call();
+    }
+  }
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -42,7 +57,8 @@ class _NativeIdeaBulbGlowState extends State<NativeIdeaBulbGlow>
       controller: _controller,
       duration: widget.duration,
       disableAnimations: MediaQuery.disableAnimationsOf(context),
-      mode: NativeAnimationMode.repeatReverse,
+      mode: _effectiveMode,
+      animate: widget.animate,
       reducedMotionValue: 1.0,
     );
   }
@@ -50,19 +66,25 @@ class _NativeIdeaBulbGlowState extends State<NativeIdeaBulbGlow>
   @override
   void didUpdateWidget(covariant NativeIdeaBulbGlow oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.duration != widget.duration) {
+    if (oldWidget.duration != widget.duration ||
+        oldWidget.animate != widget.animate ||
+        oldWidget.repeat != widget.repeat) {
       syncNativeAnimationController(
         controller: _controller,
         duration: widget.duration,
         disableAnimations: MediaQuery.disableAnimationsOf(context),
-        mode: NativeAnimationMode.repeatReverse,
+        mode: _effectiveMode,
+        animate: widget.animate,
+        modeChanged: oldWidget.repeat != widget.repeat,
         reducedMotionValue: 1.0,
+      
       );
     }
   }
 
   @override
   void dispose() {
+    _controller.removeStatusListener(_handleStatusChange);
     _controller.dispose();
     super.dispose();
   }

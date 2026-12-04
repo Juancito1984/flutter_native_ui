@@ -1,6 +1,6 @@
 # 📚 English Documentation - flutter_native_ui_nyk
 
-A comprehensive, high-performance Material 3 **Native Vector Icons & 60–120 FPS Animations Suite** for Flutter. Built 100% in pure Dart using `CustomPainter` and `AnimationController` with **zero external dependencies**, central IDE autocompletion via **`NativeIcons`** and **`NativeAnimations`**, and full light & dark theme adaptability.
+A comprehensive, high-performance Material 3 **215 Native Vector Icons & 63 60–120 FPS Animations Suite** for Flutter. Built 100% in pure Dart using `CustomPainter` and `AnimationController` with **zero external dependencies**, central IDE autocompletion via **`NativeIcons`** and **`NativeAnimations`**, full light & dark theme adaptability, and complete animation lifecycle controls (`animate`, `repeat`, `onCompleted`, `progress`).
 
 [![pub package](https://img.shields.io/pub/v/flutter_native_ui_nyk.svg)](https://pub.dev/packages/flutter_native_ui_nyk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -9,16 +9,26 @@ A comprehensive, high-performance Material 3 **Native Vector Icons & 60–120 FP
 
 *🌍 [Ver Documentación en Español](../es/README.md) | [🏠 Main Cover](../../README.md)*
 
+> 🌐 **Live Interactive Playground:** Try all 215 icons & 63 animations in your browser at **[juancito1984.github.io/flutter_native_ui](https://juancito1984.github.io/flutter_native_ui/)**
+
+---
+
+## 🖼️ Visual Showcase & Live Demos
+
+| Native Vector Icons (Light & Dark) | Live 60–120 FPS Animations | Interactive Inspector |
+| :---: | :---: | :---: |
+| ![215 Native Vector Icons Showcase](../screenshots/icons_showcase.png) | ![63 Live Native Animations GIF](../screenshots/animations_showcase.gif) | ![Interactive Component Inspector GIF](../screenshots/inspector_demo.gif) |
+
 ---
 
 ## 🌟 Key Features
 
 - 🚀 **Zero External Dependencies & Pure `flutter/widgets.dart`**: Built 100% on `package:flutter/widgets.dart` (`CustomPainter` & `AnimationController`) — natively compatible with Flutter 3.50+ (`material_ui` & `cupertino_ui`), legacy `flutter/material.dart`, and `WidgetsApp` **with no `MaterialUiCompatibilityBridge` required**.
 - 💡 **IDE Autocompletion (`NativeIcons` & `NativeAnimations`)**: Access all components via `NativeIcons.name(...)` and `NativeAnimations.name(...)` with instant IntelliSense code completion.
-- 🎯 **160 Native Vector Icons**: Geometrically drawn and scalable without quality loss across 24 industry categories with optional `color`, `secondaryColor` bi-tone parameters, and `semanticLabel` accessibility.
-- ⚡ **48 Ultra-Smooth Native Animations (60–120 FPS)**: Isolated rendering layers using `RepaintBoundary` and **0 widget rebuilds per frame**, dynamic `duration` updates, `semanticLabel` support, and automatic reduced-motion handling (`MediaQuery.disableAnimationsOf`).
+- 🎯 **215 Native Vector Icons**: Geometrically drawn and scalable without quality loss across 26 industry categories with optional `color`, `secondaryColor` bi-tone parameters, and `semanticLabel` directly on both `NativeIcons.*` and every individual `*Icon` class.
+- ⚡ **63 Ultra-Smooth Native Animations (60–120 FPS)**: Isolated rendering layers using `RepaintBoundary` and **0 widget rebuilds per frame**, featuring `animate`, `repeat`, `onCompleted`, determinate `progress` (`ringProgress`, `waterWaveFill`, `loanProgressArc`), `amplitude` (`voiceWaveform`), dynamic `duration` updates, `semanticLabel` support, and automatic reduced-motion handling (`MediaQuery.disableAnimationsOf`).
 - 🌓 **Universal Theme Adaptability (`NativeUiTheme`)**: Automatic light/dark mode detection across any design system plus optional `NativeUiTheme` / `NativeUiThemeData` for global palette overrides.
-- 📦 **24 Industry Categories**: Cryptocurrencies, Digital Wallets (Bolivia & Fintech), Payments, Repair & Microsoldering, Business & POS/QR Payments, Loans & Microfinance, AI & GenAI, Biometrics & Passkeys, Smart Home, Fitness & Sports, Logistics & GPS, Cloud & Offline Sync, Social/Auth, Engineering, Music & Worship Chords, Football Championships, Pharmacy, E-Commerce, Food/Gastronomy, Finance, Travel, Education, Automotive, and System.
+- 📦 **26 Industry Categories**: AI & GenAI (OpenAI, Claude, Gemini, Agents), Dev & DevOps (Supabase, AWS, Google Cloud, Docker, Flutter, Git, Webhooks, Postgres, SQLite), Payments (Apple Pay, Google Pay, Stripe, Wise, Revolut, Zelle, Visa, Mastercard, PayPal), Digital Wallets (Pix, Mercado Pago, Nubank, Nequi, PSE, Plin, Yape Peru & Bolivia, MODO, Ualá, OXXO Pay, etc.), Cryptocurrencies, Real Estate & Services, Repair & Microsoldering, Business & POS/QR Payments, Loans & Microfinance, Biometrics & Passkeys, Smart Home, Fitness & Sports, Logistics & GPS, Cloud & Offline Sync, Social/Auth, Engineering, Music & Worship Chords, Football Championships, Pharmacy & Telemedicine, E-Commerce, Food/Gastronomy, Finance, Travel, Education, Automotive, and System UI.
 
 ---
 
@@ -28,8 +38,8 @@ Explore the dedicated technical documentation, property tables, and copy-paste c
 
 | Module | Source File | Full Documentation | Summary of Functionality |
 | :--- | :--- | :--- | :--- |
-| **`NativeIcons`** | [`src/icons/`](../../lib/src/icons/) | [📖 Vector Icons Guide](vector_icons.md) | Catalog of 160 native vector icons categorized into 24 industry groups with IDE autocompletion, `size`, `color`, `secondaryColor`, and `semanticLabel` parameters. |
-| **`NativeAnimations`** | [`src/animations/`](../../lib/src/animations/) | [📖 Native Animations Guide](native_animations.md) | Catalog of 48 ultra-smooth 60–120 FPS native canvas animations isolated with `RepaintBoundary`, `AnimationController`, `color`, and `duration`. |
+| **`NativeIcons`** | [`src/icons/`](../../lib/src/icons/) | [📖 Vector Icons Guide](vector_icons.md) | Catalog of 215 native vector icons categorized into 26 industry groups with IDE autocompletion, `size`, `color`, `secondaryColor`, and `semanticLabel` parameters. |
+| **`NativeAnimations`** | [`src/animations/`](../../lib/src/animations/) | [📖 Native Animations Guide](native_animations.md) | Catalog of 63 ultra-smooth 60–120 FPS native canvas animations isolated with `RepaintBoundary`, `animate`, `repeat`, `onCompleted`, `progress`, and `duration`. |
 | **`Performance & Architecture`** | [`lib/src/`](../../lib/src/) | [📖 Architecture Guide](performance_and_architecture.md) | GPU layer composition, zero dependencies, matrix vector scaling, and memory lifecycle management. |
 
 ---
@@ -40,7 +50,7 @@ Add the dependency to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_native_ui_nyk: ^1.4.0
+  flutter_native_ui_nyk: ^1.5.0
 ```
 
 Run:

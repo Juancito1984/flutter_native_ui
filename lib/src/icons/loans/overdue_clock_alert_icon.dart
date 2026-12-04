@@ -3,18 +3,21 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de cuota vencida o mora (reloj con insignia de alerta).
 class OverdueClockAlertIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? secondaryColor;
+  final String? semanticLabel;
 
   const OverdueClockAlertIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.secondaryColor,
+    this.semanticLabel,
   });
 
   @override
@@ -28,14 +31,17 @@ class OverdueClockAlertIcon extends StatelessWidget {
     final accent = secondaryColor ??
         (palette!.isDark ? palette.error : const Color(0xFFD32F2F));
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _OverdueClockAlertPainter(
-          primaryColor: primary,
-          accentColor: accent,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _OverdueClockAlertPainter(
+            primaryColor: primary,
+            accentColor: accent,
+          ),
         ),
       ),
     );

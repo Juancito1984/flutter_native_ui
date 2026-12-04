@@ -26,18 +26,42 @@ Widget wrapWithSemantics({
   );
 }
 
-/// Sincroniza un [AnimationController] ante cambios de [duration] y preferencias
-/// de accesibilidad de movimiento reducido ([MediaQuery.disableAnimationsOf]).
+/// Sincroniza un [AnimationController] ante cambios de [duration],
+/// estado de reproducción ([animate]), modo ([mode]), progreso determinado
+/// ([targetValue]) y preferencias de accesibilidad de movimiento reducido
+/// ([MediaQuery.disableAnimationsOf]).
 void syncNativeAnimationController({
   required AnimationController controller,
   required Duration duration,
   required bool disableAnimations,
   required NativeAnimationMode mode,
+  bool animate = true,
+  bool modeChanged = false,
+  double? targetValue,
   double reducedMotionValue = 0.5,
 }) {
   final durationChanged = controller.duration != duration;
   if (durationChanged) {
     controller.duration = duration;
+  }
+
+  if (targetValue != null) {
+    final clamped = targetValue.clamp(0.0, 1.0);
+    if (disableAnimations || !animate) {
+      if (controller.isAnimating) {
+        controller.stop();
+      }
+      controller.value = clamped;
+      return;
+    }
+    if ((controller.value - clamped).abs() > 0.0001 || controller.isAnimating) {
+      controller.animateTo(
+        clamped,
+        duration: duration,
+        curve: Curves.easeOutCubic,
+      );
+    }
+    return;
   }
 
   if (disableAnimations) {
@@ -49,17 +73,28 @@ void syncNativeAnimationController({
     return;
   }
 
+  if (!animate) {
+    if (controller.isAnimating) {
+      controller.stop();
+    }
+    return;
+  }
+
   switch (mode) {
     case NativeAnimationMode.repeat:
-      if (!controller.isAnimating || durationChanged) {
+      if (!controller.isAnimating || durationChanged || modeChanged) {
         controller.repeat();
       }
     case NativeAnimationMode.repeatReverse:
-      if (!controller.isAnimating || durationChanged) {
+      if (!controller.isAnimating || durationChanged || modeChanged) {
         controller.repeat(reverse: true);
       }
     case NativeAnimationMode.forward:
-      if (controller.status == AnimationStatus.dismissed) {
+      if (modeChanged) {
+        controller.forward(
+          from: controller.value >= 1.0 ? 0.0 : controller.value,
+        );
+      } else if (controller.status == AnimationStatus.dismissed) {
         controller.forward();
       }
   }

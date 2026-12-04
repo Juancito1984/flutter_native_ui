@@ -1,18 +1,21 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de partitura y notas musicales.
 class MusicSheetIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? secondaryColor;
+  final String? semanticLabel;
 
   const MusicSheetIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.secondaryColor,
+    this.semanticLabel,
   });
 
   @override
@@ -26,14 +29,17 @@ class MusicSheetIcon extends StatelessWidget {
     final magentaAccent = secondaryColor ??
         (palette!.isDark ? palette.primary : const Color(0xFFE91E63));
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _MusicSheetPainter(
-          primaryColor: primary,
-          accentColor: magentaAccent,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _MusicSheetPainter(
+            primaryColor: primary,
+            accentColor: magentaAccent,
+          ),
         ),
       ),
     );

@@ -95,6 +95,42 @@ class ColorListPropertySpec extends PropertySpec {
   });
 }
 
+/// Propiedad booleana (`bool`) editable con `SwitchListTile`.
+class BoolPropertySpec extends PropertySpec {
+  @override
+  final bool initialValue;
+
+  const BoolPropertySpec({
+    required super.name,
+    required super.label,
+    required this.initialValue,
+  });
+}
+
+/// Propiedad numérica opcional (`double?`) con interruptor Auto/Determinado y `Slider`.
+class NullableDoublePropertySpec extends PropertySpec {
+  @override
+  final double? initialValue;
+  final double defaultActiveValue;
+  final double min;
+  final double max;
+  final int? divisions;
+  final String unit;
+  final int fractionDigits;
+
+  const NullableDoublePropertySpec({
+    required super.name,
+    required super.label,
+    this.initialValue,
+    this.defaultActiveValue = 0.65,
+    required this.min,
+    required this.max,
+    this.divisions,
+    this.unit = '%',
+    this.fractionDigits = 2,
+  });
+}
+
 /// Modelo de un icono o animación del catálogo con todas sus propiedades editables.
 class InspectorItem {
   final String title;
@@ -288,6 +324,15 @@ class _ComponentInspectorScreenState extends State<ComponentInspectorScreen> {
           if (s.isNotEmpty || !prop.nullable) {
             final escaped = s.replaceAll("'", r"\'");
             args.add("${prop.name}: '$escaped'");
+          }
+        case BoolPropertySpec():
+          final b = val as bool;
+          if (b != prop.initialValue) {
+            args.add('${prop.name}: $b');
+          }
+        case NullableDoublePropertySpec():
+          if (val is double) {
+            args.add('${prop.name}: ${val.toStringAsFixed(prop.fractionDigits)}');
           }
       }
     }
@@ -673,6 +718,8 @@ class _ComponentInspectorScreenState extends State<ComponentInspectorScreen> {
       ColorPropertySpec() => _buildColorControl(prop),
       ColorListPropertySpec() => _buildColorListControl(prop),
       StringPropertySpec() => _buildStringControl(prop),
+      BoolPropertySpec() => _buildBoolControl(prop),
+      NullableDoublePropertySpec() => _buildNullableDoubleControl(prop),
     };
   }
 
@@ -937,6 +984,76 @@ class _ComponentInspectorScreenState extends State<ComponentInspectorScreen> {
             _values[prop.name] = value;
           });
         },
+      ),
+    );
+  }
+
+  Widget _buildBoolControl(BoolPropertySpec prop) {
+    final current = _values[prop.name] as bool;
+    return _buildPropertyCard(
+      title: prop.label,
+      paramName: prop.name,
+      badgeText: current ? 'true' : 'false',
+      child: SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        dense: true,
+        title: Text(
+          current ? 'Activado' : 'Desactivado',
+          style: const TextStyle(fontSize: 13),
+        ),
+        value: current,
+        onChanged: (next) {
+          setState(() {
+            _values[prop.name] = next;
+          });
+        },
+      ),
+    );
+  }
+
+  Widget _buildNullableDoubleControl(NullableDoublePropertySpec prop) {
+    final current = _values[prop.name] as double?;
+    final enabled = current != null;
+    final formatted = current == null
+        ? 'Auto'
+        : (prop.unit == '%'
+            ? '${(current * 100).round()}%'
+            : '${current.toStringAsFixed(prop.fractionDigits)} ${prop.unit}'
+                .trim());
+
+    return _buildPropertyCard(
+      title: prop.label,
+      paramName: prop.name,
+      badgeText: formatted,
+      child: Column(
+        children: [
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            title: Text(
+              enabled ? 'Modo manual / determinado' : 'Modo automático',
+              style: const TextStyle(fontSize: 13),
+            ),
+            value: enabled,
+            onChanged: (next) {
+              setState(() {
+                _values[prop.name] = next ? prop.defaultActiveValue : null;
+              });
+            },
+          ),
+          if (enabled)
+            Slider(
+              value: current.clamp(prop.min, prop.max),
+              min: prop.min,
+              max: prop.max,
+              divisions: prop.divisions,
+              onChanged: (next) {
+                setState(() {
+                  _values[prop.name] = next;
+                });
+              },
+            ),
+        ],
       ),
     );
   }

@@ -1,18 +1,21 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de gorro de chef / gastronomía.
 class ChefHatIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? secondaryColor;
+  final String? semanticLabel;
 
   const ChefHatIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.secondaryColor,
+    this.semanticLabel,
   });
 
   @override
@@ -23,14 +26,17 @@ class ChefHatIcon extends StatelessWidget {
         color ?? (palette!.isDark ? palette.onSurface : palette.primary);
     final redAccent = secondaryColor ?? const Color(0xFFD32F2F);
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _ChefHatPainter(
-          primaryColor: primary,
-          accentColor: redAccent,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _ChefHatPainter(
+            primaryColor: primary,
+            accentColor: redAccent,
+          ),
         ),
       ),
     );

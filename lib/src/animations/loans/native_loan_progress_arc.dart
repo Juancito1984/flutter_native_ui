@@ -6,11 +6,18 @@ import '../../utils/native_ui_helpers.dart';
 /// Animación nativa de indicador de amortización y progreso de pago de préstamos (60-120 FPS).
 class NativeLoanProgressArc extends StatefulWidget {
   final double size;
-  final double percent; // 0.0 a 1.0 (si es null o animación automática, oscila)
+  final double percent; // 0.0 a 1.0 (valor en modo reducido)
   final Color trackColor;
   final Color progressColor;
   final Duration duration;
   final String? semanticLabel;
+  final bool animate;
+  final bool repeat;
+  final VoidCallback? onCompleted;
+
+  /// Progreso determinado opcional entre `0.0` y `1.0` de amortización.
+  /// Cuando es `null`, el arco oscila de forma continua.
+  final double? progress;
 
   const NativeLoanProgressArc({
     super.key,
@@ -20,6 +27,10 @@ class NativeLoanProgressArc extends StatefulWidget {
     this.progressColor = const Color(0xFF1E88E5),
     this.duration = const Duration(milliseconds: 2000),
     this.semanticLabel,
+    this.animate = true,
+    this.repeat = true,
+    this.onCompleted,
+    this.progress,
   });
 
   @override
@@ -37,6 +48,17 @@ class _NativeLoanProgressArcState extends State<NativeLoanProgressArc>
       vsync: this,
       duration: widget.duration,
     );
+    _controller.addStatusListener(_handleStatusChange);
+  }
+
+  NativeAnimationMode get _effectiveMode => widget.repeat
+      ? NativeAnimationMode.repeatReverse
+      : NativeAnimationMode.forward;
+
+  void _handleStatusChange(AnimationStatus status) {
+    if (status == AnimationStatus.completed) {
+      widget.onCompleted?.call();
+    }
   }
 
   @override
@@ -46,7 +68,9 @@ class _NativeLoanProgressArcState extends State<NativeLoanProgressArc>
       controller: _controller,
       duration: widget.duration,
       disableAnimations: MediaQuery.disableAnimationsOf(context),
-      mode: NativeAnimationMode.repeatReverse,
+      mode: _effectiveMode,
+      animate: widget.animate,
+      targetValue: widget.progress,
       reducedMotionValue: widget.percent.clamp(0.0, 1.0),
     );
   }
@@ -55,12 +79,18 @@ class _NativeLoanProgressArcState extends State<NativeLoanProgressArc>
   void didUpdateWidget(covariant NativeLoanProgressArc oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.duration != widget.duration ||
-        oldWidget.percent != widget.percent) {
+        oldWidget.percent != widget.percent ||
+        oldWidget.animate != widget.animate ||
+        oldWidget.repeat != widget.repeat ||
+        oldWidget.progress != widget.progress) {
       syncNativeAnimationController(
         controller: _controller,
         duration: widget.duration,
         disableAnimations: MediaQuery.disableAnimationsOf(context),
-        mode: NativeAnimationMode.repeatReverse,
+        mode: _effectiveMode,
+        animate: widget.animate,
+        modeChanged: oldWidget.repeat != widget.repeat,
+        targetValue: widget.progress,
         reducedMotionValue: widget.percent.clamp(0.0, 1.0),
       );
     }
@@ -68,6 +98,7 @@ class _NativeLoanProgressArcState extends State<NativeLoanProgressArc>
 
   @override
   void dispose() {
+    _controller.removeStatusListener(_handleStatusChange);
     _controller.dispose();
     super.dispose();
   }
@@ -84,6 +115,7 @@ class _NativeLoanProgressArcState extends State<NativeLoanProgressArc>
             animation: _controller,
             trackColor: widget.trackColor,
             progressColor: widget.progressColor,
+            isDeterminate: widget.progress != null,
           ),
         ),
       ),
@@ -95,11 +127,13 @@ class _LoanProgressArcPainter extends CustomPainter {
   final Animation<double> animation;
   final Color trackColor;
   final Color progressColor;
+  final bool isDeterminate;
 
   _LoanProgressArcPainter({
     required this.animation,
     required this.trackColor,
     required this.progressColor,
+    required this.isDeterminate,
   }) : super(repaint: animation);
 
   @override
@@ -122,7 +156,9 @@ class _LoanProgressArcPainter extends CustomPainter {
     canvas.drawArc(arcRect, startAngle, sweepTotal, false, trackPaint);
 
     // Arco activo animado
-    final currentSweep = sweepTotal * (0.2 + progress * 0.75);
+    final currentSweep = isDeterminate
+        ? sweepTotal * progress
+        : sweepTotal * (0.2 + progress * 0.75);
     final activePaint = Paint()
       ..color = progressColor
       ..style = PaintingStyle.stroke
@@ -169,5 +205,6 @@ class _LoanProgressArcPainter extends CustomPainter {
   bool shouldRepaint(covariant _LoanProgressArcPainter oldDelegate) =>
       oldDelegate.animation != animation ||
       oldDelegate.trackColor != trackColor ||
-      oldDelegate.progressColor != progressColor;
+      oldDelegate.progressColor != progressColor ||
+      oldDelegate.isDeterminate != isDeterminate;
 }

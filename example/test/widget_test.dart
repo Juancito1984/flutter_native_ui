@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  test('Catalog contains all 160 icons and 48 animations', () {
+  test('Catalog contains all 215 icons and 63 animations', () {
     final totalIcons = iconCatalogSections.fold<int>(
       0,
       (sum, section) => sum + section.items.length,
@@ -14,8 +14,8 @@ void main() {
       0,
       (sum, section) => sum + section.items.length,
     );
-    expect(totalIcons, 160);
-    expect(totalAnimations, 48);
+    expect(totalIcons, 215);
+    expect(totalAnimations, 63);
   });
 
   testWidgets(
@@ -38,7 +38,7 @@ void main() {
       await tester.tap(find.text('Catálogo de Iconos (NativeIcons)'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('Catálogo NativeIcons (160 Iconos)'), findsOneWidget);
+      expect(find.text('Catálogo NativeIcons (215 Iconos)'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       // Tap an icon to open ComponentInspectorScreen
@@ -68,7 +68,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       expect(
-        find.text('Catálogo NativeAnimations (48 Animaciones)'),
+        find.text('Catálogo NativeAnimations (63 Animaciones)'),
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);
@@ -86,6 +86,32 @@ void main() {
       await tester.pump();
       expect(find.text('Pausado'), findsOneWidget);
       await tester.tap(find.byTooltip('Reiniciar animación'));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Inspector supports SwitchListTile controls for progress and lifecycle',
+    (WidgetTester tester) async {
+      final ringItem = animationCatalogSections
+          .expand((s) => s.items)
+          .firstWhere((item) => item.apiCall == 'NativeRingProgress');
+
+      await tester.pumpWidget(
+        MaterialApp(home: ComponentInspectorScreen(item: ringItem)),
+      );
+      await tester.pump();
+
+      await tester.scrollUntilVisible(
+        find.byType(SwitchListTile),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -150));
+      await tester.pump();
+      expect(find.byType(SwitchListTile), findsWidgets);
+      await tester.tap(find.byType(SwitchListTile).first);
       await tester.pump();
       expect(tester.takeException(), isNull);
     },

@@ -10,6 +10,13 @@ class NativeRingProgress extends StatefulWidget {
   final Color secondaryColor;
   final Duration duration;
   final String? semanticLabel;
+  final bool animate;
+  final bool repeat;
+  final VoidCallback? onCompleted;
+
+  /// Progreso determinado opcional entre `0.0` y `1.0`.
+  /// Cuando es `null`, la animación gira de forma continua indeterminada.
+  final double? progress;
 
   const NativeRingProgress({
     super.key,
@@ -18,6 +25,10 @@ class NativeRingProgress extends StatefulWidget {
     this.secondaryColor = const Color(0xFF2979FF),
     this.duration = const Duration(milliseconds: 2000),
     this.semanticLabel,
+    this.animate = true,
+    this.repeat = true,
+    this.onCompleted,
+    this.progress,
   });
 
   @override
@@ -35,6 +46,16 @@ class _NativeRingProgressState extends State<NativeRingProgress>
       vsync: this,
       duration: widget.duration,
     );
+    _controller.addStatusListener(_handleStatusChange);
+  }
+
+  NativeAnimationMode get _effectiveMode =>
+      widget.repeat ? NativeAnimationMode.repeat : NativeAnimationMode.forward;
+
+  void _handleStatusChange(AnimationStatus status) {
+    if (status == AnimationStatus.completed) {
+      widget.onCompleted?.call();
+    }
   }
 
   @override
@@ -44,25 +65,34 @@ class _NativeRingProgressState extends State<NativeRingProgress>
       controller: _controller,
       duration: widget.duration,
       disableAnimations: MediaQuery.disableAnimationsOf(context),
-      mode: NativeAnimationMode.repeat,
+      mode: _effectiveMode,
+      animate: widget.animate,
+      targetValue: widget.progress,
     );
   }
 
   @override
   void didUpdateWidget(covariant NativeRingProgress oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.duration != widget.duration) {
+    if (oldWidget.duration != widget.duration ||
+        oldWidget.animate != widget.animate ||
+        oldWidget.repeat != widget.repeat ||
+        oldWidget.progress != widget.progress) {
       syncNativeAnimationController(
         controller: _controller,
         duration: widget.duration,
         disableAnimations: MediaQuery.disableAnimationsOf(context),
-        mode: NativeAnimationMode.repeat,
+        mode: _effectiveMode,
+        animate: widget.animate,
+        modeChanged: oldWidget.repeat != widget.repeat,
+        targetValue: widget.progress,
       );
     }
   }
 
   @override
   void dispose() {
+    _controller.removeStatusListener(_handleStatusChange);
     _controller.dispose();
     super.dispose();
   }
@@ -79,6 +109,7 @@ class _NativeRingProgressState extends State<NativeRingProgress>
             animation: _controller,
             primaryColor: widget.primaryColor,
             secondaryColor: widget.secondaryColor,
+            isDeterminate: widget.progress != null,
           ),
         ),
       ),
@@ -90,6 +121,7 @@ class _RingProgressPainter extends CustomPainter {
   final Animation<double> animation;
   final Color primaryColor;
   final Color secondaryColor;
+  final bool isDeterminate;
 
   Size? _cachedSize;
   Shader? _cachedShader;
@@ -98,6 +130,7 @@ class _RingProgressPainter extends CustomPainter {
     required this.animation,
     required this.primaryColor,
     required this.secondaryColor,
+    required this.isDeterminate,
   }) : super(repaint: animation);
 
   Shader _shaderFor(Size size, Rect rect) {
@@ -148,5 +181,6 @@ class _RingProgressPainter extends CustomPainter {
   bool shouldRepaint(covariant _RingProgressPainter oldDelegate) =>
       oldDelegate.animation != animation ||
       oldDelegate.primaryColor != primaryColor ||
-      oldDelegate.secondaryColor != secondaryColor;
+      oldDelegate.secondaryColor != secondaryColor ||
+      oldDelegate.isDeterminate != isDeterminate;
 }

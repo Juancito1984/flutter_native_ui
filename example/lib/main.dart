@@ -77,6 +77,15 @@ class DemoHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final totalIcons = iconCatalogSections.fold<int>(
+      0,
+      (sum, section) => sum + section.items.length,
+    );
+    final totalAnimations = animationCatalogSections.fold<int>(
+      0,
+      (sum, section) => sum + section.items.length,
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('flutter native ui (NyK)'),
@@ -98,7 +107,8 @@ class DemoHomeScreen extends StatelessWidget {
               _buildMenuCard(
                 context: context,
                 title: 'Catálogo de Iconos (NativeIcons)',
-                subtitle: '160 iconos interactivos — toca cualquiera para probar sus propiedades',
+                subtitle:
+                    '$totalIcons iconos interactivos — toca cualquiera para probar sus propiedades',
                 leadingWidget: NativeIcons.sparkles(size: 38),
                 onTap: () {
                   Navigator.push(
@@ -113,7 +123,8 @@ class DemoHomeScreen extends StatelessWidget {
               _buildMenuCard(
                 context: context,
                 title: 'Catálogo de Animaciones (NativeAnimations)',
-                subtitle: '48 animaciones interactivas — toca cualquiera para probar sus propiedades',
+                subtitle:
+                    '$totalAnimations animaciones interactivas — toca cualquiera para probar sus propiedades',
                 leadingWidget: NativeAnimations.pulsingHeart(size: 38),
                 onTap: () {
                   Navigator.push(

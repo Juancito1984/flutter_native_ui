@@ -1,6 +1,6 @@
 # ⚡ Guía de Animaciones Nativas (60–120 FPS)
 
-Las **48 animaciones nativas** de **`flutter_native_ui_nyk`** están construidas sobre `AnimationController` y `CustomPainter` con **0 rebuilds de widgets por frame**. Cada animación se encuentra envuelta en un widget `RepaintBoundary` para garantizar el máximo rendimiento a 60–120 FPS.
+Las **63 animaciones nativas** de **`flutter_native_ui_nyk`** están construidas sobre `AnimationController` y `CustomPainter` con **0 rebuilds de widgets por frame**. Cada animación se encuentra envuelta en un widget `RepaintBoundary` para garantizar el máximo rendimiento a 60–120 FPS.
 
 ---
 
@@ -12,6 +12,10 @@ La mayoría de los widgets de animación aceptan los siguientes parámetros conf
 | :--- | :--- | :--- | :--- |
 | **`size`** | `double` | Variables (`48.0` a `64.0`) | Dimensión cuadrada (ancho y alto) de la animación. |
 | **`duration`** | `Duration` | `Duration(milliseconds: 1500)` | Tiempo de ciclo completo de la animación (actualizable dinámicamente vía `didUpdateWidget`). |
+| **`animate`** | `bool` | `true` | Permite pausar o reanudar la animación dinámicamente (ideal para ahorro de batería/GPU fuera de pantalla). |
+| **`repeat`** | `bool` | `true` (`false` en one-shot) | Controla si la animación se repite en bucle o se reproduce una sola vez. |
+| **`onCompleted`** | `VoidCallback?` | `null` | Callback invocado al completarse una reproducción única (`repeat: false`). |
+| **`progress`** | `double?` | `null` | Modo determinado (`0.0`–`1.0`) disponible en `NativeRingProgress`, `NativeWaterWaveFill` y `NativeLoanProgressArc`. |
 | **`color`** | `Color?` | `null` | Color primario de la animación (si aplica). |
 | **`semanticLabel`** | `String?` | `null` | Etiqueta descriptiva opcional para lectores de pantalla (`Semantics`). |
 
@@ -19,7 +23,7 @@ La mayoría de los widgets de animación aceptan los siguientes parámetros conf
 
 ---
 
-## 🎭 Catálogo Completo de las 48 Animaciones Nativas
+## 🎭 Catálogo Completo de las 63 Animaciones Nativas
 
 ### 1. 💼 Negocios, Cobranzas, Pagos QR & Préstamos (`business` / `loans`)
 
@@ -40,15 +44,21 @@ La mayoría de los widgets de animación aceptan los siguientes parámetros conf
 
 - **`NativeAiThinkingOrbit`**: Esfera central con partículas en órbitas elípticas rotando mientras la IA genera una respuesta.
 - **`NativeTypingIndicator`**: Tres puntos de escritura oscilando ("Escribiendo...").
+- **`NativeVoiceWaveform`** (`NativeAnimations.voiceWaveform`): Onda de voz fluida de 7 barras con parámetro opcional `amplitude` (`0.0`–`1.0`) para micrófono en vivo.
+- **`NativeAiSparkleReveal`** (`NativeAnimations.aiSparkleReveal`): Estrella generativa respirando suavemente con micro-destellos en órbita.
 
 ### 4. 🔒 Seguridad & Biometría (`security`)
 
 - **`NativeFingerprintScan`**: Huella dactilar con rayo láser horizontal animado subiendo y bajando.
+- **`NativeFaceIdScan`** (`NativeAnimations.faceIdScan`): Escaneo facial biométrico Face ID con haz láser vertical.
+- **`NativeShieldVerify`** (`NativeAnimations.shieldVerify`): Escudo KYC que se traza y dibuja check de confirmación (`repeat: false` por defecto).
+- **`NativeOtpPulse`** (`NativeAnimations.otpPulse`): 4 casillas OTP activándose secuencialmente con cursor parpadeante.
 
 ### 5. 💳 Finanzas & Pagos (`finance`)
 
 - **`NativeCreditCardNfc`**: Tarjeta de crédito emitiendo ondas de señal *Contactless* (NFC) en vivo.
 - **`NativeCryptoChartUp`**: Gráfica de velas / tendencia cripto dibujándose en tiempo real.
+- **`NativeTransferArrows`** (`NativeAnimations.transferArrows`): Flechas bidireccionales opuestas con partículas para transferencias P2P.
 
 ### 6. 🏋️ Salud & Fitness (`fitness`)
 
@@ -66,6 +76,7 @@ La mayoría de los widgets de animación aceptan los siguientes parámetros conf
 - **`NativeDataDownload`**: Nube con flecha de descarga animada de arriba hacia abajo.
 - **`NativeDatabaseOffline`**: Base de datos con pulso de advertencia y estado fuera de línea.
 - **`NativeCloudSyncSuccess`** (`NativeAnimations.cloudSyncSuccess`): Nube con trazado dinámico de checkmark y onda de confirmación de respaldo completado.
+- **`NativeNoInternetPulse`** (`NativeAnimations.noInternetPulse`): Señal Wi-Fi tachada con pulso sutil para estados sin conexión a internet.
 
 ### 9. 🌀 Cargadores y Spinners (`loaders`)
 
@@ -80,15 +91,23 @@ La mayoría de los widgets de animación aceptan los siguientes parámetros conf
 - **`NativeErrorCross`**: Cruz de error animada con dibujo de trazo de esquina a esquina.
 - **`NativeWaveBars`**: Barras de onda de audio/voz oscilantes.
 - **`NativeConfettiBurst`** (`NativeAnimations.confettiBurst`): Explosión festiva de confeti multicolor para goles, campeonatos, pagos completados y logros.
+- **`NativeStarBurst`** (`NativeAnimations.starBurst`): Estrella elástica con anillo expansivo y destellos radiales (`repeat: false` por defecto).
+- **`NativeBookmarkPop`** (`NativeAnimations.bookmarkPop`): Marcador guardado rellenándose con rebote elástico y chispas (`repeat: false` por defecto).
+- **`NativeWarningPulse`** (`NativeAnimations.warningPulse`): Triángulo de advertencia crítica con halo pulsante de alerta.
 
 ### 11. ✨ Interfaz de Usuario Avanzada (`ui`)
 
 - **`NativeShimmerButton`**: Botón interactivo con destello de luz metálico continuo (*Shimmer*).
 - **`NativePulseBadge`**: Insignia con halo de brillo radiante de notificación.
 - **`NativeSkeletonShimmer`**: Bloque de carga esqueleto (*Skeleton Loader*) con degradado en movimiento.
-- **`NativeRingProgress`**: Anillo circular de progreso con degradado.
+- **`NativeRingProgress`**: Anillo circular de progreso con degradado (soporta modo determinado `progress`).
 - **`NativeLiveBroadcastDot`** (`NativeAnimations.liveBroadcastDot`): Indicador "EN VIVO / LIVE" con ondas concéntricas expansivas.
 - **`NativeEmptyStateFloat`** (`NativeAnimations.emptyStateFloat`): Caja vacía flotando suavemente con sombra reactiva y chispas para estados vacíos de listas y búsquedas.
+- **`NativeBellRing`** (`NativeAnimations.bellRing`): Campana de notificaciones con balanceo físico e insignia pulsante.
+- **`NativeLockUnlock`** (`NativeAnimations.lockUnlock`): Candado levantando su arco y desbloqueándose (`repeat: false` por defecto).
+- **`NativeCopyCheck`** (`NativeAnimations.copyCheck`): Portapapeles transformándose en check de confirmación al copiar (`repeat: false` por defecto).
+- **`NativeThemeSunMoon`** (`NativeAnimations.themeSunMoon`): Transición suave entre Sol con rayos y Luna creciente con estrellas.
+- **`NativeMaintenanceGears`** (`NativeAnimations.maintenanceGears`): Dos engranajes sincronizados girando en sentidos opuestos.
 
 ### 12. 🎭 Animaciones Temáticas Industriales
 

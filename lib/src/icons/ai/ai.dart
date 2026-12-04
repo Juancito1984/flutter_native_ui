@@ -1,6 +1,14 @@
+export 'ai_agent_icon.dart';
 export 'ai_search_sparkle_icon.dart';
 export 'ai_voice_mic_icon.dart';
 export 'bot_message_icon.dart';
 export 'brain_ai_icon.dart';
+export 'claude_ai_icon.dart';
+export 'code_assist_ai_icon.dart';
 export 'cpu_chip_icon.dart';
+export 'document_summary_ai_icon.dart';
+export 'gemini_spark_icon.dart';
+export 'image_generate_ai_icon.dart';
+export 'open_ai_icon.dart';
+export 'prompt_terminal_icon.dart';
 export 'wand_magic_icon.dart';

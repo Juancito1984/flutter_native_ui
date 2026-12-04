@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de automóvil para automotriz y movilidad.
 class CarIcon extends StatelessWidget {
@@ -8,6 +9,7 @@ class CarIcon extends StatelessWidget {
   final Color? color;
   final Color? secondaryColor;
   final Color? carColor;
+  final String? semanticLabel;
 
   const CarIcon({
     super.key,
@@ -15,6 +17,7 @@ class CarIcon extends StatelessWidget {
     this.color,
     this.secondaryColor,
     this.carColor,
+    this.semanticLabel,
   });
 
   @override
@@ -29,14 +32,17 @@ class CarIcon extends StatelessWidget {
     final accent = secondaryColor ??
         (palette!.isDark ? palette.primary : const Color(0xFF0288D1));
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _CarPainter(
-          primaryColor: primary,
-          accentColor: accent,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _CarPainter(
+            primaryColor: primary,
+            accentColor: accent,
+          ),
         ),
       ),
     );

@@ -1,16 +1,20 @@
 import 'package:flutter/widgets.dart';
 
+import '../../utils/native_ui_helpers.dart';
+
 /// Icono vectorial oficial de Binance / Cripto.
 class BitcoinCryptoIcon extends StatelessWidget {
   final double size;
   final Color? color;
   final Color? secondaryColor;
+  final String? semanticLabel;
 
   const BitcoinCryptoIcon({
     super.key,
     this.size = 24.0,
     this.color,
     this.secondaryColor,
+    this.semanticLabel,
   });
 
   @override
@@ -18,14 +22,17 @@ class BitcoinCryptoIcon extends StatelessWidget {
     final primary = color ?? const Color(0xFFF0B90B);
     final accent = secondaryColor ?? primary;
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _BitcoinCryptoPainter(
-          primaryColor: primary,
-          accentColor: accent,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _BitcoinCryptoPainter(
+            primaryColor: primary,
+            accentColor: accent,
+          ),
         ),
       ),
     );

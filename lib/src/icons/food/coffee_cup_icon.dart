@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/native_ui_theme.dart';
+import '../../utils/native_ui_helpers.dart';
 
 /// Icono vectorial bi-tonal de taza de café caliente.
 class CoffeeCupIcon extends StatelessWidget {
@@ -8,6 +9,7 @@ class CoffeeCupIcon extends StatelessWidget {
   final Color? color;
   final Color? secondaryColor;
   final Color? cupColor;
+  final String? semanticLabel;
 
   const CoffeeCupIcon({
     super.key,
@@ -15,6 +17,7 @@ class CoffeeCupIcon extends StatelessWidget {
     this.color,
     this.secondaryColor,
     this.cupColor,
+    this.semanticLabel,
   });
 
   @override
@@ -29,14 +32,17 @@ class CoffeeCupIcon extends StatelessWidget {
     final activeSteam = secondaryColor ??
         (palette!.isDark ? palette.primary : const Color(0xFFBCAAA4));
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        size: Size(size, size),
-        painter: _CoffeeCupPainter(
-          cupColor: activeCup,
-          steamColor: activeSteam,
+    return wrapWithSemantics(
+      semanticLabel: semanticLabel,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _CoffeeCupPainter(
+            cupColor: activeCup,
+            steamColor: activeSteam,
+          ),
         ),
       ),
     );
